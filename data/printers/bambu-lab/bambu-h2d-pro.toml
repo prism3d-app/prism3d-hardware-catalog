@@ -1,0 +1,116 @@
+id = "bambu-h2d-pro"
+brand = "bambu-lab"
+name = "H2D Pro"
+form = "product"
+
+[tools]
+positions = 2
+
+[volume]
+height = { value = 320, unit = "mm" }
+
+[volume.outline]
+polygon = { value = [[0, 0], [350, 0], [350, 320], [0, 320]], unit = "mm" }
+
+[limits]
+max_nozzle = { value = 350, unit = "degC" }
+max_bed = { value = 120, unit = "degC" }
+max_chamber = { value = 65, unit = "degC" }
+max_speed = { value = 1000, unit = "mm/s" }
+max_acceleration = { value = 20000, unit = "mm/s2" }
+max_flow = { value = 40, unit = "mm3/s", conditions = "250 mm round model with a single outer wall; Bambu Lab ABS; 280 °C" }
+
+[capabilities.chamber-heater]
+availability = "stock"
+
+[capabilities.air-filter]
+availability = "stock"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.auxiliary-fan]
+availability = "stock"
+
+[capabilities.chamber-fan]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.door-sensor]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[capabilities.filament-tangle-sensor]
+availability = "stock"
+
+[specs]
+supported-nozzle-diameters = { value = [0.2, 0.4, 0.6, 0.8], unit = "mm" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+nozzle-material = { value = "Tungsten Carbide" }
+extruder-gear-material = { value = "Hardened Steel" }
+filament-diameter = { value = 1.75, unit = "mm" }
+single-nozzle-print-width = { value = 325, unit = "mm" }
+dual-nozzle-print-width = { value = 300, unit = "mm" }
+included-build-plate = { value = "Textured PEI Plate" }
+supported-build-plates = { value = "Textured PEI plate, Smooth PEI Plate" }
+pre-filter-grade = { value = "G3" }
+hepa-filter-grade = { value = "H12" }
+dimensions = { value = [492, 514, 626], unit = "mm" }
+weight = { value = 31, unit = "kg" }
+max-power = { value = 2200, unit = "W", conditions = "at 220 V; 1320 W at 110 V" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "bambu-lab"
+url = "https://bambulab.com/en/h2d-pro/tech-specs"
+read = "2026-12-31"
+fields = [
+  "volume",
+  "tools",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "limits.max_chamber",
+  "limits.max_speed",
+  "limits.max_acceleration",
+  "limits.max_flow",
+  "capabilities.chamber-heater",
+  "capabilities.air-filter",
+  "capabilities.part-cooling-fan",
+  "capabilities.auxiliary-fan",
+  "capabilities.chamber-fan",
+  "capabilities.camera",
+  "capabilities.door-sensor",
+  "capabilities.filament-runout-sensor",
+  "capabilities.power-loss-recovery",
+  "capabilities.filament-tangle-sensor",
+  "specs.supported-nozzle-diameters",
+  "specs.included-nozzle-diameter",
+  "specs.nozzle-material",
+  "specs.extruder-gear-material",
+  "specs.filament-diameter",
+  "specs.single-nozzle-print-width",
+  "specs.dual-nozzle-print-width",
+  "specs.included-build-plate",
+  "specs.supported-build-plates",
+  "specs.pre-filter-grade",
+  "specs.hepa-filter-grade",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.max-power",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "bambu-lab"
+url = "https://us.store.bambulab.com/products/h2d-pro"
+read = "2026-12-31"
+fields = ["form"]

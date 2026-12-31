@@ -15,6 +15,12 @@ filament_diameter = { value = 1.75, unit = "mm" }
 [limits]
 max_nozzle = { value = 300, unit = "degC" }
 
+[fit.bambu-a1]
+level = "drop-in"
+
+[fit.bambu-a1-mini]
+level = "drop-in"
+
 [fit.bambu-a2l]
 level = "drop-in"
 
@@ -48,6 +54,8 @@ fields = [
   "variants",
   "limits.max_nozzle",
   "abrasive_rated",
+  "fit.bambu-a1",
+  "fit.bambu-a1-mini",
   "fit.bambu-a2l",
   "specs.weight",
 ]

@@ -19,6 +19,9 @@ diameter = { value = 0.8, unit = "mm" }
 [limits]
 max_nozzle = { value = 350, unit = "degC" }
 
+[fit.bambu-h2d-pro]
+level = "drop-in"
+
 [fit.bambu-h2c]
 level = "drop-in"
 
@@ -48,6 +51,7 @@ fields = [
   "variants",
   "limits.max_nozzle",
   "abrasive_rated",
+  "fit.bambu-h2d-pro",
   "fit.bambu-h2c",
   "fit.bambu-h2d",
   "fit.bambu-h2s",
