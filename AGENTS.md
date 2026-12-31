@@ -5,5 +5,6 @@
 - Read the [README](README.md) and [CONTRIBUTING.md](CONTRIBUTING.md). The design is [ARCH-0004](https://github.com/prism3d-app/prism3d-architecture/blob/main/docs/adr/0004-hardware-catalog.md); keep collection rules and individual data decisions here, and cross-repository decisions in [prism3d-architecture](https://github.com/prism3d-app/prism3d-architecture).
 - Every published value names its source. Never invent a dimension or option, infer one from a sibling model, or match hardware by display name.
 - A release's layout is a contract: changing what `hardware-publish` writes changes `FORMAT` in [publish.py](src/hardware_catalog/publish.py) and the artifact type in [publish.yml](.github/workflows/publish.yml) together.
+- Fetch nothing from a site that [site-terms.toml](site-terms.toml) records as `refused`, or that its robots.txt disallows. Identify the client honestly; never disguise it. Change a verdict only after reading the site's terms.
 - Publish facts only. Do not add slicer presets, profile files, textures, bed models, images or makers' prose to this repository.
 - Before changing the published schema, artifact identity or provenance contract, follow [shared review](https://github.com/prism3d-app/prism3d-architecture/blob/main/CONTRIBUTING.md#architecture-review) with the affected readers.

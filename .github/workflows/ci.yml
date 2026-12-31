@@ -29,3 +29,5 @@ jobs:
         run: uv run hardware-validate
       - name: Build a release, without publishing it
         run: uv run hardware-publish "$RUNNER_TEMP/catalog" 0.0.0 "$GITHUB_SHA"
+      - name: Check the record of each site's terms
+        run: uv run hardware-terms

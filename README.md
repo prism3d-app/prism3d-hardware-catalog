@@ -110,6 +110,25 @@ No open catalog of printer hardware exists to build on. Entries come from makers
 read automatically where a maker's site and terms allow it, and from contributors. Slicer profile
 bundles are read only to compare and to find what is missing.
 
+### Reading a maker's site
+
+Nothing is read automatically from a site against its word. Collection, when it is written, will
+obey each site's robots.txt, and [site-terms.toml](site-terms.toml) records what each site's terms
+of use were found to say. No code reads the terms: each `[[site]]` entry is a person's reading, with
+the address of the terms, the day, a note and a verdict.
+
+| `verdict` | Means | Collection |
+|---|---|---|
+| `allowed` | nothing in the terms forbids automated reading | reads |
+| `permission` | the maker gave permission; `recorded` says where that is kept | reads |
+| `unconsidered` | wording against it that the maker did not write for the purpose: a store platform's stock clause, a limit to personal use, or a host with no terms of its own; `clause` quotes it | reads slowly, facts only, and stops when the maker asks: the entry then becomes `refused` |
+| `refused` | the maker wrote its own words against automated reading; `clause` quotes where | never reads; ask the maker, and take its entries from contributors meanwhile |
+
+What tells `unconsidered` from `refused` is whose words they are. When in doubt, it is `refused`.
+An entry covers its host and every host under it. `uv run hardware-terms` checks the file and lists
+it. The record's rules are the [filament catalog's](https://github.com/prism3d-app/prism3d-filament-catalog#readme),
+copied until the two share one.
+
 Code and data are [MIT](LICENSE) licensed. Only facts are published: dimensions, compatibility and
 identifiers, each with its source.
 

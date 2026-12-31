@@ -12,6 +12,7 @@ dependencies = [
 [project.scripts]
 hardware-validate = "hardware_catalog.validate:main"
 hardware-publish = "hardware_catalog.publish:main"
+hardware-terms = "hardware_catalog.site_terms:main"
 
 [dependency-groups]
 dev = [
