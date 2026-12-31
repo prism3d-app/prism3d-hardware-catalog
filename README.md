@@ -138,6 +138,25 @@ Pin a version and its digest; do not follow `latest`. To see a release without p
 uv run hardware-publish /tmp/hardware-catalog 2026.12.1 "$(git rev-parse HEAD)"
 ```
 
+## Reviewing contributions
+
+A pull request that changes entries gets a comment from the
+[review workflow](.github/workflows/review.yml). It reports:
+
+- **Problems**, which fail its check: a quote cut or joined with an ellipsis, a quote that is not in
+  its document, and a description that does not say how the values were gathered.
+- **Things for a person to look at**: a number that is not in its quote, one quote used for unrelated
+  fields, words found only in pieces (as a table's label and value are), a document that could not be
+  read, and every source on a `refused` site, which it never fetches.
+
+It fetches only from sites whose entry in [site-terms.toml](site-terms.toml) does not refuse it, and
+their robots.txt. It reads the pull request's entries as data, with the base branch's code. It
+approves, merges and pushes nothing, and it cannot tell whether a value is true.
+`uv run python -m scripts.review` runs the same checks on your branch; `--offline` fetches nothing.
+
+`scripts/review_model.py` asks Prism3D's own language model whether each quote states its value. It
+needs a private model router, so it runs from the organization's operations repository, not here.
+
 ## What it does not hold
 
 - **Slicer presets.** Those stay with each engine. An entry's `aliases` only carry the names that locate them.

@@ -11,6 +11,8 @@ names a printer or part and links the maker's own documentation for it.
   (`quoted`), or what you measured or built yourself (`community`). A maker's document outranks a
   slicer profile. Do not copy presets, textures, bed models, images or a maker's prose.
 - Leave out what you cannot source. A missing value is unknown, not a guess from a similar model.
+- A review comments on your pull request's sources ([README](README.md#reviewing-contributions)).
+  Run `uv run python -m scripts.review` to see it first.
 - A change to the published schema, artifact identity or provenance contract follows the
   [shared architecture review](https://github.com/prism3d-app/prism3d-architecture/blob/main/CONTRIBUTING.md#architecture-review).
 
