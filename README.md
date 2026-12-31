@@ -173,7 +173,7 @@ select hardware_id from hardware_values where field = 'limits.max_nozzle' and nu
 Every table's name starts with `hardware`, so one connection can open this file beside the Filament
 catalog's. An id names one entry in the whole catalog, whatever its kind.
 
-Each day, [release.yml](.github/workflows/release.yml) tags `main` with the next
+Each Monday, [release.yml](.github/workflows/release.yml) tags `main` with the next
 `catalog-<year>.<month>.<release>` when its entries, vocabularies or schemas differ from the last
 release's. It stops when the published format changed (those tables, the artifact type or a schema's version), which is released by hand with its readers.
 It pushes the tag as a GitHub App, since a tag pushed with a workflow's own token starts no
