@@ -4,3 +4,11 @@ publisher = "flashforge"
 [printers.flashforge-creator-5]
 name = "Creator 5"
 url = "https://www.flashforge.com/products/flashforge-creator-5"
+
+[printers.flashforge-adventurer-5m]
+name = "Adventurer 5M"
+url = "https://wiki.flashforge.com/resource/adventurer_series_manual/260529-ad5m%E8%AF%B4%E6%98%8E%E4%B9%A6-%E4%B8%AD%E8%8B%B1-%E6%A0%87%E5%87%86%E7%89%88-fx.pdf"
+
+[printers.flashforge-adventurer-5m-pro]
+name = "Adventurer 5M Pro"
+url = "https://wiki.flashforge.com/resource/adventurer_series_manual/260529-ad5mp%E8%AF%B4%E6%98%8E%E4%B9%A6-%E4%B8%AD%E8%8B%B1-%E6%A0%87%E5%87%86%E7%89%88-fx.pdf"

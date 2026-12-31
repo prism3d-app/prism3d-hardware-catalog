@@ -116,11 +116,21 @@ class Reader:
         except urllib.error.HTTPError as error:
             return error.code, {k.lower(): v for k, v in error.headers.items()}, b""
 
+    def _robots_file(self, url: str, redirects: int = 5) -> tuple[int, bytes]:
+        """A robots.txt, after any redirects, as RFC 9309 asks. None is followed to a refused site."""
+        status, headers, body = self._ask(url)
+        if status in (301, 302, 303, 307, 308) and "location" in headers and redirects:
+            target = urllib.parse.urljoin(url, headers["location"])
+            if refused := site_terms.refusal(target, self.entries):
+                raise NotAsked(refused)
+            return self._robots_file(target, redirects - 1)
+        return status, body
+
     def _rules(self, url: str) -> Rules:
         parts = urlsplit(url)
         origin = f"{parts.scheme}://{parts.netloc}"
         if origin not in self.robots:
-            status, _, body = self._ask(f"{origin}/robots.txt")
+            status, body = self._robots_file(f"{origin}/robots.txt")
             if 200 <= status < 300:
                 self.robots[origin] = rules(body.decode("utf-8", "replace"))
             elif 400 <= status < 500 and status != 429:

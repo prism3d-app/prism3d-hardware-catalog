@@ -151,3 +151,15 @@ def test_the_command_exits_by_what_was_read(monkeypatch: pytest.MonkeyPatch) -> 
     monkeypatch.setattr(sys, "argv", ["check_access"])
     with pytest.raises(SystemExit, match="usage"):
         main()
+
+
+def test_a_redirected_robots_file_is_followed_but_not_to_a_refused_site() -> None:
+    answers = {
+        "https://allowed.example/robots.txt": Answer(301, location="/real.txt"),
+        "https://allowed.example/real.txt": Answer(200, b"User-agent: *\nDisallow: /no"),
+        "https://other.example/robots.txt": Answer(301, location="https://prusa3d.com/robots.txt"),
+    }
+    with pytest.raises(check_access.NotAsked, match="disallows"):
+        reader(answers).fetch("https://allowed.example/no")
+    with pytest.raises(check_access.NotAsked, match="refuse"):
+        reader(answers).fetch("https://other.example/x")
