@@ -148,7 +148,7 @@ fetches and checks both the same way:
 - `catalog.sqlite.gz`: a plain SQLite file with exactly the schema in
   [catalog.sqlite.sql](src/hardware_catalog/catalog.sqlite.sql). A reader takes that schema exactly, so
   a change to it goes with a change to its readers and a new artifact type. While the catalog is in
-  alpha and nothing is released, the type stays `v1`.
+  alpha and nothing reads it, the type stays `v1`.
 - `manifest.json`: the version, the revision, the license, each maker's credit, how many entries of
   each kind, and each file's SHA-256.
 
