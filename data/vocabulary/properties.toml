@@ -136,3 +136,11 @@ unit = "g"
 
 [terms.internal-channels]
 name = "Internal melt-zone channels"
+
+[terms.recommended-printing-speed]
+name = "Maximum recommended printing speed"
+unit = "mm/s"
+
+[terms.max-acceleration]
+name = "Maximum acceleration"
+unit = "mm/s²"

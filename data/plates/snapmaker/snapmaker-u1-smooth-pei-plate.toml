@@ -1,0 +1,64 @@
+id = "snapmaker-u1-smooth-pei-plate"
+brand = "snapmaker"
+name = "PEI Steel Plate (Smooth, for Snapmaker U1)"
+format = "snapmaker-u1"
+thickness_mm = 1
+
+[limits]
+max_bed_c = 105
+
+[sides]
+
+[sides.a]
+surface = "smooth-pei"
+label = "Smooth PEI Steel Plate"
+
+[sides.a.guidance]
+
+[sides.a.guidance.pla]
+adhesive = "none"
+
+[fit]
+
+[fit.snapmaker-u1]
+level = "drop-in"
+
+[specs]
+
+[specs.weight]
+value = 0.32
+unit = "kg"
+
+[specs.cleaning]
+value = "Avoid acetone or acetone-based cleaners"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/pei-steel-plate-smooth-for-snapmaker-u1"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/pei-steel-plate-smooth-for-snapmaker-u1"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.surface" = "PEI Steel Plate (Smooth, for Snapmaker U1)"
+"sides.a.label" = "Smooth PEI Steel Plate"
+"thickness_mm" = "Thickness 1mm"
+"fit.snapmaker-u1" = "Compatibility Snapmaker U1"
+"specs.weight" = "Product Weight 0.32kg (0.51kg with Package)"
+"format" = "Compatibility Snapmaker U1"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/snapmaker_u1/plates"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.guidance.pla" = "With the exception of PLA, using an adhesive (glue stick or liquid glue) is strongly recommended for all other materials"
+"limits.max_bed_c" = "Do not exceed the max operating temperature of the plate (smooth PEI < 105 °C; carbon-fiber textured < 80 °C)."
+"specs.cleaning" = "Avoid using acetone or acetone-based cleaners."

@@ -1,0 +1,71 @@
+id = "snapmaker-u1-hardened-steel-hot-end"
+brand = "snapmaker"
+name = "Hot End for Snapmaker U1 (Hardened Steel)"
+filament_diameters_um = [1750]
+mount = "snapmaker-u1"
+
+[limits]
+max_nozzle_c = 300
+
+[fit]
+
+[fit.snapmaker-u1]
+level = "drop-in"
+
+[specs]
+
+[specs.weight]
+value = 0.028
+unit = "kg"
+
+[[nozzles]]
+diameter_um = 200
+material = "hardened-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[[nozzles]]
+diameter_um = 400
+material = "hardened-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[[nozzles]]
+diameter_um = 600
+material = "hardened-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[[nozzles]]
+diameter_um = 800
+material = "hardened-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
+read = "2026-12-31"
+
+[sources.quotes]
+"nozzles" = "Hardened Steel Hot Ends (various sizes available)"
+"limits.max_nozzle_c" = "Resistant to high temperatures up to 300℃."
+"fit.snapmaker-u1" = "Compatibility Snapmaker U1"
+"mount" = "Integrated design allows for easy replacement."
+"specs.weight" = "Product Weight 28g"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-u1/specs"
+read = "2026-12-31"
+
+[sources.quotes]
+"filament_diameters_um" = "Filament Diameter 1.75mm"

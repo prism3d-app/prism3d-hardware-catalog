@@ -1,0 +1,88 @@
+id = "snapmaker-2-print-sheet"
+brand = "snapmaker"
+name = "Print Sheet with Double Sided Printing Stickers for Snapmaker 2.0"
+
+[sides]
+
+[sides.a]
+surface = "smooth-coated"
+label = "Double-sided printing sticker"
+
+[sides.b]
+surface = "smooth-coated"
+label = "Double-sided printing sticker"
+
+[variants]
+
+[variants.a150]
+name = "A150"
+format = "snapmaker-2-a150"
+thickness_mm = 1.5
+
+[variants.a150.specs]
+
+[variants.a150.specs.weight]
+value = 0.29
+unit = "kg"
+
+[variants.a150.fit]
+
+[variants.a150.fit.snapmaker-2]
+level = "drop-in"
+condition = "A150"
+
+[variants.a250]
+name = "A250T/F250/A250"
+format = "snapmaker-2-a250"
+thickness_mm = 1.5
+
+[variants.a250.specs]
+
+[variants.a250.specs.weight]
+value = 0.53
+unit = "kg"
+
+[variants.a350]
+name = "A350T/F350/A350"
+format = "snapmaker-2-a350"
+thickness_mm = 1.5
+
+[variants.a350.specs]
+
+[variants.a350.specs.weight]
+value = 0.93
+unit = "kg"
+
+[variants.a350.fit]
+
+[variants.a350.fit.snapmaker-2]
+level = "drop-in"
+variants = ["a350t", "f350"]
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/print-sheet-with-double-sided-printing-stickers-for-snapmaker-2-0"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/print-sheet-with-double-sided-printing-stickers-for-snapmaker-2-0"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.surface" = "Custom Double-sided Coating"
+"sides.b.surface" = "Custom Double-sided Coating"
+"sides.a.label" = "Print Sheet with Double Sided Printing Stickers for Snapmaker 2.0"
+"sides.b.label" = "Print Sheet with Double Sided Printing Stickers for Snapmaker 2.0"
+"variants.a150" = "Product Model A150 A250 A350"
+"variants.a250" = "Product Model A150 A250 A350"
+"variants.a350" = "Product Model A150 A250 A350"
+"variants.a150.thickness_mm" = "174 × 174 × 1.5 mm"
+"variants.a250.thickness_mm" = "244 × 264 × 1.5 mm"
+"variants.a350.thickness_mm" = "334 × 364 × 1.5 mm"
+"variants.a150.specs.weight" = "0.29 kg / 0.64 lbs."
+"variants.a250.specs.weight" = "0.53 kg / 1.17 lbs."
+"variants.a350.specs.weight" = "0.93 kg / 2.05 lbs."
+"variants.a150.fit.snapmaker-2" = "Compatibility • Snapmaker 2.0"
+"variants.a350.fit.snapmaker-2" = "Compatibility • Snapmaker 2.0"

@@ -1,0 +1,76 @@
+id = "snapmaker-2-dual-extrusion-module"
+brand = "snapmaker"
+name = "Snapmaker 2.0 Dual Extrusion 3D Printing Module"
+hotend_mount = "snapmaker-dual-extrusion"
+
+[limits]
+max_nozzle_c = 300
+max_flow_mm3_s = 20
+
+[fit]
+
+[fit.snapmaker-2]
+level = "drop-in"
+condition = "Snapmaker 2.0 A350T/A350/F350/A250T/A250/F250/A150"
+
+[fit.snapmaker-artisan]
+level = "drop-in"
+condition = "Installed on Artisan, the Y work area is reduced by 30 mm."
+
+[specs]
+
+[specs.dimensions]
+value = "108*70*133"
+unit = "mm"
+
+[specs.weight]
+value = 1.0
+unit = "kg"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.nozzle-material]
+value = "Brass"
+
+[specs.gear-ratio]
+value = "7.5:1"
+
+[specs.recommended-printing-speed]
+value = 100
+unit = "mm/s"
+conditions = "Maximum recommended printing speed"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
+read = "2026-12-31"
+
+[sources.quotes]
+"fit.snapmaker-2" = "Snapmaker 2.0 A350T/A350/F350/A250T/A250/F250/A150"
+"limits.max_nozzle_c" = "Max. Nozzle Temperature 300°C"
+"limits.max_flow_mm3_s" = "Flow 20 mm³/s"
+"hotend_mount" = "Quick Swap Hot Ends"
+"specs.dimensions" = "Dimensions (W × D × H) 108 mm × 70 mm × 133 mm"
+"specs.weight" = "Weight 1.0 kg"
+"specs.included-nozzle-diameter" = "Nozzle Diameter (Standard) 0.4 mm"
+"specs.nozzle-material" = "Nozzle Material (Standard) Brass"
+"specs.gear-ratio" = "7.5:1 Planetary Gears and Dual Extrusion Gears"
+"specs.recommended-printing-speed" = "Max. Recommended Printing Speed 100 mm/s"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/FAQ/AT_A_F_Series"
+read = "2026-12-31"
+
+[sources.quotes]
+"fit.snapmaker-artisan" = "When the Dual-Extruder Module for Snapmaker 2.0 is installed on Artisan, the work area of the Y-axis of the Dual-Extruder Module for Snapmaker 2.0 is reduced by 30mm."

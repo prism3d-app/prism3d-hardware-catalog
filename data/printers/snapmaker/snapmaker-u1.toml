@@ -1,0 +1,218 @@
+id = "snapmaker-u1"
+brand = "snapmaker"
+name = "Snapmaker U1"
+form = "product"
+motion = "corexy"
+plate_format = "snapmaker-u1"
+stock_plate = "snapmaker-u1-textured-pei-plate"
+
+[volume]
+height_mm = 270
+
+[volume.outline]
+polygon_mm = [[0, 0], [270, 0], [270, 270], [0, 270]]
+
+[limits]
+max_nozzle_c = 300
+max_bed_c = 100
+max_speed_mm_s = 500
+max_acceleration_mm_s2 = 20000
+max_flow_mm3_s = 32
+
+[tools]
+positions = 4
+accepts = ["snapmaker-u1-toolhead"]
+hotend_mount = "snapmaker-u1"
+
+[tools.stock]
+
+[tools.stock.1]
+toolhead = "snapmaker-u1-toolhead"
+hotend = "snapmaker-u1-stainless-steel-hot-end"
+nozzle = "snapmaker-u1-stainless-steel-hot-end-nozzle"
+
+[tools.stock.1.nozzle_variant]
+diameter_um = 400
+material = "stainless-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[tools.stock.2]
+toolhead = "snapmaker-u1-toolhead"
+hotend = "snapmaker-u1-stainless-steel-hot-end"
+nozzle = "snapmaker-u1-stainless-steel-hot-end-nozzle"
+
+[tools.stock.2.nozzle_variant]
+diameter_um = 400
+material = "stainless-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[tools.stock.3]
+toolhead = "snapmaker-u1-toolhead"
+hotend = "snapmaker-u1-stainless-steel-hot-end"
+nozzle = "snapmaker-u1-stainless-steel-hot-end-nozzle"
+
+[tools.stock.3.nozzle_variant]
+diameter_um = 400
+material = "stainless-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[tools.stock.4]
+toolhead = "snapmaker-u1-toolhead"
+hotend = "snapmaker-u1-stainless-steel-hot-end"
+nozzle = "snapmaker-u1-stainless-steel-hot-end-nozzle"
+
+[tools.stock.4.nozzle_variant]
+diameter_um = 400
+material = "stainless-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[capabilities]
+
+[capabilities.enclosure]
+availability = "optional"
+part = "Top Cover for Snapmaker U1"
+
+[capabilities.air-filter]
+availability = "optional"
+part = "Top Cover for Snapmaker U1"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.auxiliary-fan]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[specs]
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.dimensions]
+value = "584*499*730"
+unit = "mm"
+
+[specs.weight]
+value = 18.2
+unit = "kg"
+
+[specs.max-power]
+value = 1150
+unit = "W"
+conditions = "1150 W (220-240 V~), 400 W (100-120V~)"
+
+[specs.display]
+value = "3.5-inch 320 × 480 Touchscreen"
+
+[specs.connectivity]
+value = "Wi-Fi (IEEE802.11b/g/n Standards, 2.4GHz), USB Flash Drive"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.nozzle-material]
+value = "Stainless Steel"
+
+[specs.included-build-plate]
+value = "Textured PEI Steel Sheet"
+
+[specs.swap-time]
+value = 5
+unit = "s"
+conditions = "Toolhead swap"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/snapmaker-u1-3d-printer"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-u1/specs"
+read = "2026-12-31"
+
+[sources.quotes]
+"form" = "Snapmaker U1"
+"volume" = "Build Volume 270mm × 270mm × 270mm"
+"limits.max_nozzle_c" = "Max Nozzle Temperature 300°C"
+"limits.max_bed_c" = "Max Heated Bed Temperature 100°C"
+"limits.max_speed_mm_s" = "Max Toolhead Speed 500mm/s"
+"limits.max_acceleration_mm_s2" = "Max Acceleration Speed 20,000mm/s²"
+"limits.max_flow_mm3_s" = "Max Flow for Hot End 32mm³/s"
+"tools" = "Toolheads Included 4"
+"capabilities.part-cooling-fan" = "Main & Auxiliary Part Cooling Fans"
+"capabilities.auxiliary-fan" = "Main & Auxiliary Part Cooling Fans"
+"capabilities.camera" = "Live View Camera 2 Megapixel Built-in Chamber Camera"
+"capabilities.filament-runout-sensor" = "Filament Run-Out Detection Supported"
+"capabilities.automatic-bed-leveling" = "Heated Bed Leveling Mesh Bed Leveling"
+"capabilities.power-loss-recovery" = "Power Loss Recovery Supported"
+"specs.filament-diameter" = "Filament Diameter 1.75mm"
+"specs.dimensions" = "Dimensions 584mm × 499mm × 730mm"
+"specs.weight" = "Weight 18.2kg"
+"specs.max-power" = "Max Input Power 1150 W (220-240 V~), 400 W (100-120V~)"
+"specs.display" = "Touchscreen 3.5-inch 320 × 480 Touchscreen"
+"specs.connectivity" = "Data Transmission Methods Wi-Fi (IEEE802.11b/g/n Standards, 2.4GHz), USB Flash Drive"
+"specs.included-nozzle-diameter" = "Nozzle Diameter 0.4mm"
+"specs.nozzle-material" = "Nozzle Stainless Steel"
+"plate_format" = "Build Plate Flexible Steel Sheet with PEI Surface"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-u1"
+read = "2026-12-31"
+
+[sources.quotes]
+"motion" = "a robust CoreXY system"
+"capabilities.enclosure" = "The optional U1 Top Cover creates a stable, enclosed environment"
+"specs.swap-time" = "the printer swaps one complete toolhead for another in just 5 seconds"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/top-cover-for-snapmaker-u1"
+read = "2026-12-31"
+
+[sources.quotes]
+"capabilities.air-filter" = "Cleaner air environment with a three-stage filtration system"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-u1/in-the-box"
+read = "2026-12-31"
+
+[sources.quotes]
+"stock_plate" = "Snapmaker U1 3D Printer (Textured PEI Steel Sheet)"
+"specs.included-build-plate" = "Snapmaker U1 3D Printer (Textured PEI Steel Sheet)"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/snapmaker_u1/hot_end_guide"
+read = "2026-12-31"
+
+[sources.quotes]
+"tools.stock" = "The Snapmaker U1 is equipped with 0.4 mm stainless steel hot ends as standard equipment."

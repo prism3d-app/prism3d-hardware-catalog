@@ -1,0 +1,153 @@
+id = "snapmaker-artisan"
+brand = "snapmaker"
+name = "Snapmaker Artisan"
+form = "product"
+plate_format = "snapmaker-artisan"
+stock_plate = "snapmaker-artisan-dual-textured-pei-sheet"
+
+[volume]
+height_mm = 400
+
+[volume.outline]
+polygon_mm = [[0, 0], [350, 0], [350, 400], [0, 400]]
+
+[limits]
+max_nozzle_c = 300
+max_bed_c = 110
+
+[tools]
+positions = 2
+accepts = ["snapmaker-artisan-dual-extrusion-module"]
+hotend_mount = "snapmaker-dual-extrusion"
+
+[tools.stock]
+
+[tools.stock.1]
+toolhead = "snapmaker-artisan-dual-extrusion-module"
+hotend = "snapmaker-dual-extrusion-hot-end"
+nozzle = "snapmaker-dual-extrusion-hot-end-nozzle"
+
+[tools.stock.1.nozzle_variant]
+diameter_um = 400
+material = "brass"
+filament_diameter_um = 1750
+
+[tools.stock.2]
+toolhead = "snapmaker-artisan-dual-extrusion-module"
+hotend = "snapmaker-dual-extrusion-hot-end"
+nozzle = "snapmaker-dual-extrusion-hot-end-nozzle"
+
+[tools.stock.2.nozzle_variant]
+diameter_um = 400
+material = "brass"
+filament_diameter_um = 1750
+
+[capabilities]
+
+[capabilities.enclosure]
+availability = "stock"
+
+[capabilities.door-sensor]
+availability = "stock"
+
+[specs]
+
+[specs.dimensions]
+value = "580*620*634"
+unit = "mm"
+conditions = "Machine without enclosure"
+
+[specs.display]
+value = "7 inches"
+
+[specs.connectivity]
+value = "Wi-Fi, USB cable, USB flash drive"
+
+[specs.supported-nozzle-diameters]
+value = "0.2, 0.4, 0.6, 0.8"
+unit = "mm"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.nozzle-material]
+value = "Brass"
+
+[specs.included-build-plate]
+value = "Dual Textured PEI Sheet"
+
+[specs.dual-nozzle-print-width]
+value = 350
+unit = "mm"
+
+[specs.single-nozzle-print-width]
+value = 400
+unit = "mm"
+conditions = "Right nozzle; left nozzle only 375 mm"
+
+[specs.recommended-printing-speed]
+value = 180
+unit = "mm/s"
+conditions = "Maximum recommended printing speed"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/snapmaker-artisan-3-in-1-3d-printer"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-artisan/specs"
+read = "2026-12-31"
+
+[sources.quotes]
+"form" = "Snapmaker Artisan 3-in-1 3D Printer"
+"volume" = "Work Area (W × D × H) 350 mm × 400 mm × 400 mm (Dual Nozzle) 375 mm × 400 mm × 400 mm (Left Nozzle) 400 mm × 400 mm × 400 mm (Right Nozzle)"
+"limits.max_nozzle_c" = "Max. Nozzle Temperature 300℃"
+"limits.max_bed_c" = "Max. Heated Bed Temperature (Inner Zone) 110°C"
+"specs.dimensions" = "Dimensions (Machine) 580 mm × 620 mm × 634 mm"
+"specs.display" = "Touchscreen Size 7 inches"
+"specs.connectivity" = "Data Transmission Methods Wi-Fi, USB cable, USB flash drive"
+"specs.supported-nozzle-diameters" = "Nozzle Diameter (Optional) 0.2 mm, 0.6 mm, 0.8 mm"
+"specs.included-nozzle-diameter" = "Nozzle Diameter (Standard) 0.4 mm"
+"specs.nozzle-material" = "Nozzle Material (Standard) Brass"
+"specs.included-build-plate" = "Build Plate Dual Textured PEI Sheet"
+"stock_plate" = "Build Plate Dual Textured PEI Sheet"
+"plate_format" = "Build Plate Dual Textured PEI Sheet"
+"specs.dual-nozzle-print-width" = "350 mm × 400 mm × 400 mm (Dual Nozzle)"
+"specs.single-nozzle-print-width" = "400 mm × 400 mm × 400 mm (Right Nozzle)"
+"specs.recommended-printing-speed" = "Max. Recommended Printing Speed 180 mm/s"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-artisan/in-the-box"
+read = "2026-12-31"
+
+[sources.quotes]
+"tools" = "Dual Extrusion Module × 1"
+"tools.stock" = "Dual Extrusion Module × 1"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/snapmaker-artisan-3-in-1-3d-printer"
+read = "2026-12-31"
+
+[sources.quotes]
+"capabilities.enclosure" = "Laser-proof and Dust-proof Enclosure Included"
+"capabilities.door-sensor" = "We embedded door-detection sensor in the Enclosure"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
+read = "2026-12-31"
+
+[sources.quotes]
+"tools.hotend_mount" = "Buy hot ends with a 0.2, 0.6, 0.8 mm diameter and 0.4 mm hardened hot end from our store. They are compatible with Dual Extrusion Modules for 2.0 and for Artisan."

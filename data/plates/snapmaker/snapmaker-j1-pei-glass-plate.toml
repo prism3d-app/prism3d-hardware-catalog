@@ -1,0 +1,59 @@
+id = "snapmaker-j1-pei-glass-plate"
+brand = "snapmaker"
+name = "PEI Glass Plate for Snapmaker J1/J1s"
+format = "snapmaker-j1"
+
+[sides]
+
+[sides.a]
+surface = "pei-coated-glass"
+label = "PEI-coated side"
+
+[sides.b]
+surface = "glass"
+label = "Glass side"
+
+[sides.b.guidance]
+
+[sides.b.guidance.tpu]
+suitability = "possible"
+
+[fit]
+
+[fit.snapmaker-j1]
+level = "drop-in"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/FAQ/J1"
+read = "2026-12-31"
+
+[sources.quotes]
+"fit.snapmaker-j1" = "Build Plate PEI glass plate"
+"format" = "Build Plate PEI glass plate"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/snapmaker_j1/manual/choosing_the_proper_build_plate_side"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.surface" = "The glass build plate of J1/J1s is double-sided, one being glass and the other PEI-coated"
+"sides.b.surface" = "The glass build plate of J1/J1s is double-sided, one being glass and the other PEI-coated"
+"sides.a.label" = "the other PEI-coated"
+"sides.b.label" = "one being glass"
+"sides.b.guidance.tpu" = "When printing with TPU."
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/snapmaker_j1/manual/User_Manual/Product_Introduction"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides" = "PEI Glass Plate"

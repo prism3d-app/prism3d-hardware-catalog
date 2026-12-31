@@ -1,0 +1,149 @@
+id = "snapmaker-j1"
+brand = "snapmaker"
+name = "Snapmaker J1/J1s"
+form = "product"
+plate_format = "snapmaker-j1"
+stock_plate = "snapmaker-j1-pei-glass-plate"
+
+[volume]
+height_mm = 200
+
+[volume.outline]
+polygon_mm = [[0, 0], [300, 0], [300, 200], [0, 200]]
+
+[limits]
+max_nozzle_c = 300
+max_bed_c = 100
+max_speed_mm_s = 350
+
+[tools]
+positions = 2
+hotend_mount = "snapmaker-j1"
+
+[tools.stock]
+
+[tools.stock.1]
+hotend = "snapmaker-j1-hot-end"
+nozzle = "snapmaker-j1-hot-end-nozzle"
+
+[tools.stock.1.nozzle_variant]
+diameter_um = 400
+material = "brass"
+filament_diameter_um = 1750
+
+[tools.stock.2]
+hotend = "snapmaker-j1-hot-end"
+nozzle = "snapmaker-j1-hot-end-nozzle"
+
+[tools.stock.2.nozzle_variant]
+diameter_um = 400
+material = "brass"
+filament_diameter_um = 1750
+
+[capabilities]
+
+[capabilities.enclosure]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[specs]
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.dimensions]
+value = "539*401*464"
+unit = "mm"
+
+[specs.weight]
+value = 25
+unit = "kg"
+
+[specs.layer-height-range]
+value = "0.05-0.3"
+unit = "mm"
+conditions = "0.4 mm nozzle"
+
+[specs.display]
+value = "5-inch, Android OS, 1280 × 720 pixels"
+
+[specs.connectivity]
+value = "Wi-Fi, USB cable, USB flash drive"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.supported-nozzle-diameters]
+value = "0.2, 0.4, 0.6, 0.8"
+unit = "mm"
+
+[specs.included-build-plate]
+value = "PEI glass plate"
+
+[specs.max-acceleration]
+value = 10000
+unit = "mm/s²"
+conditions = "Fast performance mode; Default 8000, Silent 3000"
+
+[specs.operating-temperature-min]
+value = 10
+unit = "°C"
+
+[specs.operating-temperature-max]
+value = 35
+unit = "°C"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/FAQ/J1"
+read = "2026-12-31"
+
+[sources.quotes]
+"form" = "J1/J1s Printer"
+"volume" = "Build Volume (Default & Backup Mode) 300 × 200 × 200 mm"
+"limits.max_nozzle_c" = "Max Nozzle Temperature 300℃"
+"limits.max_bed_c" = "Max Heated Bed Temperature 100℃"
+"limits.max_speed_mm_s" = "The maximum speed of the J1/J1s Printer is 350 mm/s"
+"tools" = "Extruder System Independent Dual Extruders (IDEX)"
+"specs.filament-diameter" = "Filament Diameter 1.75 mm"
+"specs.dimensions" = "Dimensions 539 × 401 × 464 mm"
+"specs.weight" = "Weight 25 kg"
+"specs.layer-height-range" = "Layer Height (0.4 mm nozzle) 0.05–0.3 mm"
+"specs.display" = "Touchscreen 5-inch, Android OS, 1280 × 720 pixels"
+"specs.connectivity" = "Data Transmission Methods Wi-Fi, USB cable, USB flash drive"
+"specs.included-nozzle-diameter" = "Nozzle Diameter 0.4 mm (included)"
+"specs.supported-nozzle-diameters" = "Optional: 0.2 mm / 0.6 mm / 0.8 mm / hardened (sold separately)"
+"specs.included-build-plate" = "Build Plate PEI glass plate"
+"stock_plate" = "Build Plate PEI glass plate"
+"plate_format" = "Build Plate PEI glass plate"
+"specs.operating-temperature-min" = "Operating Environment 10ºC–35ºC"
+"specs.operating-temperature-max" = "Operating Environment 10ºC–35ºC"
+"tools.stock" = "Nozzle Diameter 0.4 mm (included)"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/snapmaker_j1/manual/User_Manual/Product_Introduction"
+read = "2026-12-31"
+
+[sources.quotes]
+"capabilities.enclosure" = "Enclosure Door"
+"tools.hotend_mount" = "Hot End"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/snapmaker_j1/manual/performance"
+read = "2026-12-31"
+
+[sources.quotes]
+"capabilities.power-loss-recovery" = "In the case of Power Loss Recovery, the machine will resume printing in the same mode"
+"specs.max-acceleration" = "Max. Acceleration 3000 mm/s^2 8000 mm/s^2 10000 mm/s^2"

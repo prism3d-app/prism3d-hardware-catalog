@@ -32,3 +32,7 @@ url = "https://www.prusa3d.com/"
 [terms.e3d]
 name = "E3D"
 url = "https://e3d-online.com/"
+
+[terms.snapmaker]
+name = "Snapmaker"
+url = "https://www.snapmaker.com/"

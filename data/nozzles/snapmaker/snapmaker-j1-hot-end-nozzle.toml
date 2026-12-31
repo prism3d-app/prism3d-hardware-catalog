@@ -1,0 +1,73 @@
+id = "snapmaker-j1-hot-end-nozzle"
+brand = "snapmaker"
+name = "Hot Ends for Snapmaker J1/J1s"
+interface = "snapmaker-j1"
+
+[limits]
+max_nozzle_c = 300
+
+[fit]
+
+[fit.snapmaker-j1]
+level = "drop-in"
+
+[[variants]]
+diameter_um = 200
+material = "brass"
+filament_diameter_um = 1750
+
+[[variants]]
+diameter_um = 400
+material = "brass"
+filament_diameter_um = 1750
+
+[[variants]]
+diameter_um = 600
+material = "brass"
+filament_diameter_um = 1750
+
+[[variants]]
+diameter_um = 800
+material = "brass"
+filament_diameter_um = 1750
+
+[[variants]]
+diameter_um = 400
+material = "hardened-steel"
+filament_diameter_um = 1750
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-j1-3d-printing-module"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-j1-3d-printing-module"
+read = "2026-12-31"
+
+[sources.quotes]
+"variants" = "Nozzle Material H59 Brass"
+"interface" = "the Threaded Connection assembled hot ends support individual nozzle swapping"
+"fit.snapmaker-j1" = "Compatibility: Snapmaker J1/J1s"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/snapmaker_j1/manual/replace_hot_end"
+read = "2026-12-31"
+
+[sources.quotes]
+"variants" = "Hot Ends (0.2mm/0.4mm/0.6mm/0.8mm) or Hot Ends (0.4mm, Hardened Steel)"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/FAQ/J1"
+read = "2026-12-31"
+
+[sources.quotes]
+"limits.max_nozzle_c" = "Max Nozzle Temperature 300℃"

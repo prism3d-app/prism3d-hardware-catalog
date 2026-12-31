@@ -1,0 +1,50 @@
+id = "snapmaker-artisan-textured-smooth-pei-sheet"
+brand = "snapmaker"
+name = "Dual Textured and Smooth PEI Sheet for Snapmaker Artisan"
+format = "snapmaker-artisan"
+thickness_mm = 0.5
+
+[sides]
+
+[sides.a]
+surface = "textured-pei"
+label = "Textured PEI Sheet"
+
+[sides.b]
+surface = "smooth-pei"
+label = "Smooth PEI Sheet"
+
+[sides.b.guidance]
+
+[sides.b.guidance.petg]
+suitability = "not-recommended"
+
+[sides.b.guidance.tpu]
+suitability = "not-recommended"
+
+[fit]
+
+[fit.snapmaker-artisan]
+level = "drop-in"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/textured-and-smooth-pei-steel-plate-for-snapmaker-artisan"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/textured-and-smooth-pei-steel-plate-for-snapmaker-artisan"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.surface" = "Dual Textured and Smooth PEI Sheet"
+"sides.b.surface" = "Dual Textured and Smooth PEI Sheet"
+"sides.a.label" = "Textured PEI Sheet"
+"sides.b.label" = "Smooth PEI Sheet"
+"sides.b.guidance.petg" = "When printing on the smooth PEI plate, it is not recommended to print highly adhesive filaments like PETG and TPU."
+"sides.b.guidance.tpu" = "When printing on the smooth PEI plate, it is not recommended to print highly adhesive filaments like PETG and TPU."
+"thickness_mm" = "Thickness 0.5mm"
+"fit.snapmaker-artisan" = "Snapmaker Artisan"
+"format" = "Usable Print Size 400×400mm"

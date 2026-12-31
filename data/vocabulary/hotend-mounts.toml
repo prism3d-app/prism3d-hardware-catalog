@@ -4,3 +4,19 @@ vocabulary = "hotend-mounts"
 [terms.prusa-nextruder]
 name = "Prusa Nextruder"
 description = "Thumbscrew quick-swap hotend mount in the Prusa Nextruder."
+
+[terms.snapmaker-u1]
+name = "Snapmaker U1"
+description = "Hot end mount in a Snapmaker U1 toolhead; the integrated hot end is replaced as a whole."
+
+[terms.snapmaker-dual-extrusion]
+name = "Snapmaker Dual Extrusion Module"
+description = "Quick-swap hot end mount of the Snapmaker Artisan and Snapmaker 2.0 Dual Extrusion 3D Printing Modules."
+
+[terms.snapmaker-j1]
+name = "Snapmaker J1/J1s"
+description = "Hot end mount of the Snapmaker J1/J1s extruders."
+
+[terms.snapmaker-2-single-extrusion]
+name = "Snapmaker 2.0 3D Printing Module"
+description = "Quick-release hot end mount of the Snapmaker 2.0 single-extrusion 3D Printing Module."

@@ -1,0 +1,30 @@
+id = "snapmaker-u1-toolhead"
+brand = "snapmaker"
+name = "Snapmaker U1 Toolhead"
+hotend_mount = "snapmaker-u1"
+
+[fit]
+
+[fit.snapmaker-u1]
+level = "drop-in"
+
+[capabilities]
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/toolhead-1-left-slot-for-snapmaker-u1"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/toolhead-1-left-slot-for-snapmaker-u1"
+read = "2026-12-31"
+
+[sources.quotes]
+"hotend_mount" = "A complete, ready-to-use toolhead with a pre-installed hotend."
+"fit.snapmaker-u1" = "Includes 1 toolhead, compatible with Slot 1."
+"capabilities.filament-runout-sensor" = "Integrated filament runout detection monitors filament status in real time"

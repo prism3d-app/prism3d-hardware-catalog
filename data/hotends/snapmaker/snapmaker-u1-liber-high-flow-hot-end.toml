@@ -1,0 +1,31 @@
+id = "snapmaker-u1-liber-high-flow-hot-end"
+brand = "snapmaker"
+name = "Snapmaker × Phaetus Liber™ High Flow Hotend for U1"
+mount = "snapmaker-u1"
+
+[fit]
+
+[fit.snapmaker-u1]
+level = "drop-in"
+
+[[nozzles]]
+diameter_um = 400
+material = "hardened-steel"
+flow = "high-flow"
+filament_diameter_um = 1750
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/liber-high-flow-hotend"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/liber-high-flow-hotend"
+read = "2026-12-31"
+
+[sources.quotes]
+"nozzles" = "DLC-coated hardened steel for wear resistance."
+"fit.snapmaker-u1" = "Compatibility Snapmaker U1"
+"mount" = "Integrated design allows for easy replacement."

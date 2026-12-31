@@ -1,0 +1,41 @@
+id = "snapmaker-u1-textured-pei-plate"
+brand = "snapmaker"
+name = "PEI Steel Plate (Textured, for Snapmaker U1)"
+format = "snapmaker-u1"
+thickness_mm = 0.5
+
+[sides]
+
+[sides.a]
+surface = "textured-pei"
+label = "Textured PEI Steel Plate"
+
+[fit]
+
+[fit.snapmaker-u1]
+level = "drop-in"
+
+[specs]
+
+[specs.weight]
+value = 0.32
+unit = "kg"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/pei-steel-plate-textured-for-snapmaker-u1"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/pei-steel-plate-textured-for-snapmaker-u1"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.surface" = "PEI Steel Plate (Textured, for Snapmaker U1)"
+"sides.a.label" = "Textured PEI Steel Plate"
+"thickness_mm" = "Thickness 0.5mm"
+"fit.snapmaker-u1" = "Compatibility Snapmaker U1"
+"specs.weight" = "Product Weight 0.32kg (0.51kg with Package)"
+"format" = "Compatibility Snapmaker U1"

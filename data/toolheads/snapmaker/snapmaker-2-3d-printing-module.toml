@@ -1,0 +1,67 @@
+id = "snapmaker-2-3d-printing-module"
+brand = "snapmaker"
+name = "Snapmaker 2.0 3D Printing Module"
+hotend_mount = "snapmaker-2-single-extrusion"
+
+[limits]
+max_nozzle_c = 275
+max_flow_mm3_s = 9
+
+[fit]
+
+[fit.snapmaker-2]
+level = "drop-in"
+
+[capabilities]
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[specs]
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.layer-height-range]
+value = "0.05-0.30"
+unit = "mm"
+
+[specs.weight]
+value = 0.8
+unit = "kg"
+conditions = "Package weight"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/3d-printing-module-for-snapmaker-2-0"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/3d-printing-module-for-snapmaker-2-0"
+read = "2026-12-31"
+
+[sources.quotes]
+"fit.snapmaker-2" = "Compatibility • Snapmaker 2.0"
+"limits.max_nozzle_c" = "Max Nozzle Temperature 275°C"
+"capabilities.filament-runout-sensor" = "Filament run out sensor equipped for quick recovery"
+"capabilities.automatic-bed-leveling" = "Induction sensor embedded for auto leveling"
+"specs.included-nozzle-diameter" = "Nozzle Diameter 0.4 mm"
+"specs.layer-height-range" = "Layer Resolution 50–300 microns"
+"specs.weight" = "Weight 0.8 kg"
+"hotend_mount" = "Quick release hot end mechanism for easier replacement and maintenance"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/FAQ/AT_A_F_Series"
+read = "2026-12-31"
+
+[sources.quotes]
+"limits.max_flow_mm3_s" = "Extrusion Flow 9 mm³/s 20 mm³/s"
