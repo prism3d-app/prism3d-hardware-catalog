@@ -1,0 +1,51 @@
+id = "biqu-pyrogrip"
+brand = "biqu"
+name = "PyroGrip"
+
+# The page names one surface and does not say whether the back is coated too.
+[sides.a]
+surface = "textured-pei"
+
+[variants.180]
+name = "A1 mini"
+format = "bambu-180"
+
+[variants.256]
+name = "A1/P1P/P1S/X1C/X1E/X2D"
+format = "bambu-256"
+
+[variants.256.fit.bambu-p1s]
+level = "drop-in"
+
+[variants.256.fit.bambu-x2d]
+level = "drop-in"
+
+[variants.h2c]
+name = "H2C"
+format = "bambu-h2c"
+
+[variants.h2c.fit.bambu-h2c]
+level = "drop-in"
+
+[variants.h3c]
+name = "H3C"
+format = "bambu-h2c"
+
+[variants.h3c.fit.bambu-h3c]
+level = "drop-in"
+
+# The wiki also lists 350 x 320 mm for the H2D, H2D Pro and H2S. It is left out until the plate's
+# size there is settled: another of BIQU's charts gives the H2D's as 325 x 350 mm.
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "bigtreetech"
+url = "https://neo.bttwiki.com/en/docs/accessories-docs/build-plate/pyrogrip/"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.surface" = "The PyroGrip Build Plate is a premium PEI-coated spring steel plate"
+"variants.180" = "180 mm × 180 mm Bambu Lab A1 mini"
+"variants.256" = "256 mm × 256 mm Bambu Lab A1 Bambu Lab P1P Bambu Lab P1S Bambu Lab X1C Bambu Lab X1E Bambu Lab X2D"
+"variants.h2c" = "330 mm × 320 mm Bambu Lab H2C"
+"variants.h3c" = "330 mm × 320 mm Bambu Lab H3C (dedicated H3C plate)"

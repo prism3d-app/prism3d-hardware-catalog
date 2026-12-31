@@ -128,3 +128,13 @@ def test_what_a_printer_table_states() -> None:
         "specs.included-nozzle-diameter": 0.4,
         "specs.weight": 16.9,
     }
+
+
+def test_a_bare_weight_is_read_from_a_wiki_only() -> None:
+    rows = [("Weight", "143g"), ("Gear Ratio", "11.25:1"), ("Filament diameter and tolerance", "1.75mm\u00b10.05mm")]
+    assert "specs.weight" not in page_specs.read("extruders", rows)
+    assert {path: found.value for path, found in page_specs.read("extruders", rows, wiki=True).items()} == {
+        "specs.weight": 0.143,
+        "specs.gear-ratio": "11.25:1",
+        "filament_diameters_um": (1750,),
+    }

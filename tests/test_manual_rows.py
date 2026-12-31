@@ -51,7 +51,7 @@ def test_rows_come_from_the_pdf_text(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_a_manual_is_cited_with_its_digest() -> None:
-    page = draft_pages.Page("printers", "https://allowed.example/a.pdf", "a", "A", "flashforge")
+    page = draft_pages.Page("printers", "https://allowed.example/a.pdf", "a", "A", "flashforge", "flashforge")
     read = page_specs.read("printers", manual_rows.lines(PAGES))
     text = draft_pages.entry(page, read, units={}, day=datetime.date(2026, 12, 31), document=b"pdf")
     source = tomllib.loads(text)["sources"][0]
