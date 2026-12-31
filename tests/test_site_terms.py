@@ -163,3 +163,21 @@ def test_the_command_fails_on_a_file_that_is_wrong(tmp_path: Path, monkeypatch: 
 
     with pytest.raises(SystemExit, match="expected verdict"):
         main()
+
+
+@pytest.mark.parametrize(
+    ("url", "refused"),
+    [
+        ("https://storage.googleapis.com/prusa3d-content-prod-14e8-wordpress-prusament-prod/sheet.pdf", True),
+        ("https://s3.us-west-2.amazonaws.com/snapmaker.com/download/manual/sheet.pdf", True),
+        ("https://cdn.shopify.com/s/files/1/0685/7578/9245/files/sheet.pdf", True),
+        ("https://cdn.shopify.com/s/files/1/1619/4791/files/image.jpg", False),
+        ("https://store.bblcdn.com/s7/default/sheet.pdf", False),
+        ("https://store.bblcdn.eu/s8/default/sheet.pdf", False),
+    ],
+)
+def test_a_sites_files_on_another_host_carry_its_verdict(url: str, refused: bool) -> None:
+    entries = load()
+
+    assert covering(url, entries) is not None
+    assert (refusal(url, entries) is not None) is refused

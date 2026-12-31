@@ -12,6 +12,9 @@
 #                           platform's stock clause or a limit to personal use: `clause` quotes it, briefly
 #             refused       the maker's own words forbid automated reading: `clause` quotes where, briefly
 #   note      what was found, and what was not
+#
+# A site that serves its files from a host of another name, such as a CDN or a storage bucket, has an entry
+# for that host too, with the site's terms and verdict. On a host many stores share, `path` names the store's.
 
 [[site]]
 host = 'prusa3d.com'
@@ -22,12 +25,30 @@ clause = 'Art. 9.1: "the user is obliged to refrain from any activities aimed at
 note = "Prusa Research's own terms, in force from 20 April 2026, as recorded in the filament catalog. Covers help.prusa3d.com, whose footer links these terms and whose robots.txt asks for a crawl delay of 10 seconds."
 
 [[site]]
+host = 'storage.googleapis.com'
+path = '/prusa3d-content-prod-14e8-wordpress-prusament-prod/'
+terms = 'https://www.prusa3d.com/page/general-terms-and-conditions-of-use-of-the-prusa-websites_231226/'
+reviewed = "2026-12-31"
+verdict = 'refused'
+clause = 'Art. 9.1: "the user is obliged to refrain from any activities aimed at unauthorised copying, manual or automated extraction of the contents of the Websites including scraping"'
+note = "Google's host, serving prusament.com's uploads, which its own pages load; as recorded in the filament catalog. Read as the contents of the Websites, the stricter reading."
+
+[[site]]
 host = 'snapmaker.com'
 terms = 'https://www.snapmaker.com/terms-of-use'
 reviewed = "2026-12-30"
 verdict = 'refused'
 clause = '8.5: "Without prior permission from Snapmaker, no third party shall use website, product, or service data or information, including but not limited to copying, downloading, crawling, or mining, from the website, product, or service"'
 note = "Snapmaker's own terms, last updated June 10, 2026, as recorded in the filament catalog. 6.7.3 and 8.6 forbid crawlers and AI tools besides. Covers wiki.snapmaker.com, which shows no terms of its own."
+
+[[site]]
+host = 's3.us-west-2.amazonaws.com'
+path = '/snapmaker.com/'
+terms = 'https://www.snapmaker.com/terms-of-use'
+reviewed = "2026-12-31"
+verdict = 'refused'
+clause = '8.5: "Without prior permission from Snapmaker, no third party shall use website, product, or service data or information, including but not limited to copying, downloading, crawling, or mining, from the website, product, or service"'
+note = "Amazon's host: a bucket named snapmaker.com, holding Snapmaker's documents, as recorded in the filament catalog."
 
 [[site]]
 host = 'elegoo.com'
@@ -44,6 +65,33 @@ reviewed = "2026-12-30"
 verdict = 'refused'
 clause = '15.1(2): "using crawlers, scripts, AI batch tools or other automated means to scrape, copy or mirror platform content in batches without written permission (applies to both commercial and non-commercial scenarios)"'
 note = "Anycubic's own terms, undated; the same text is on store.anycubic.com. 6.3(3) names batch scraping of product parameters. Covers wiki.anycubic.com, which shows no terms of its own."
+
+[[site]]
+host = 'cdn.shopify.com'
+path = '/s/files/1/0245/5519/'
+terms = 'https://www.anycubic.com/en/termsService'
+reviewed = "2026-12-31"
+verdict = 'refused'
+clause = '15.1(2): "using crawlers, scripts, AI batch tools or other automated means to scrape, copy or mirror platform content in batches without written permission (applies to both commercial and non-commercial scenarios)"'
+note = "A store on Shopify's shared host that serves Anycubic's data sheets, as the Open Filament Database links them. That the store is Anycubic's is judged from the files' names; recorded, as the stricter reading."
+
+[[site]]
+host = 'cdn.shopify.com'
+path = '/s/files/1/0685/7578/'
+terms = 'https://www.anycubic.com/en/termsService'
+reviewed = "2026-12-31"
+verdict = 'refused'
+clause = '15.1(2): "using crawlers, scripts, AI batch tools or other automated means to scrape, copy or mirror platform content in batches without written permission (applies to both commercial and non-commercial scenarios)"'
+note = "A store on Shopify's shared host that serves Anycubic's data sheets, as the Open Filament Database links them. That the store is Anycubic's is judged from the files' names; recorded, as the stricter reading."
+
+[[site]]
+host = 'cdn.shopify.com'
+path = '/s/files/1/0698/1235/'
+terms = 'https://www.anycubic.com/en/termsService'
+reviewed = "2026-12-31"
+verdict = 'refused'
+clause = '15.1(2): "using crawlers, scripts, AI batch tools or other automated means to scrape, copy or mirror platform content in batches without written permission (applies to both commercial and non-commercial scenarios)"'
+note = "A store on Shopify's shared host that serves Anycubic's data sheets, as the Open Filament Database links them. That the store is Anycubic's is judged from the files' names; recorded, as the stricter reading."
 
 [[site]]
 host = 'wiki.bambulab.com'
@@ -66,6 +114,20 @@ terms = 'https://bambulab.com/en/policies/page/store-tos'
 reviewed = "2026-12-30"
 verdict = 'allowed'
 note = "Online Store Terms of Sales last updated 28 October 2026, read in a browser. They cover every user who accesses or browses the regional stores, as us.store.bambulab.com, and are terms of sale: nothing on automated access or copying. 3.3(b) forbids circumventing the store's security or risk-control measures, so a client the store turns away is not disguised or retried. 7.2(a) and 10 limit purchased products to personal use."
+
+[[site]]
+host = 'store.bblcdn.com'
+terms = 'https://bambulab.com/en/policies/page/store-tos'
+reviewed = "2026-12-31"
+verdict = 'allowed'
+note = "Bambu Lab's document and image host for its stores."
+
+[[site]]
+host = 'store.bblcdn.eu'
+terms = 'https://bambulab.com/en/policies/page/store-tos'
+reviewed = "2026-12-31"
+verdict = 'allowed'
+note = "Bambu Lab's document and image host for its stores, the European one."
 
 [[site]]
 host = 'store.creality.com'
@@ -130,6 +192,15 @@ reviewed = "2026-12-30"
 verdict = 'unconsidered'
 clause = '12(i): "to spam, phish, pharm, pretext, spider, crawl, or scrape"'
 note = "The store platform's stock terms, undated."
+
+[[site]]
+host = 'cdn.shopify.com'
+path = '/s/files/1/1619/4791/'
+terms = 'https://biqu.equipment/policies/terms-of-service'
+reviewed = "2026-12-31"
+verdict = 'unconsidered'
+clause = '12(i): "to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "BIQU's store on Shopify's shared host, as its product pages load from it."
 
 [[site]]
 host = 'bigtree-tech.com'
