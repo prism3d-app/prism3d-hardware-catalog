@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 #: Words that mark a label as a specification's.
 _SPEC = re.compile(
     r"volume|size|dimension|weight|temp|speed|velocity|acceleration|flow|diameter|nozzle|hot ?end|extruder"
-    r"|gear|bed|plate|chamber|filament|material|power|voltage|motion|kinematic|leveling|camera|filter|enclosure",
+    r"|gear|e-?steps|drive|bed|plate|chamber|filament|material|power|voltage|motion|kinematic|leveling|camera|filter|enclosure",
     re.IGNORECASE,
 )
 _HIDDEN = {"script", "style", "svg", "nav", "header", "footer", "noscript", "template"}
