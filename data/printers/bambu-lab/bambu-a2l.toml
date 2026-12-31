@@ -10,6 +10,7 @@ height_mm = 325
 polygon_mm = [[0, 0], [330, 0], [330, 320], [0, 320]]
 
 [limits]
+max_acceleration_mm_s2 = 10000
 max_nozzle_c = 300
 max_bed_c = 80
 max_speed_mm_s = 500
@@ -55,6 +56,14 @@ availability = "stock"
 [capabilities.power-loss-recovery]
 availability = "stock"
 
+[capabilities.filament-tangle-sensor]
+availability = "stock"
+
+[specs.max-power]
+value = 1000
+unit = "W"
+conditions = "at 220 V; 1000 W at 110 V"
+
 [[sources]]
 grade = "quoted"
 kind = "sheet"
@@ -64,6 +73,9 @@ sha256 = "abda03fbba296bf1d04a8833d9444b642531685b447845509c57a7f97e13394f"
 read = "2026-12-31"
 
 [sources.quotes]
+"limits.max_acceleration_mm_s2" = "Max Acceleration of Toolhead 10 m/s²"
+"capabilities.filament-tangle-sensor" = "Filament Tangle Sensor Supported"
+"specs.max-power" = "Max Power* High-voltage Version: 1000 W@220 V Low-voltage Version: 1000 W@110 V"
 "volume" = "Build Volume (W*D*H) 330*320*325 mm"
 "specs.dimensions" = "Physical Dimensions 544*529*505 mm"
 "specs.weight" = "Net Weight 12.8 kg"

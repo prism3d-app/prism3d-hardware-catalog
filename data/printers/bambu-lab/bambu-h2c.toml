@@ -102,6 +102,9 @@ unit = "°C"
 value = 30
 unit = "°C"
 
+[capabilities.filament-tangle-sensor]
+availability = "stock"
+
 [[sources]]
 grade = "quoted"
 kind = "sheet"
@@ -111,6 +114,7 @@ sha256 = "753948f563faf9459f7da6db08fadaa0b3f8105f32d8564f3eb95014cec80c92"
 read = "2026-12-30"
 
 [sources.quotes]
+"capabilities.filament-tangle-sensor" = "Filament Tangle Sensor Supported"
 form = "Included Build Plate Type Textured PEI Plate"
 tools = "Dual Nozzle Printing: 300*320*325 mm³"
 volume = "Total Volume for Two Nozzles: 330*320*325 mm³"

@@ -73,6 +73,38 @@ availability = "stock"
 [capabilities.power-loss-recovery]
 availability = "stock"
 
+[volume]
+height_mm = 260
+
+[volume.outline]
+polygon_mm = [[0, 0], [256, 0], [256, 256], [0, 256]]
+
+[tools]
+positions = 2
+
+[specs.dual-nozzle-print-width]
+value = 235.5
+unit = "mm"
+
+[capabilities.chamber-fan]
+availability = "stock"
+
+[capabilities.filament-tangle-sensor]
+availability = "stock"
+
+[specs.max-power]
+value = 1600
+unit = "W"
+conditions = "at 220 V; 1100 W at 110 V"
+
+[specs.operating-temperature-min]
+value = 10
+unit = "°C"
+
+[specs.operating-temperature-max]
+value = 30
+unit = "°C"
+
 [[sources]]
 grade = "quoted"
 kind = "sheet"
@@ -82,6 +114,14 @@ sha256 = "a1c78c54f97d47e34a391aa4a2477e7863cd494695f227a21455ee0f2b64d701"
 read = "2026-12-31"
 
 [sources.quotes]
+"volume" = "Build Volume (W*D*H) Main Nozzle Printing: 256*256*260 mm³ Auxiliary Nozzle Printing: 235.5*256*256 mm³ Dual Nozzle Printing: 235.5*256*256 mm³ Total Volume for Two Nozzles: 256*256*260 mm³"
+"specs.dual-nozzle-print-width" = "Build Volume (W*D*H) Main Nozzle Printing: 256*256*260 mm³ Auxiliary Nozzle Printing: 235.5*256*256 mm³ Dual Nozzle Printing: 235.5*256*256 mm³ Total Volume for Two Nozzles: 256*256*260 mm³"
+"capabilities.chamber-fan" = "External Exhaust Fan Closed Loop Control"
+"capabilities.filament-tangle-sensor" = "Filament Tangle Sensor Supported"
+"specs.max-power" = "Max Power³ High-voltage version: 1600 W@220 V Low-voltage version: 1100 W@110 V"
+"specs.operating-temperature-min" = "Operating Temperature 10 °C-30 °C"
+"specs.operating-temperature-max" = "Operating Temperature 10 °C-30 °C"
+tools = "Build Volume (W*D*H) Main Nozzle Printing: 256*256*260 mm³ Auxiliary Nozzle Printing: 235.5*256*256 mm³ Dual Nozzle Printing: 235.5*256*256 mm³ Total Volume for Two Nozzles: 256*256*260 mm³"
 "specs.dimensions" = "Physical Dimensions 392*406*478 mm³"
 "specs.weight" = "Net Weight 16.25 kg"
 "specs.extruder-gear-material" = "Extruder Gear Hardened Steel"

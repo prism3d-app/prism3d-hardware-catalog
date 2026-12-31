@@ -100,6 +100,9 @@ value = 2200
 unit = "W"
 conditions = "at 220 V; 1320 W at 110 V"
 
+[capabilities.filament-tangle-sensor]
+availability = "stock"
+
 [[sources]]
 grade = "quoted"
 kind = "sheet"
@@ -109,6 +112,7 @@ sha256 = "645b020fe5ebc7e4fa4e45429b4aa252103594da8c53f8c4561baa728a72faa2"
 read = "2026-12-30"
 
 [sources.quotes]
+"capabilities.filament-tangle-sensor" = "Filament Tangle Sensor Supported"
 form = "H2D Spec Sheet"
 tools = "Dual Nozzle Printing: 300*320*325 mm³"
 volume = "Total Volume for Two Nozzles: 350*320*325 mm³"

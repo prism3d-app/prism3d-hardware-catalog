@@ -37,3 +37,6 @@ name = "Power loss recovery"
 
 [terms.filament-drying]
 name = "Filament drying"
+
+[terms.filament-tangle-sensor]
+name = "Filament tangle sensor"
