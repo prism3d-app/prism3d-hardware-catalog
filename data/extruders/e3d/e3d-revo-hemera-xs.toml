@@ -3,10 +3,17 @@ brand = "e3d"
 name = "Revo Hemera XS"
 filament_diameters = { value = [1.75], unit = "mm" }
 nozzle_interface = "revo"
-integrates = ["extruder"]
+integrates = ["hotend"]
+
+[steps_per_mm]
+value = 397
+microsteps = 16
 
 [limits]
 max_nozzle = { value = 300, unit = "degC" }
+
+[specs]
+extruder-gear-material = { value = "stainless steel" }
 
 [[sources]]
 grade = "official"
@@ -19,4 +26,6 @@ fields = [
   "nozzle_interface",
   "integrates",
   "limits.max_nozzle",
+  "steps_per_mm",
+  "specs.extruder-gear-material",
 ]

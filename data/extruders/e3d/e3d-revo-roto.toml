@@ -1,0 +1,35 @@
+id = "e3d-revo-roto"
+brand = "e3d"
+name = "Revo Roto"
+filament_diameters = { value = [1.75], unit = "mm" }
+nozzle_interface = "revo"
+integrates = ["hotend"]
+
+[steps_per_mm]
+value = 2682
+microsteps = 16
+
+[limits]
+max_ambient = { value = 40, unit = "degC", conditions = "Printing PLA" }
+
+[specs]
+gear-ratio = { value = "11.262:1" }
+extrusion-force = { min = 70, unit = "N" }
+weight = { value = 157, unit = "g", conditions = "Including the Revo hotside and nozzle" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/revo-support-roto-standard-sensored"
+read = "2026-12-31"
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "integrates",
+  "steps_per_mm",
+  "limits.max_ambient",
+  "specs.gear-ratio",
+  "specs.extrusion-force",
+  "specs.weight",
+]

@@ -139,3 +139,7 @@ quantity = "speed"
 [terms.max-acceleration]
 name = "Maximum acceleration"
 quantity = "acceleration"
+
+[terms.extrusion-force]
+name = "Extrusion force"
+quantity = "force"

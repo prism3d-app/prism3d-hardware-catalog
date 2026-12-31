@@ -43,6 +43,10 @@
     "filament_diameters": {
       "$ref": "common.schema.json#/$defs/filament_diameters"
     },
+    "nozzle_interface": {
+      "description": "A term of the nozzle-interfaces vocabulary: the nozzles its built-in hotend takes.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
     "integrates": {
       "description": "A hotend built into it.",
       "type": "array",
@@ -77,6 +81,9 @@
       "properties": {
         "max_force": {
           "$ref": "common.schema.json#/$defs/force"
+        },
+        "max_nozzle": {
+          "$ref": "common.schema.json#/$defs/temperature"
         },
         "max_ambient": {
           "$ref": "common.schema.json#/$defs/temperature"

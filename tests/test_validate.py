@@ -229,3 +229,13 @@ def test_a_flow_rate_that_is_of_neither(catalog: Path, diameter: float, filament
     found = flows(catalog, rate)
 
     assert any(problem in message for message in found), found
+
+
+def test_an_extruders_nozzle_interface_is_a_term(catalog: Path) -> None:
+    path = next((catalog / "data/extruders").rglob("*.toml"))
+    text = path.read_text()
+    path.write_text('nozzle_interface = "nothing"\n' + text.replace("fields = [", 'fields = ["nozzle_interface", ', 1))
+
+    found = [str(problem) for problem in validate(catalog)]
+
+    assert any("'nothing' is not in the nozzle-interfaces vocabulary" in message for message in found), found
