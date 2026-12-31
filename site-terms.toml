@@ -22,7 +22,7 @@ terms = 'https://www.prusa3d.com/page/general-terms-and-conditions-of-use-of-the
 reviewed = "2026-12-30"
 verdict = 'refused'
 clause = 'Art. 9.1: "the user is obliged to refrain from any activities aimed at unauthorised copying, manual or automated extraction of the contents of the Websites including scraping"'
-note = "Prusa Research's own terms, in force from 20 April 2026, as recorded in the filament catalog. Covers help.prusa3d.com, whose footer links these terms and whose robots.txt asks for a crawl delay of 10 seconds."
+note = "Prusa Research's own terms, in force from 20 April 2026, as recorded in the filament catalog. Covers help.prusa3d.com, whose footer links these terms and whose robots.txt asks for a crawl delay of 10 seconds. Asked for permission on 2026-12-31."
 
 [[site]]
 host = 'storage.googleapis.com'
@@ -39,7 +39,7 @@ terms = 'https://www.snapmaker.com/terms-of-use'
 reviewed = "2026-12-30"
 verdict = 'refused'
 clause = '8.5: "Without prior permission from Snapmaker, no third party shall use website, product, or service data or information, including but not limited to copying, downloading, crawling, or mining, from the website, product, or service"'
-note = "Snapmaker's own terms, last updated June 10, 2026, as recorded in the filament catalog. 6.7.3 and 8.6 forbid crawlers and AI tools besides. Covers wiki.snapmaker.com, which shows no terms of its own."
+note = "Snapmaker's own terms, last updated June 10, 2026, as recorded in the filament catalog. 6.7.3 and 8.6 forbid crawlers and AI tools besides. Covers wiki.snapmaker.com, which shows no terms of its own. Asked for permission on 2026-12-31."
 
 [[site]]
 host = 's3.us-west-2.amazonaws.com'
@@ -56,7 +56,7 @@ terms = 'https://www.elegoo.com/pages/terms'
 reviewed = "2026-12-30"
 verdict = 'refused'
 clause = '11.1(3): "Without the express written consent of ELEGOO, conducting any systematic or automated data collection activities (including but not limited to scraping, data mining, data extraction, data harvesting, AI training data scraping)"'
-note = "ELEGOO's own User Agreement, effective September 18, 2026. Covers wiki.elegoo.com, whose home page forbids automated access in words of its own. Its robots.txt allows product pages."
+note = "ELEGOO's own User Agreement, effective September 18, 2026. Covers wiki.elegoo.com, whose home page forbids automated access in words of its own. Its robots.txt allows product pages. Asked for permission on 2026-12-31."
 
 [[site]]
 host = 'anycubic.com'
@@ -64,7 +64,7 @@ terms = 'https://www.anycubic.com/en/termsService'
 reviewed = "2026-12-30"
 verdict = 'refused'
 clause = '15.1(2): "using crawlers, scripts, AI batch tools or other automated means to scrape, copy or mirror platform content in batches without written permission (applies to both commercial and non-commercial scenarios)"'
-note = "Anycubic's own terms, undated; the same text is on store.anycubic.com. 6.3(3) names batch scraping of product parameters. Covers wiki.anycubic.com, which shows no terms of its own."
+note = "Anycubic's own terms, undated; the same text is on store.anycubic.com. 6.3(3) names batch scraping of product parameters. Covers wiki.anycubic.com, which shows no terms of its own. Asked for permission on 2026-12-31."
 
 [[site]]
 host = 'cdn.shopify.com'
@@ -99,7 +99,7 @@ terms = 'https://wiki.bambulab.com/en/home'
 reviewed = "2026-12-30"
 verdict = 'refused'
 clause = "Use of the Site: \"You may not use any 'deep-link', 'page-scrape', 'robot', 'spider' or other automatic devices\""
-note = "A notice on the wiki's home page, in Bambu Lab's own words. Its robots.txt is empty. bambulab.com and its stores have entries of their own; their terms say nothing of the wiki."
+note = "A notice on the wiki's home page, in Bambu Lab's own words. Its robots.txt is empty. bambulab.com and its stores have entries of their own; their terms say nothing of the wiki. Asked for permission on 2026-12-31."
 
 [[site]]
 host = 'bambulab.com'
@@ -135,7 +135,7 @@ terms = 'https://store.creality.com/pages/terms-conditions'
 reviewed = "2026-12-30"
 verdict = 'refused'
 clause = '16: "you are prohibited from using the site or its content to: ... (i) engage in spam, phishing, or scraping"'
-note = "Text adapted from a store platform's, undated; recorded as refused because it was rewritten. 1.2 names separate Website Terms of Use, which were not found. creality.com and wiki.creality.com are not reviewed."
+note = "Text adapted from a store platform's, undated; recorded as refused because it was rewritten. 1.2 names separate Website Terms of Use, which were not found. creality.com and wiki.creality.com are not reviewed. Asked for permission on 2026-12-31."
 
 [[site]]
 host = 'micro-swiss.com'
@@ -143,7 +143,7 @@ terms = 'https://store.micro-swiss.com/policies/terms-of-service'
 reviewed = "2026-12-30"
 verdict = 'refused'
 clause = 'Acceptable use of the Site: "scrape or copy Site data through unauthorized automated means"'
-note = "Micro Swiss's own terms, last updated 08/11/2026, not the store platform's stock text."
+note = "Micro Swiss's own terms, last updated 08/11/2026, not the store platform's stock text. Asked for permission on 2026-12-31."
 
 [[site]]
 host = 'qidi3d.com'
