@@ -9,14 +9,12 @@ label = "Glacier"
 [sides.a.guidance.pla]
 suitability = "recommended"
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 55
+bed_temperature = { min = 45, max = 55, unit = "degC" }
 
 [sides.a.guidance.pla-cf]
 suitability = "recommended"
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 55
+bed_temperature = { min = 45, max = 55, unit = "degC" }
 
 [sides.a.guidance.petg]
 suitability = "recommended"
@@ -49,14 +47,12 @@ label = "Glacier"
 [sides.b.guidance.pla]
 suitability = "recommended"
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 55
+bed_temperature = { min = 45, max = 55, unit = "degC" }
 
 [sides.b.guidance.pla-cf]
 suitability = "recommended"
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 55
+bed_temperature = { min = 45, max = 55, unit = "degC" }
 
 [sides.b.guidance.petg]
 suitability = "recommended"
@@ -103,61 +99,49 @@ format = "bambu-h2c"
 [variants.h2c.fit.bambu-h2c]
 level = "drop-in"
 
-[specs.cleaning]
-value = "Water and soap, or alcohol"
+[specs]
+cleaning = { value = "Water and soap, or alcohol" }
 
-# The filament compatibility chart.
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "biqu"
 url = "https://cdn.shopify.com/s/files/1/1619/4791/files/CryoGrip_Pro_Frostbite_EN_10__20260522.jpg?v=1782476197"
 read = "2026-12-30"
 note = "An image on the product page, https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro. GSI is its grip strength index, from 1 to 10; NAR is no adhesive required; FMRT is the filament maker's recommended heatbed temperature, so no range is recorded for it. PETG's range is left out: this chart gives 55-75°C and the comparison table 60-70°C."
+fields = [
+  "sides.a.guidance.pla",
+  "sides.a.guidance.pla-cf",
+  "sides.a.guidance.petg",
+  "sides.a.guidance.abs",
+  "sides.a.guidance.tpu",
+  "sides.a.guidance.pva",
+  "sides.a.guidance.pa",
+  "sides.a.guidance.pa-cf",
+  "sides.b.guidance.pla",
+  "sides.b.guidance.pla-cf",
+  "sides.b.guidance.petg",
+  "sides.b.guidance.abs",
+  "sides.b.guidance.tpu",
+  "sides.b.guidance.pva",
+  "sides.b.guidance.pa",
+  "sides.b.guidance.pa-cf",
+]
 
-[sources.quotes]
-"sides.a.guidance.pla" = "PLA/CF Pro Glacier HT 45-55°C GSI 8 AAR NAR"
-"sides.a.guidance.pla-cf" = "PLA/CF Pro Glacier HT 45-55°C GSI 8 AAR NAR"
-"sides.a.guidance.petg" = "PETG/CF Pro Glacier GSI 8 AAR NAR"
-"sides.a.guidance.abs" = "ABS/CF Pro Glacier HT FMRT GSI 8 AAR NAR"
-"sides.a.guidance.tpu" = "TPU Pro Glacier HT FMRT GSI 10 AAR NAR"
-"sides.a.guidance.pva" = "PVA Pro Glacier HT FMRT GSI 8 AAR NAR"
-"sides.a.guidance.pa" = "Nylon/CF Pro Glacier HT FMRT GSI 9 AAR NAR"
-"sides.a.guidance.pa-cf" = "Nylon/CF Pro Glacier HT FMRT GSI 9 AAR NAR"
-"sides.b.guidance.pla" = "PLA/CF Pro Glacier HT 45-55°C GSI 8 AAR NAR"
-"sides.b.guidance.pla-cf" = "PLA/CF Pro Glacier HT 45-55°C GSI 8 AAR NAR"
-"sides.b.guidance.petg" = "PETG/CF Pro Glacier GSI 8 AAR NAR"
-"sides.b.guidance.abs" = "ABS/CF Pro Glacier HT FMRT GSI 8 AAR NAR"
-"sides.b.guidance.tpu" = "TPU Pro Glacier HT FMRT GSI 10 AAR NAR"
-"sides.b.guidance.pva" = "PVA Pro Glacier HT FMRT GSI 8 AAR NAR"
-"sides.b.guidance.pa" = "Nylon/CF Pro Glacier HT FMRT GSI 9 AAR NAR"
-"sides.b.guidance.pa-cf" = "Nylon/CF Pro Glacier HT FMRT GSI 9 AAR NAR"
-
-# The table comparing Frostbite and Glacier.
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "biqu"
 url = "https://cdn.shopify.com/s/files/1/1619/4791/files/CryoGrip_Pro_Frostbite_EN_2__20260522.png?v=1782475912"
 read = "2026-12-30"
 note = "The image says Double-Sided and names one surface, so both sides are that surface."
+fields = ["sides.a.surface", "sides.a.label", "sides.b", "specs.cleaning"]
 
-[sources.quotes]
-"sides.a.surface" = "Surface Finishes Smooth Texture"
-"sides.a.label" = "Model Glacier"
-"sides.b" = "Double-Sided"
-"specs.cleaning" = "Cleaning Methods Water and Soap Alcohol"
-
-# The table of compatible models.
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "biqu"
 url = "https://cdn.shopify.com/s/files/1/1619/4791/files/CryoGrip_Pro_Glacier_EN_12__20260609.jpg?v=1782475713"
 read = "2026-12-30"
 note = "It lists ten more sizes, for printers the catalog does not hold yet."
-
-[sources.quotes]
-"variants.256" = "For Bambu Lab P1P/P1S/P2S/X1C/X1E/A1/X2D 256 x 256 mm"
-"variants.h2d" = "For Bambu Lab H2D 325 x 350 mm"
-"variants.h2c" = "For Bambu Lab H2C/A2L 320 x 330 mm"
+fields = ["variants.256", "variants.h2d", "variants.h2c"]

@@ -3,19 +3,15 @@ brand = "bondtech"
 name = "LGX ACE Copperhead"
 
 [limits]
-max_nozzle_c = 450
+max_nozzle = { value = 450, unit = "degC" }
 
-[specs.weight]
-value = 0.052000000000000005
-unit = "kg"
+[specs]
+weight = { value = 52, unit = "g" }
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "bondtech"
 url = "https://www.bondtech.se/product/lgx-ace-copperhead-hotend/"
 read = "2026-12-31"
-
-[sources.quotes]
-"limits.max_nozzle_c" = "Max operating (nozzle) temperature: 450°C"
-"specs.weight" = "LGX ACE Copperhead hotend net weight: 52 g"
+fields = ["limits.max_nozzle", "specs.weight"]

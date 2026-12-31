@@ -85,27 +85,39 @@ format = "prusa-mini"
 [variants.mini.fit.prusa-mini-plus]
 level = "drop-in"
 
-[specs.cleaning]
-value = "~90% IPA or denatured alcohol when cold; occasional acetone (1-2 times/month)"
+[specs]
+cleaning = { value = "~90% IPA or denatured alcohol when cold; occasional acetone (1-2 times/month)" }
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/core-one-smooth-pei-print-sheet/"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/smooth-steel-sheet_196550"
 read = "2026-12-31"
-
-fields = ["sides.a.surface", "sides.a.label", "sides.a.guidance.pla", "sides.a.guidance.petg", "sides.a.guidance.abs", "sides.a.guidance.asa", "sides.a.guidance.pc", "sides.a.guidance.tpu", "sides.b", "variants.mk52", "variants.xl", "variants.mini", "specs.cleaning"]
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "sides.a.guidance.pla",
+  "sides.a.guidance.petg",
+  "sides.a.guidance.abs",
+  "sides.a.guidance.asa",
+  "sides.a.guidance.pc",
+  "sides.a.guidance.tpu",
+  "sides.b",
+  "variants.mk52",
+  "variants.xl",
+  "variants.mini",
+  "specs.cleaning",
+]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/core-one-l-smooth-pei-print-sheet/"
 read = "2026-12-31"
-
 fields = ["variants.core-one-l"]

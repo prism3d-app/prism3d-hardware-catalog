@@ -19,13 +19,14 @@ PAGES = [
 def test_only_the_parameter_table_is_read() -> None:
     read = page_specs.read("printers", manual_rows.lines(PAGES))
     assert {path: found.value for path, found in read.items()} == {
-        "volume": (220.0, 220.0, 220.0),
-        "specs.included-nozzle-diameter": 0.4,
-        "limits.max_acceleration_mm_s2": 20000.0,
-        "limits.max_speed_mm_s": 600.0,
-        "limits.max_nozzle_c": 280.0,
-        "limits.max_bed_c": 110.0,
-        "specs.weight": 10.8,
+        "volume.height": {"value": 220, "unit": "mm"},
+        "volume.outline.polygon": {"value": [[0, 0], [220, 0], [220, 220], [0, 220]], "unit": "mm"},
+        "specs.included-nozzle-diameter": {"value": 0.4, "unit": "mm"},
+        "limits.max_acceleration": {"value": 20000, "unit": "mm/s2"},
+        "limits.max_speed": {"value": 600, "unit": "mm/s"},
+        "limits.max_nozzle": {"value": 280, "unit": "degC"},
+        "limits.max_bed": {"value": 110, "unit": "degC"},
+        "specs.weight": {"value": 10.8, "unit": "kg"},
     }
 
 
@@ -53,7 +54,7 @@ def test_rows_come_from_the_pdf_text(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_a_manual_is_cited_with_its_digest() -> None:
     page = draft_pages.Page("printers", "https://allowed.example/a.pdf", "a", "A", "flashforge", "flashforge")
     read = page_specs.read("printers", manual_rows.lines(PAGES))
-    text = draft_pages.entry(page, read, units={}, day=datetime.date(2026, 12, 31), document=b"pdf")
+    text = draft_pages.entry(page, read, by="official", day=datetime.date(2026, 12, 31), document=b"pdf")
     source = tomllib.loads(text)["sources"][0]
     assert source["kind"] == "manual"
     assert len(source["sha256"]) == 64

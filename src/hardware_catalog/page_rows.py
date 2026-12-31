@@ -82,9 +82,22 @@ def _row(cells: list[str]) -> tuple[str, str] | None:
     return (label, value) if said else None
 
 
-def rows(page: bytes) -> list[tuple[str, str]]:
-    """Each row once, in the page's order."""
+def lines(page: bytes) -> list[str]:
+    """The page's visible text, a line each, a table row's cells on one."""
     text = _Text()
     text.feed(page.decode("utf-8", "replace"))
-    found = (_row(cells) for line in "".join(text.parts).split("\n") for cells in _stated(line))
+    return "".join(text.parts).split("\n")
+
+
+def every(page: bytes) -> list[tuple[str, str]]:
+    """Each label and value the page sets out, whatever it names, and then each short line as both."""
+    found = [(line, cells) for line in lines(page) for cells in _stated(line)]
+    pairs = [(cells[0], cells[1]) for _, cells in found]
+    plain = (_plain(line.replace("\t", " ")) for line in lines(page))
+    return list(dict.fromkeys(pairs + [(line, line) for line in plain if 0 < len(line) <= VALUE]))
+
+
+def rows(page: bytes) -> list[tuple[str, str]]:
+    """Each row once, in the page's order."""
+    found = (_row(cells) for line in lines(page) for cells in _stated(line))
     return list(dict.fromkeys(row for row in found if row))

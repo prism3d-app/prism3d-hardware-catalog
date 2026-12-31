@@ -3,14 +3,14 @@ brand = "example"
 name = "Example Feeder"
 form = "product"
 slots = 4
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 
 [spool]
-max_diameter_mm = 200
-max_width_mm = 68
+diameter = { max = 200, unit = "mm" }
+width = { max = 68, unit = "mm" }
 
 [drying]
-max_c = 65
+max_temperature = { value = 65, unit = "degC" }
 
 [guidance.tpu]
 suitability = "not-recommended"
@@ -20,18 +20,18 @@ level = "drop-in"
 max_units = 2
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "example"
 url = "https://example.com/example/specs.pdf"
 sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 read = "2026-12-30"
-
-[sources.quotes]
-form = "Example Feeder"
-slots = "Holds four spools"
-filament_diameters_um = "1.75 mm filament"
-spool = "Spools up to 200 mm across and 68 mm wide"
-drying = "Dries at up to 65 °C"
-"guidance.tpu" = "TPU is not supported"
-"fit.example-two" = "Up to two on the Example Two"
+fields = [
+  "form",
+  "slots",
+  "filament_diameters",
+  "spool",
+  "drying",
+  "guidance.tpu",
+  "fit.example-two",
+]

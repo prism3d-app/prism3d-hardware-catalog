@@ -1,22 +1,22 @@
-# Data points with no field of their own. Add a term, with its unit, before an entry uses it.
+# Data points with no field of their own. Add a term, with the quantity it measures, before an entry uses it.
 vocabulary = "properties"
 
 [terms.width]
 name = "Width"
-unit = "mm"
+quantity = "length"
 
 [terms.depth]
 name = "Depth"
-unit = "mm"
+quantity = "length"
 
 [terms.height]
 name = "Height"
-unit = "mm"
+quantity = "length"
 
 [terms.weight]
 name = "Weight"
-unit = "kg"
+quantity = "mass"
 
 [terms.rated-power]
 name = "Rated power"
-unit = "W"
+quantity = "power"

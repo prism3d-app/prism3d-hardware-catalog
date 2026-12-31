@@ -1,13 +1,13 @@
 id = "bondtech-indx"
 brand = "bondtech"
 name = "Bondtech INDX Toolchanger System"
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 drive = "direct"
 integrates = ["extruder", "heater", "sensor"]
 nozzle_interface = "bondtech-indx"
 
 [limits]
-max_nozzle_c = 300
+max_nozzle = { value = 300, unit = "degC" }
 
 [fit.prusa-core-one-plus-gen2]
 level = "adapter"
@@ -23,41 +23,43 @@ condition = "Requires INDX Conversion Kit for CORE One L."
 [capabilities.automatic-bed-leveling]
 availability = "stock"
 
-[specs.swap-time]
-value = 12
-unit = "s"
-
-[specs.purge-waste]
-value = 0.013
-unit = "g"
+[specs]
+swap-time = { value = 12, unit = "s" }
+purge-waste = { value = 0.013, unit = "g" }
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-gen2/"
 
 [[sources]]
-grade = "linked"
+grade = "third-party"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-gen2/"
 read = "2026-12-31"
-
-fields = ["filament_diameters_um", "drive", "integrates", "nozzle_interface", "limits.max_nozzle_c", "fit.prusa-core-one-plus-gen2", "capabilities.automatic-bed-leveling", "specs.swap-time"]
+fields = [
+  "filament_diameters",
+  "drive",
+  "integrates",
+  "nozzle_interface",
+  "limits.max_nozzle",
+  "fit.prusa-core-one-plus-gen2",
+  "capabilities.automatic-bed-leveling",
+  "specs.swap-time",
+]
 
 [[sources]]
-grade = "linked"
+grade = "third-party"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
 read = "2026-12-31"
-
 fields = ["fit.prusa-core-one-plus-gen2-indx", "specs.purge-waste"]
 
 [[sources]]
-grade = "linked"
+grade = "third-party"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-l/"
 read = "2026-12-31"
-
 fields = ["fit.prusa-core-one-l-plus"]

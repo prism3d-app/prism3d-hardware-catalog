@@ -109,6 +109,27 @@ verdict = 'allowed'
 note = "Terms of Use last updated 24 April 2024, read in a browser: the site's robots.txt disallows /policies to automated clients. They license the device and its software and say nothing of the website, automated access or its content. 3.1 forbids using Bambu Lab intellectual property to develop software without consent; published specifications are facts, and no prose, image or drawing is copied. The wiki's own notice refuses, in its entry."
 
 [[site]]
+host = 'public-cdn.bambulab.com'
+terms = 'https://bambulab.com/en/policies/terms'
+reviewed = "2026-12-31"
+verdict = 'allowed'
+note = "Bambu Lab's document host. Under Bambu Lab's Terms of Use, as bambulab.com's entry reads them."
+
+[[site]]
+host = 'cdn1.bambulab.com'
+terms = 'https://bambulab.com/en/policies/terms'
+reviewed = "2026-12-31"
+verdict = 'allowed'
+note = "Bambu Lab's document host. Under Bambu Lab's Terms of Use, as bambulab.com's entry reads them."
+
+[[site]]
+host = 'blog.bambulab.com'
+terms = 'https://bambulab.com/en/policies/terms'
+reviewed = "2026-12-31"
+verdict = 'allowed'
+note = "Bambu Lab's blog: no notice of its own, and it links only the privacy policy. Under Bambu Lab's Terms of Use, as bambulab.com's entry reads them."
+
+[[site]]
 host = 'store.bambulab.com'
 terms = 'https://bambulab.com/en/policies/page/store-tos'
 reviewed = "2026-12-30"

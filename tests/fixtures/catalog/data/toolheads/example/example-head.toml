@@ -1,7 +1,7 @@
 id = "example-head"
 brand = "example"
 name = "Example Head"
-filament_diameters_um = [1750, 2850]
+filament_diameters = { value = [1.75, 2.85], unit = "mm" }
 drive = "direct"
 integrates = ["extruder", "heater"]
 nozzle_interface = "example-quick"
@@ -10,16 +10,10 @@ nozzle_interface = "example-quick"
 level = "drop-in"
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "example"
 url = "https://example.com/example/specs.pdf"
 sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 read = "2026-12-30"
-
-[sources.quotes]
-filament_diameters_um = "For 1.75 mm or 2.85 mm filament"
-drive = "Direct drive"
-integrates = "Built-in extruder and induction heater"
-nozzle_interface = "Example quick-change nozzles"
-"fit.example-two" = "For the Example Two"
+fields = ["filament_diameters", "drive", "integrates", "nozzle_interface", "fit.example-two"]

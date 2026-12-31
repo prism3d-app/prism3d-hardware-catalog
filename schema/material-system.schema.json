@@ -66,32 +66,21 @@
       },
       "uniqueItems": true
     },
-    "filament_diameters_um": {
+    "filament_diameters": {
       "$ref": "common.schema.json#/$defs/filament_diameters"
     },
     "spool": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "max_diameter_mm": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "diameter": {
+          "$ref": "common.schema.json#/$defs/length_range"
         },
-        "min_diameter_mm": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "width": {
+          "$ref": "common.schema.json#/$defs/length_range"
         },
-        "max_width_mm": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "min_width_mm": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "max_weight_g": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "max_weight": {
+          "$ref": "common.schema.json#/$defs/mass"
         }
       }
     },
@@ -99,14 +88,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "max_c": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1000
+        "max_temperature": {
+          "$ref": "common.schema.json#/$defs/temperature"
         },
-        "power_w": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "power": {
+          "$ref": "common.schema.json#/$defs/power"
         }
       }
     },

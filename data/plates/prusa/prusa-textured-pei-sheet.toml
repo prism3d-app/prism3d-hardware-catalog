@@ -93,27 +93,40 @@ format = "prusa-mini"
 [variants.mini.fit.prusa-mini-plus]
 level = "drop-in"
 
-[specs.cleaning]
-value = "~90% IPA or denatured alcohol when cold; never use acetone; avoid submerging in water"
+[specs]
+cleaning = { value = "~90% IPA or denatured alcohol when cold; never use acetone; avoid submerging in water" }
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/category/print-sheets/"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/textured-steel-sheet_196534"
 read = "2026-12-31"
-
-fields = ["sides.a.surface", "sides.a.label", "sides.a.guidance.petg", "sides.a.guidance.tpu", "sides.a.guidance.pla", "sides.a.guidance.abs", "sides.a.guidance.asa", "sides.a.guidance.pc", "sides.a.guidance.pa", "sides.b", "variants.mk52", "variants.xl", "variants.mini", "specs.cleaning"]
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "sides.a.guidance.petg",
+  "sides.a.guidance.tpu",
+  "sides.a.guidance.pla",
+  "sides.a.guidance.abs",
+  "sides.a.guidance.asa",
+  "sides.a.guidance.pc",
+  "sides.a.guidance.pa",
+  "sides.b",
+  "variants.mk52",
+  "variants.xl",
+  "variants.mini",
+  "specs.cleaning",
+]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/core-one-l-textured-powder-coated-print-sheet/"
 read = "2026-12-31"
-
 fields = ["variants.core-one-l"]

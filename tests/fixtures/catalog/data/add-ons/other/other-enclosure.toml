@@ -10,7 +10,7 @@ availability = "stock"
 level = "drop-in"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "other"
 url = "https://example.com/other/product"

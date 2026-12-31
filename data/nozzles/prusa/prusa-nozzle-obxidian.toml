@@ -6,10 +6,10 @@ coating = "Corrosion-resistant ObXidian coating"
 abrasive_rated = true
 
 [[variants]]
-diameter_um = 600
+diameter = { value = 0.6, unit = "mm" }
 material = "hardened-steel"
 flow = "standard"
-filament_diameter_um = 1750
+filament_diameter = { value = 1.75, unit = "mm" }
 
 [fit.prusa-core-one-plus-gen2]
 level = "drop-in"
@@ -34,10 +34,20 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/prusa-nozzle-obxidian-0-6-mm-2/"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-nozzle-obxidian-0-6-mm-2/"
 read = "2026-12-31"
-
-fields = ["interface", "coating", "abrasive_rated", "variants", "fit.prusa-core-one-plus-gen2", "fit.prusa-core-one-l-plus", "fit.prusa-xl-plus", "fit.prusa-mk4s", "fit.prusa-core-one-plus-gen2-indx", "fit.prusa-mini-plus"]
+fields = [
+  "interface",
+  "coating",
+  "abrasive_rated",
+  "variants",
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-xl-plus",
+  "fit.prusa-mk4s",
+  "fit.prusa-core-one-plus-gen2-indx",
+  "fit.prusa-mini-plus",
+]

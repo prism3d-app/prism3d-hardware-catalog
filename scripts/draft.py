@@ -1,7 +1,7 @@
 """Writes an entry for a printer or material system whose sheet a product page links and no entry cites.
 
 ``python -m scripts.draft [catalog root]`` writes ``data/<kind>/<brand>/<id>.toml`` for each, holding
-only what the sheet's reader read, each value quoted. A person checks a draft against its sheet before
+only what the sheet's reader read, each value naming the sheet. A person checks a draft against its sheet before
 it is committed: nothing here has seen the sheet's layout before.
 """
 
@@ -14,10 +14,12 @@ import sys
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from hardware_catalog import bambu_sheet, site_terms
 from hardware_catalog.bambu_sheet import Read
 from hardware_catalog.load import Catalog, load
+from hardware_catalog.measure import is_measurement
 from scripts.check_access import NotAsked, Reader
 from scripts.discover import KINDS, Rows, body, links
 from scripts.recheck_sources import cited
@@ -50,58 +52,70 @@ def pages(root: Path) -> list[Page]:
     return found
 
 
-def toml_value(value: object) -> str:
+def _scalar(value: object) -> str:
     if isinstance(value, float):
         return str(int(value)) if value.is_integer() else str(value)
+    if isinstance(value, list | tuple):
+        return "[" + ", ".join(_scalar(item) for item in value) + "]"
+    if isinstance(value, dict):
+        return "{ " + ", ".join(f"{key} = {_scalar(item)}" for key, item in value.items()) + " }"
     return json.dumps(value, ensure_ascii=False)
 
 
-def _volume(volume: tuple[float, ...]) -> list[str]:
-    across, deep, high = (toml_value(side) for side in volume)
-    outline = f"[[0, 0], [{across}, 0], [{across}, {deep}], [0, {deep}]]"
-    return [f"\n[volume]\nheight_mm = {high}\n", f"\n[volume.outline]\npolygon_mm = {outline}\n"]
+def _line(key: str, value: object) -> str:
+    """One key and its value, a long list of fields an item a line."""
+    if key == "fields" and isinstance(value, list) and len(_scalar(value)) > 90:
+        return "fields = [\n" + "".join(f"  {_scalar(item)},\n" for item in value) + "]\n"
+    return f"{key} = {_scalar(value)}\n"
 
 
-def _capability(name: str, found: Read, units: dict[str, str]) -> str:
-    return f"\n[capabilities.{name}]\navailability = {toml_value(found.value)}\n"
+def toml(table: dict[str, Any], path: str = "") -> str:
+    """A table as TOML: its values, a number with its unit on one line, then the tables under it."""
+    tables = {key: value for key, value in table.items() if isinstance(value, dict) and not is_measurement(value)}
+    values = "".join(_line(key, value) for key, value in table.items() if key not in tables and key != "sources")
+    said = f"\n[{path}]\n{values}" if path and values else values
+    said += "".join(toml(value, f"{path}.{key}" if path else key) for key, value in tables.items())
+    return said + "".join(
+        "\n[[sources]]\n" + "".join(_line(key, value) for key, value in source.items())
+        for source in table.get("sources", [])
+    )
 
 
-def _spec(name: str, found: Read, units: dict[str, str]) -> str:
-    unit = f"unit = {toml_value(units[name])}\n" if units.get(name) else ""
-    under = f"conditions = {toml_value(found.conditions)}\n" if found.conditions else ""
-    return f"\n[specs.{name}]\nvalue = {toml_value(found.value)}\n{unit}{under}"
+def nested(read: dict[str, Read]) -> dict[str, Any]:
+    """The values read, as the entry's tables."""
+    entry: dict[str, Any] = {}
+    for path, found in read.items():
+        *tables, key = path.split(".")
+        inner = entry
+        for name in tables:
+            inner = inner.setdefault(name, {})
+        inner[key] = found.value
+    return entry
 
 
-_ONE_EACH = {"capabilities": _capability, "specs": _spec}
+def grade(catalog: Catalog, brand: str, publisher: str) -> str:
+    """official when the publisher is the maker, third-party when it is anyone else."""
+    own = {brand, *catalog.terms("brands").get(brand, {}).get("published_by", [])}
+    return "official" if publisher in own else "third-party"
 
 
-def tables(read: dict[str, Read], units: dict[str, str]) -> list[str]:
-    """The entry's tables, from the values read, by their paths."""
-    each = {path.partition(".")[::2]: found for path, found in read.items()}
-    values = {key: found.value for key, found in each.items()}
-    volume = values.pop(("volume", ""), None)
-    said = _volume(volume) if isinstance(volume, tuple) else []
-    for table in ("tools", "limits", "drying", "heater", "steps_per_mm"):
-        rows = [f"{name} = {toml_value(value)}" for (group, name), value in values.items() if group == table]
-        said += [f"\n[{table}]\n" + "\n".join(rows) + "\n"] if rows else []
-    return said + [_ONE_EACH[group](name, found, units) for (group, name), found in each.items() if group in _ONE_EACH]
-
-
-def entry(page: Page, found: tuple[str, bytes, dict[str, Read]], *, units: dict[str, str], day: datetime.date) -> str:
+def entry(page: Page, found: tuple[str, bytes, dict[str, Read]], day: datetime.date) -> str:
     """The entry's file, from a sheet's address, bytes and values."""
     url, sheet, read = found
-    head = f'id = "{page.identity}"\nbrand = "{page.brand}"\nname = {toml_value(page.name)}\nform = "product"\n'
-    quoted = (
-        f'\n[[sources]]\ngrade = "quoted"\nkind = "sheet"\npublisher = "{page.brand}"\nurl = {toml_value(url)}\n'
-        f'sha256 = "{hashlib.sha256(sheet).hexdigest()}"\nread = "{day.isoformat()}"\n\n[sources.quotes]\n'
-        + "".join(f"{toml_value(path)} = {toml_value(found.quote)}\n" for path, found in read.items())
+    by_maker = {"grade": "official"}
+    document = {"kind": "sheet", "publisher": page.brand, "url": url, "sha256": hashlib.sha256(sheet).hexdigest()}
+    store = {"kind": "store", "publisher": page.brand, "url": page.url}
+    return toml(
+        {"id": page.identity, "brand": page.brand, "name": page.name, "form": "product"}
+        | nested(read)
+        | {
+            "sources": [
+                by_maker | document | {"read": day.isoformat(), "fields": list(read)},
+                # That it is a product its maker sells is what the store page shows.
+                by_maker | store | {"read": day.isoformat(), "fields": ["form"]},
+            ]
+        }
     )
-    # That it is a product its maker sells is what the store page shows.
-    linked = (
-        f'\n[[sources]]\ngrade = "linked"\nkind = "store"\npublisher = "{page.brand}"\nurl = {toml_value(page.url)}\n'
-        f'read = "{day.isoformat()}"\nfields = ["form"]\n'
-    )
-    return head + "".join(tables(read, units)) + quoted + linked
 
 
 def _best(reader: Reader, page: Page, known: set[str], rows: Rows) -> tuple[str, bytes, dict[str, Read]] | None:
@@ -118,7 +132,6 @@ def _best(reader: Reader, page: Page, known: set[str], rows: Rows) -> tuple[str,
 def drafts(reader: Reader, catalog: Catalog, rows: Rows, day: datetime.date) -> tuple[dict[Path, str], list[str]]:
     """Each entry to add, by its path under the catalog, and what could not be read."""
     known = set(cited(catalog))
-    units = {name: str(term.get("unit", "")) for name, term in catalog.terms("properties").items()}
     written: dict[Path, str] = {}
     failed: list[str] = []
     for page in pages(catalog.root):
@@ -131,7 +144,7 @@ def drafts(reader: Reader, catalog: Catalog, rows: Rows, day: datetime.date) -> 
             continue
         if best:
             path = Path("data") / page.kind / page.brand / f"{page.identity}.toml"
-            written[path] = entry(page, best, units=units, day=day)
+            written[path] = entry(page, best, day)
     return written, failed
 
 

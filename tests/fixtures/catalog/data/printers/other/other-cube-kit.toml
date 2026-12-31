@@ -16,7 +16,7 @@ extruder = "example-drive"
 hotend = "other-hotend"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "other"
 url = "https://example.com/other/product"

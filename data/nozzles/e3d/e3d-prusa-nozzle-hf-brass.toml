@@ -5,19 +5,19 @@ interface = "prusa-nextruder"
 abrasive_rated = false
 
 [[variants]]
-diameter_um = 400
+diameter = { value = 0.4, unit = "mm" }
 material = "brass"
 flow = "high-flow"
-filament_diameter_um = 1750
+filament_diameter = { value = 1.75, unit = "mm" }
 
 [[variants]]
-diameter_um = 600
+diameter = { value = 0.6, unit = "mm" }
 material = "brass"
 flow = "high-flow"
-filament_diameter_um = 1750
+filament_diameter = { value = 1.75, unit = "mm" }
 
 [limits]
-max_nozzle_c = 300
+max_nozzle = { value = 300, unit = "degC" }
 
 [fit.prusa-core-one-plus-gen2]
 level = "drop-in"
@@ -37,27 +37,36 @@ level = "not-compatible"
 [fit.prusa-mini-plus]
 level = "not-compatible"
 
-[specs.internal-channels]
-value = 4
+[specs]
+internal-channels = { value = 4 }
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-brass-0-4-mm/"
 
 [[sources]]
-grade = "linked"
+grade = "third-party"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-brass-0-4-mm/"
 read = "2026-12-31"
-
-fields = ["interface", "variants", "limits.max_nozzle_c", "specs.internal-channels", "fit.prusa-core-one-plus-gen2", "fit.prusa-core-one-l-plus", "fit.prusa-xl-plus", "fit.prusa-mk4s", "fit.prusa-core-one-plus-gen2-indx", "fit.prusa-mini-plus"]
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "specs.internal-channels",
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-xl-plus",
+  "fit.prusa-mk4s",
+  "fit.prusa-core-one-plus-gen2-indx",
+  "fit.prusa-mini-plus",
+]
 
 [[sources]]
-grade = "linked"
+grade = "third-party"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993"
 read = "2026-12-31"
-
 fields = ["abrasive_rated"]

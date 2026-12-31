@@ -4,47 +4,35 @@ name = "Adventurer 5M Pro"
 form = "product"
 
 [volume]
-height_mm = 220
+height = { value = 220, unit = "mm" }
 
 [volume.outline]
-polygon_mm = [[0, 0], [220, 0], [220, 220], [0, 220]]
+polygon = { value = [[0, 0], [220, 0], [220, 220], [0, 220]], unit = "mm" }
 
 [limits]
-max_acceleration_mm_s2 = 20000
-max_speed_mm_s = 600
-max_nozzle_c = 280
-max_bed_c = 110
+max_acceleration = { value = 20000, unit = "mm/s2" }
+max_speed = { value = 600, unit = "mm/s" }
+max_nozzle = { value = 280, unit = "degC" }
+max_bed = { value = 110, unit = "degC" }
 
-[specs.included-nozzle-diameter]
-value = 0.4
-unit = "mm"
-
-[specs.weight]
-value = 14.6
-unit = "kg"
+[specs]
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+weight = { value = 14.6, unit = "kg" }
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "manual"
 publisher = "flashforge"
 url = "https://wiki.flashforge.com/resource/adventurer_series_manual/260529-ad5mp%E8%AF%B4%E6%98%8E%E4%B9%A6-%E4%B8%AD%E8%8B%B1-%E6%A0%87%E5%87%86%E7%89%88-fx.pdf"
 sha256 = "2c0be5beee4f99f03d6bd3cb23b9bb8fac7b9d84189e3df758938ca137e6f91e"
 read = "2026-12-31"
-
-[sources.quotes]
-"volume" = "Build Volume: 220 x 220 x 220mm"
-"specs.included-nozzle-diameter" = "Nozzle Diameter: 0.4mm [default]; 0.6/0.8/0.25mm [optional]"
-"limits.max_acceleration_mm_s2" = "Max. Acceleration: 20000mm/s²"
-"limits.max_speed_mm_s" = "Max. Travel Speed: 600mm/s"
-"limits.max_nozzle_c" = "Max. Extruder Temperature: 280℃"
-"specs.weight" = "Net Weight: 14.6kg"
-"limits.max_bed_c" = "Max. Platform Temperature: 110℃"
-
-[[sources]]
-grade = "linked"
-kind = "manual"
-publisher = "flashforge"
-url = "https://wiki.flashforge.com/resource/adventurer_series_manual/260529-ad5mp%E8%AF%B4%E6%98%8E%E4%B9%A6-%E4%B8%AD%E8%8B%B1-%E6%A0%87%E5%87%86%E7%89%88-fx.pdf"
-sha256 = "2c0be5beee4f99f03d6bd3cb23b9bb8fac7b9d84189e3df758938ca137e6f91e"
-read = "2026-12-31"
-fields = ["form"]
+fields = [
+  "volume",
+  "specs.included-nozzle-diameter",
+  "limits.max_acceleration",
+  "limits.max_speed",
+  "limits.max_nozzle",
+  "specs.weight",
+  "limits.max_bed",
+  "form",
+]

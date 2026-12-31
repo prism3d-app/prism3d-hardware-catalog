@@ -40,7 +40,7 @@
     "discontinued": {
       "type": "boolean"
     },
-    "filament_diameters_um": {
+    "filament_diameters": {
       "$ref": "common.schema.json#/$defs/filament_diameters"
     },
     "nozzle_interface": {
@@ -71,17 +71,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "power_w": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "power": {
+          "$ref": "common.schema.json#/$defs/power"
         },
-        "voltages_v": {
-          "type": "array",
-          "items": {
-            "type": "number",
-            "exclusiveMinimum": 0
-          },
-          "uniqueItems": true
+        "voltages": {
+          "$ref": "common.schema.json#/$defs/voltages"
         }
       }
     },
@@ -93,14 +87,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "max_nozzle_c": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1000
+        "max_nozzle": {
+          "$ref": "common.schema.json#/$defs/temperature"
         },
-        "max_flow_mm3_s": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "max_flow": {
+          "$ref": "common.schema.json#/$defs/flow"
         }
       }
     },

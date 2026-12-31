@@ -1,20 +1,17 @@
 id = "example-drive"
 brand = "example"
 name = "Example Drive"
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 
 [steps_per_mm]
 value = 800
 microsteps = 16
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "example"
 url = "https://example.com/example/specs.pdf"
 sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 read = "2026-12-30"
-
-[sources.quotes]
-filament_diameters_um = "Filament diameter 1.75 mm"
-steps_per_mm = "E-steps 800 at 1/16 microstepping"
+fields = ["filament_diameters", "steps_per_mm"]

@@ -4,45 +4,34 @@ name = "Q1 Pro"
 form = "product"
 
 [volume]
-height_mm = 240
+height = { value = 240, unit = "mm" }
 
 [volume.outline]
-polygon_mm = [[0, 0], [245, 0], [245, 245], [0, 245]]
+polygon = { value = [[0, 0], [245, 0], [245, 245], [0, 245]], unit = "mm" }
 
 [limits]
-max_nozzle_c = 350
-max_bed_c = 120
-max_speed_mm_s = 600
-max_acceleration_mm_s2 = 20000
+max_nozzle = { value = 350, unit = "degC" }
+max_bed = { value = 120, unit = "degC" }
+max_speed = { value = 600, unit = "mm/s" }
+max_acceleration = { value = 20000, unit = "mm/s2" }
 
-[specs.dimensions]
-value = "477*467*489"
-unit = "mm"
-
-[specs.filament-diameter]
-value = 1.75
-unit = "mm"
+[specs]
+dimensions = { value = [477, 467, 489], unit = "mm" }
+filament-diameter = { value = 1.75, unit = "mm" }
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "qidi"
 url = "https://qidi3d.com/products/q1-pro-3d-printer"
 read = "2026-12-31"
-
-[sources.quotes]
-"volume" = "Print Size (W*D*H): 245*245*240 mm"
-"specs.dimensions" = "Printer Dimensions: 477*467*489 mm"
-"limits.max_nozzle_c" = "Print Head Temperature: ≤ 350℃"
-"specs.filament-diameter" = "Filament Diameter: 1.75mm"
-"limits.max_bed_c" = "Hot Bed Temperature: ≤ 120℃"
-"limits.max_speed_mm_s" = "Max Speed of Tool Head: 600mm/s"
-"limits.max_acceleration_mm_s2" = "Acceleration: ≤20000mm/s^2"
-
-[[sources]]
-grade = "linked"
-kind = "store"
-publisher = "qidi"
-url = "https://qidi3d.com/products/q1-pro-3d-printer"
-read = "2026-12-31"
-fields = ["form"]
+fields = [
+  "volume",
+  "specs.dimensions",
+  "limits.max_nozzle",
+  "specs.filament-diameter",
+  "limits.max_bed",
+  "limits.max_speed",
+  "limits.max_acceleration",
+  "form",
+]
