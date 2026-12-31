@@ -1,0 +1,33 @@
+name: access
+# Asks whether a GitHub runner can read some pages, under the catalog's own name. Read-only: it keeps
+# nothing and changes nothing. It runs by hand, and on a pull request that changes it.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: Addresses to ask, separated by spaces
+        type: string
+        required: true
+  pull_request:
+    paths: [.github/workflows/access.yml, scripts/check_access.py]
+permissions:
+  contents: read
+concurrency: access
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - env:
+          URLS: ${{ inputs.urls || 'https://us.store.bambulab.com/products/p2s https://eu.store.bambulab.com/products/p2s https://store.bblcdn.com/s7/default/33f61f1f1eea42ab8e6605e97b30a379/P2S_spec.pdf' }}
+        run: |
+          set -f
+          uv run python -m scripts.check_access $URLS
