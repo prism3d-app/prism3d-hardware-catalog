@@ -5,8 +5,8 @@ Reference data for the hardware a slicer has to know about: **printers** and the
 [Prism3D](https://github.com/prism3d-app/prism3d) will bundle a published release so that a person can
 choose a setup offline. Others are free to use it too.
 
-**Status: starting.** The schemas, their checks and the release step are here; there are no entries
-and no release yet. The design is proposed in [ARCH-0004](https://github.com/prism3d-app/prism3d-architecture/blob/main/docs/adr/0004-hardware-catalog.md),
+**Status: starting.** The schemas, their checks and the release step are here, with the first few
+entries. The design is proposed in [ARCH-0004](https://github.com/prism3d-app/prism3d-architecture/blob/main/docs/adr/0004-hardware-catalog.md),
 under review in [prism3d-architecture#22](https://github.com/prism3d-app/prism3d-architecture/issues/22).
 
 ## What it holds

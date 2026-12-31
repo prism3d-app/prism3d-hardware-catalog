@@ -20,3 +20,69 @@ unit = "kg"
 [terms.rated-power]
 name = "Rated power"
 unit = "W"
+
+[terms.filament-diameter]
+name = "Filament diameter"
+unit = "mm"
+
+[terms.supported-filament-diameters]
+name = "Supported filament diameters"
+unit = "mm"
+
+[terms.included-nozzle-diameter]
+name = "Included nozzle diameter"
+unit = "mm"
+
+[terms.supported-nozzle-diameters]
+name = "Supported nozzle diameters"
+unit = "mm"
+
+[terms.nozzle-material]
+name = "Nozzle material"
+
+[terms.extruder-gear-material]
+name = "Extruder gear material"
+
+[terms.included-build-plate]
+name = "Included build plate"
+
+[terms.supported-build-plates]
+name = "Supported build plates"
+
+[terms.max-flow-high-flow-hotend]
+name = "Maximum flow with the optional high flow hotend"
+unit = "mm³/s"
+
+[terms.single-nozzle-print-width]
+name = "Printable width with one nozzle"
+unit = "mm"
+
+[terms.dual-nozzle-print-width]
+name = "Printable width shared by two nozzles"
+unit = "mm"
+
+[terms.pre-filter-grade]
+name = "Pre-filter grade"
+
+[terms.hepa-filter-grade]
+name = "HEPA filter grade"
+
+[terms.dimensions]
+name = "Outer dimensions, in the order the source gives them"
+unit = "mm"
+
+[terms.max-power]
+name = "Maximum power"
+unit = "W"
+
+[terms.operating-temperature-min]
+name = "Lowest operating temperature"
+unit = "°C"
+
+[terms.operating-temperature-max]
+name = "Highest operating temperature"
+unit = "°C"
+
+[terms.drying-capacity]
+name = "Spools dried at once"
+unit = "spools"

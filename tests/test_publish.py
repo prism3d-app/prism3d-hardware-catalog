@@ -120,8 +120,9 @@ def test_the_same_catalog_writes_the_same_bytes(catalog: Path, tmp_path: Path) -
 def test_the_repository_publishes(tmp_path: Path) -> None:
     described = publish(ROOT, tmp_path / "out", VERSION, REVISION)
 
-    assert all(kind["entries"] == 0 for kind in described["kinds"].values())
-    assert read(tmp_path / "out" / "printers.json")["entries"] == []
+    printers = read(tmp_path / "out" / "printers.json")["entries"]
+    assert described["kinds"]["printers"]["entries"] == len(printers)
+    assert all(entry["grades"] for entry in printers)
 
 
 def test_a_catalog_with_a_problem_is_not_published(catalog: Path, tmp_path: Path) -> None:

@@ -1,0 +1,139 @@
+id = "bambu-h2s"
+brand = "bambu-lab"
+name = "H2S"
+form = "product"
+
+[volume]
+height_mm = 340
+
+[volume.outline]
+polygon_mm = [[0, 0], [340, 0], [340, 320], [0, 320]]
+
+[limits]
+max_nozzle_c = 350
+max_bed_c = 120
+max_chamber_c = 65
+max_speed_mm_s = 1000
+max_acceleration_mm_s2 = 20000
+max_flow_mm3_s = 40
+
+[capabilities.chamber-heater]
+availability = "stock"
+
+[capabilities.air-filter]
+availability = "stock"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.auxiliary-fan]
+availability = "stock"
+
+[capabilities.chamber-fan]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.door-sensor]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[specs.supported-nozzle-diameters]
+value = "0.2, 0.4, 0.6, 0.8"
+unit = "mm"
+
+[specs.nozzle-material]
+value = "Hardened Steel"
+
+[specs.extruder-gear-material]
+value = "Hardened Steel"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.max-flow-high-flow-hotend]
+value = 65
+unit = "mm³/s"
+conditions = "250 mm round model with a single outer wall; Bambu Lab ABS; 280 °C printing temperature"
+
+[specs.supported-build-plates]
+value = "Textured PEI plate, Smooth PEI Plate"
+
+[specs.pre-filter-grade]
+value = "G3"
+
+[specs.hepa-filter-grade]
+value = "H12"
+
+[specs.dimensions]
+value = "492*514*626"
+unit = "mm"
+
+[specs.weight]
+value = 30
+unit = "kg"
+
+[specs.max-power]
+value = 2050
+unit = "W"
+conditions = "at 220 V; 1170 W at 110 V"
+
+[specs.operating-temperature-min]
+value = 10
+unit = "°C"
+
+[specs.operating-temperature-max]
+value = 30
+unit = "°C"
+
+[[sources]]
+grade = "quoted"
+kind = "sheet"
+publisher = "bambu-lab"
+url = "https://store.bblcdn.com/s7/default/3f91ec86de1a4ce28fe8fb660b95cd3e/h2s.pdf"
+sha256 = "7c0aeef677273024bc407024ffdc10c1b439e0864fb66d41504a65db69fe746e"
+read = "2026-12-30"
+
+[sources.quotes]
+form = "H2S & H2S Laser Edition Spec Sheet"
+volume = "Build Volume (W*D*H) 340*320*340 mm³"
+"limits.max_nozzle_c" = "Max Nozzle Temperature 350 ℃"
+"limits.max_bed_c" = "Max Heatbed Temperature 120 ℃"
+"limits.max_chamber_c" = "Max Temperature 65 ℃"
+"limits.max_speed_mm_s" = "Max Speed of Toolhead 1000 mm/s"
+"limits.max_acceleration_mm_s2" = "Max Acceleration of Toolhead 20,000 mm/s²"
+"limits.max_flow_mm3_s" = "Max Flow for Hotend (Standard Flow Hotend) 40 mm³/s"
+"capabilities.chamber-heater" = "Active Chamber Heating Supported"
+"capabilities.air-filter" = "HEPA Filter Grade H12"
+"capabilities.part-cooling-fan" = "Part Cooling Fan Closed Loop Control"
+"capabilities.auxiliary-fan" = "Auxiliary Part Cooling Fan Closed Loop Control"
+"capabilities.chamber-fan" = "Chamber Exhaust Fan Closed Loop Control"
+"capabilities.camera" = "Live View Camera Built-in; 1920*1080"
+"capabilities.door-sensor" = "Door Sensor Supported"
+"capabilities.filament-runout-sensor" = "Filament Run Out Sensor Supported"
+"capabilities.power-loss-recovery" = "Power Loss Recovery Supported"
+"specs.supported-nozzle-diameters" = "Supported Nozzle Diameter 0.2 mm, 0.4 mm, 0.6 mm, 0.8 mm"
+"specs.nozzle-material" = "Nozzle Hardened Steel"
+"specs.extruder-gear-material" = "Extruder Gear Hardened Steel"
+"specs.included-nozzle-diameter" = "Included Nozzle Diameter 0.4 mm"
+"specs.filament-diameter" = "Filament Diameter 1.75 mm"
+"specs.max-flow-high-flow-hotend" = "Max Flow for Hotend (Optional High Flow Hotend) 65 mm³/s"
+"specs.supported-build-plates" = "Supported Build Plate Type Textured PEI plate, Smooth PEI Plate"
+"specs.pre-filter-grade" = "Pre-filter Grade G3"
+"specs.hepa-filter-grade" = "HEPA Filter Grade H12"
+"specs.dimensions" = "Physical Dimensions 492*514*626 mm³"
+"specs.weight" = "Net Weight 30 kg"
+"specs.max-power" = "Max Power 2050 W@220 V / 1170 W@110 V"
+"specs.operating-temperature-min" = "Working Temperature 10 ℃-30 ℃"
+"specs.operating-temperature-max" = "Working Temperature 10 ℃-30 ℃"

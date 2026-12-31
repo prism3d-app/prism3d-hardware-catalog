@@ -1,0 +1,5 @@
+# Who makes or designs an entry. Add a term before an entry uses it.
+vocabulary = "brands"
+
+[terms.bambu-lab]
+name = "Bambu Lab"
