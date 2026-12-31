@@ -39,13 +39,14 @@ ignore = ["PLR0911", "PLR0912", "PLR0913", "PLR2004"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "scripts", "tests"]
 
 [tool.coverage.run]
 data_file = ".cache/coverage/.coverage"
-source = ["src/hardware_catalog"]
+source = ["src/hardware_catalog", "scripts"]
 relative_files = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"

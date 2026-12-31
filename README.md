@@ -84,6 +84,13 @@ is wrong. It holds:
   its sources give every value.
 - `vocabularies.json`, `schema/`, `credits.json` (every source a value rests on) and `LICENSE`.
 
+Each day, [release.yml](.github/workflows/release.yml) tags `main` with the next
+`catalog-<year>.<month>.<release>` when its entries, vocabularies or schemas differ from the last
+release's. It stops when the published format changed, which is released by hand with its readers.
+It pushes the tag as a GitHub App, since a tag pushed with a workflow's own token starts no
+workflow: set the variable `RELEASE_APP_CLIENT_ID` and the secret `RELEASE_APP_PRIVATE_KEY` for an
+App installed on this repository with write access to its contents.
+
 Pin a version and its digest; do not follow `latest`. To see a release without publishing one:
 
 ```sh
