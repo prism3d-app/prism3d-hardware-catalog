@@ -1,0 +1,292 @@
+id = "darkmoon-satin"
+brand = "darkmoon"
+name = "Satin"
+
+[sides.a]
+surface = "satin-pei"
+
+[sides.a.guidance.pla]
+suitability = "possible"
+adhesive = "none"
+bed_temperature = { min = 55, max = 60, unit = "degC" }
+
+[sides.a.guidance.petg]
+suitability = "possible"
+adhesive = "none"
+bed_temperature = { min = 70, max = 80, unit = "degC" }
+
+[sides.a.guidance.tpu]
+suitability = "possible"
+adhesive = "none"
+
+[sides.a.guidance.abs]
+suitability = "possible"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[sides.a.guidance.asa]
+suitability = "possible"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[sides.a.guidance.pa]
+suitability = "possible"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[sides.a.guidance.pc]
+suitability = "possible"
+adhesive = "required"
+bed_temperature = { min = 110, max = 120, unit = "degC" }
+
+[sides.a.guidance.pet-cf]
+suitability = "possible"
+
+[sides.a.guidance.pps]
+suitability = "not-recommended"
+adhesive = "none"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[sides.a.guidance.pp]
+suitability = "not-recommended"
+
+[sides.a.guidance.pctg]
+adhesive = "none"
+bed_temperature = { min = 70, max = 80, unit = "degC" }
+
+[sides.a.guidance.pet]
+adhesive = "none"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[sides.b]
+surface = "satin-pei"
+
+[sides.b.guidance.pla]
+suitability = "possible"
+adhesive = "none"
+bed_temperature = { min = 55, max = 60, unit = "degC" }
+
+[sides.b.guidance.petg]
+suitability = "possible"
+adhesive = "none"
+bed_temperature = { min = 70, max = 80, unit = "degC" }
+
+[sides.b.guidance.tpu]
+suitability = "possible"
+adhesive = "none"
+
+[sides.b.guidance.abs]
+suitability = "possible"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[sides.b.guidance.asa]
+suitability = "possible"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[sides.b.guidance.pa]
+suitability = "possible"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[sides.b.guidance.pc]
+suitability = "possible"
+adhesive = "required"
+bed_temperature = { min = 110, max = 120, unit = "degC" }
+
+[sides.b.guidance.pet-cf]
+suitability = "possible"
+
+[sides.b.guidance.pps]
+suitability = "not-recommended"
+adhesive = "none"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[sides.b.guidance.pp]
+suitability = "not-recommended"
+
+[sides.b.guidance.pctg]
+adhesive = "none"
+bed_temperature = { min = 70, max = 80, unit = "degC" }
+
+[sides.b.guidance.pet]
+adhesive = "none"
+bed_temperature = { min = 100, max = 110, unit = "degC" }
+
+[variants.180]
+name = "184mm (A1 Mini)"
+format = "bambu-180"
+
+[variants.256]
+name = "256mm (X/P series, A1)"
+format = "bambu-256"
+
+[variants.h2d]
+name = "350mm (H2D/H2S)"
+format = "bambu-h2d"
+
+[variants.h2d.fit.bambu-h2d]
+level = "drop-in"
+
+[variants.h2d.fit.bambu-h2s]
+level = "drop-in"
+
+[variants.h2c]
+name = "320mm (H2C/A2L)"
+format = "bambu-h2c"
+
+[variants.h2c.fit.bambu-h2c]
+level = "drop-in"
+
+[variants.h2c.fit.bambu-a2l]
+level = "drop-in"
+
+[variants.k2-plus]
+name = "370mm (K2 Plus)"
+format = "creality-k2-plus"
+
+[variants.plus4]
+name = "300mm (Plus4)"
+format = "qidi-plus4"
+
+[variants.max4]
+name = "390mm (Max4)"
+format = "qidi-max4"
+
+[variants.voron-0]
+name = "Voron 0 (120mm)"
+format = "voron-0"
+
+[variants.voron-250]
+name = "Voron 250mm"
+format = "voron-250"
+
+[variants.voron-300]
+name = "Voron 300mm"
+format = "voron-300"
+
+[variants.voron-350]
+name = "Voron 350mm"
+format = "voron-350"
+
+[variants.u1]
+name = "270mm (U1)"
+format = "snapmaker-u1"
+
+[variants.u1.fit.snapmaker-u1]
+level = "drop-in"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-satin-build-plate-for-cleality-printers"
+read = "2026-12-31"
+fields = [
+  "variants.k2-plus",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-satin-build-plate-for-qidi-printers"
+read = "2026-12-31"
+fields = [
+  "variants.plus4",
+  "variants.max4",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-satin-build-plate-for-voron-printers"
+read = "2026-12-31"
+fields = [
+  "variants.voron-0",
+  "variants.voron-250",
+  "variants.voron-300",
+  "variants.voron-350",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-satin-build-plate-for-snapmaker-printers"
+read = "2026-12-31"
+fields = [
+  "variants.u1",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/bambu-lab-satin-build-plate"
+read = "2026-12-31"
+fields = [
+  "sides.a.surface",
+  "sides.b.surface",
+  "variants.180",
+  "variants.256",
+  "variants.h2d",
+  "variants.h2c",
+  "sides.a.guidance.pla.bed_temperature",
+  "sides.a.guidance.pla.adhesive",
+  "sides.a.guidance.petg.bed_temperature",
+  "sides.a.guidance.petg.adhesive",
+  "sides.a.guidance.pctg.bed_temperature",
+  "sides.a.guidance.pctg.adhesive",
+  "sides.a.guidance.tpu.adhesive",
+  "sides.a.guidance.abs.bed_temperature",
+  "sides.a.guidance.asa.bed_temperature",
+  "sides.a.guidance.pc.bed_temperature",
+  "sides.a.guidance.pc.adhesive",
+  "sides.a.guidance.pa.bed_temperature",
+  "sides.a.guidance.pet.bed_temperature",
+  "sides.a.guidance.pet.adhesive",
+  "sides.a.guidance.pps.bed_temperature",
+  "sides.a.guidance.pps.adhesive",
+  "sides.b.guidance.pla.bed_temperature",
+  "sides.b.guidance.pla.adhesive",
+  "sides.b.guidance.petg.bed_temperature",
+  "sides.b.guidance.petg.adhesive",
+  "sides.b.guidance.pctg.bed_temperature",
+  "sides.b.guidance.pctg.adhesive",
+  "sides.b.guidance.tpu.adhesive",
+  "sides.b.guidance.abs.bed_temperature",
+  "sides.b.guidance.asa.bed_temperature",
+  "sides.b.guidance.pc.bed_temperature",
+  "sides.b.guidance.pc.adhesive",
+  "sides.b.guidance.pa.bed_temperature",
+  "sides.b.guidance.pet.bed_temperature",
+  "sides.b.guidance.pet.adhesive",
+  "sides.b.guidance.pps.bed_temperature",
+  "sides.b.guidance.pps.adhesive",
+]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/pages/plate-comparison"
+read = "2026-12-31"
+fields = [
+  "sides.a.guidance.pla.suitability",
+  "sides.a.guidance.petg.suitability",
+  "sides.a.guidance.tpu.suitability",
+  "sides.a.guidance.abs.suitability",
+  "sides.a.guidance.asa.suitability",
+  "sides.a.guidance.pa.suitability",
+  "sides.a.guidance.pc.suitability",
+  "sides.a.guidance.pet-cf.suitability",
+  "sides.a.guidance.pps.suitability",
+  "sides.a.guidance.pp.suitability",
+  "sides.b.guidance.pla.suitability",
+  "sides.b.guidance.petg.suitability",
+  "sides.b.guidance.tpu.suitability",
+  "sides.b.guidance.abs.suitability",
+  "sides.b.guidance.asa.suitability",
+  "sides.b.guidance.pa.suitability",
+  "sides.b.guidance.pc.suitability",
+  "sides.b.guidance.pet-cf.suitability",
+  "sides.b.guidance.pps.suitability",
+  "sides.b.guidance.pp.suitability",
+]
