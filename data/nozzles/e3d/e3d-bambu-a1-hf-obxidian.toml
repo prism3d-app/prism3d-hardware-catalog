@@ -24,6 +24,26 @@ level = "drop-in"
 [specs]
 weight = { value = 86, unit = "g" }
 
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+filament = "PLA Basic"
+rate = { value = 45, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+filament = "PETG-HF"
+rate = { value = 45, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+filament = "PLA Basic"
+rate = { value = 56, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+filament = "PETG-HF"
+rate = { value = 57, unit = "mm3/s" }
+
 [[sources]]
 grade = "official"
 kind = "page"
@@ -31,6 +51,7 @@ publisher = "e3d"
 url = "https://e3d-online.com/pages/bambu-lab-a1-support-obxidian-nozzle"
 read = "2026-12-31"
 fields = [
+  "flow_rates",
   "interface",
   "variants",
   "limits.max_nozzle",

@@ -27,6 +27,48 @@ level = "drop-in"
 [specs]
 weight = { value = 30.5, unit = "g" }
 
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 29, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 32, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 35, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "pc"
+temperature = { value = 275, unit = "degC" }
+rate = { value = 33, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 36, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 42, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 34, unit = "mm3/s" }
+
 [[sources]]
 grade = "official"
 kind = "page"
@@ -34,6 +76,7 @@ publisher = "e3d"
 url = "https://e3d-online.com/pages/bambu-lab-support-obxidian-high-flow-hotend"
 read = "2026-12-31"
 fields = [
+  "flow_rates",
   "interface",
   "variants",
   "limits.max_nozzle",

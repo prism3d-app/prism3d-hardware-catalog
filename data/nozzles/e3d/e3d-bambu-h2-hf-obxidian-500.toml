@@ -36,6 +36,26 @@ level = "drop-in"
 [fit.bambu-a2l]
 level = "drop-in"
 
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+filament = "PLA Basic"
+rate = { value = 35, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+filament = "PETG-HF"
+rate = { value = 65, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+filament = "PLA Basic"
+rate = { value = 51, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+filament = "PETG-HF"
+rate = { value = 63, unit = "mm3/s" }
+
 [[sources]]
 grade = "official"
 kind = "page"
@@ -43,6 +63,7 @@ publisher = "e3d"
 url = "https://e3d-online.com/pages/bambu-lab-support-h2-p2-high-flow-obxidian-500-hotend"
 read = "2026-12-31"
 fields = [
+  "flow_rates",
   "interface",
   "variants",
   "limits.max_nozzle",

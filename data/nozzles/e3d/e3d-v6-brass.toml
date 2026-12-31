@@ -43,6 +43,24 @@ max_nozzle = { value = 300, unit = "degC" }
 weight = { value = 2.1, unit = "g" }
 supported-filament-diameters = { value = [1.75, 2.85], unit = "mm" }
 
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 13, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 14, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.8, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 15, unit = "mm3/s" }
+
 [[sources]]
 grade = "official"
 kind = "page"
@@ -50,6 +68,7 @@ publisher = "e3d"
 url = "https://e3d-online.com/pages/e3d-classics-support-v6-nozzle"
 read = "2026-12-31"
 fields = [
+  "flow_rates",
   "interface",
   "variants",
   "limits.max_nozzle",
