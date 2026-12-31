@@ -1,0 +1,80 @@
+id = "bambu-a1-mini"
+brand = "bambu-lab"
+name = "A1 mini"
+form = "product"
+
+[volume]
+height = { value = 180, unit = "mm" }
+
+[volume.outline]
+polygon = { value = [[0, 0], [180, 0], [180, 180], [0, 180]], unit = "mm" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+max_bed = { value = 80, unit = "degC" }
+max_speed = { value = 500, unit = "mm/s" }
+max_acceleration = { value = 10000, unit = "mm/s2" }
+max_flow = { value = 28, unit = "mm3/s", conditions = "150 x 150 mm single wall; Bambu ABS; 280 °C" }
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[capabilities.filament-tangle-sensor]
+availability = "stock"
+
+[specs]
+supported-nozzle-diameters = { value = [0.2, 0.4, 0.6, 0.8], unit = "mm" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+nozzle-material = { value = "Stainless Steel" }
+extruder-gear-material = { value = "Hardened Steel" }
+filament-diameter = { value = 1.75, unit = "mm" }
+supported-build-plates = { value = "Textured PEI Plate, Smooth PEI Plate, Dual-Texture PEI Plate" }
+dimensions = { value = [347, 315, 365], unit = "mm" }
+weight = { value = 5.5, unit = "kg" }
+max-power = { value = 150, unit = "W" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "bambu-lab"
+url = "https://bambulab.com/en/a1-mini/tech-specs"
+read = "2026-12-31"
+fields = [
+  "volume",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "limits.max_speed",
+  "limits.max_acceleration",
+  "limits.max_flow",
+  "capabilities.part-cooling-fan",
+  "capabilities.camera",
+  "capabilities.filament-runout-sensor",
+  "capabilities.power-loss-recovery",
+  "capabilities.filament-tangle-sensor",
+  "specs.supported-nozzle-diameters",
+  "specs.included-nozzle-diameter",
+  "specs.nozzle-material",
+  "specs.extruder-gear-material",
+  "specs.filament-diameter",
+  "specs.supported-build-plates",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.max-power",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "bambu-lab"
+url = "https://us.store.bambulab.com/products/a1-mini"
+read = "2026-12-31"
+fields = ["form"]
