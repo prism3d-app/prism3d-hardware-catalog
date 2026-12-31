@@ -1,0 +1,23 @@
+id = "biqu-h2-v2x"
+brand = "biqu"
+name = "H2 V2X"
+filament_diameters_um = [1750]
+
+[specs.weight]
+value = 0.145
+unit = "kg"
+
+[specs.gear-ratio]
+value = "7:1"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "bigtreetech"
+url = "https://neo.bttwiki.com/en/docs/accessories-docs/extruder/h2-v2x/"
+read = "2026-12-31"
+
+[sources.quotes]
+"specs.weight" = "Weight: 145 g"
+"specs.gear-ratio" = "gear_ratio: 7:1"
+"filament_diameters_um" = "Filament diameter and tolerance: 1.75±0.05 mm"

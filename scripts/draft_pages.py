@@ -34,6 +34,9 @@ class Page:
     identity: str
     name: str
     brand: str
+    publisher: str
+    #: A wiki's page, not a shop's.
+    wiki: bool = False
 
 
 def pages(root: Path) -> list[Page]:
@@ -42,7 +45,15 @@ def pages(root: Path) -> list[Page]:
         with path.open("rb") as file:
             target = tomllib.load(file)
         found += [
-            Page(kind, one["url"], identity, one["name"], target["publisher"])
+            Page(
+                kind,
+                one["url"],
+                identity,
+                one["name"],
+                one.get("brand", target["publisher"]),
+                target["publisher"],
+                target.get("source") == "wiki",
+            )
             for kind in page_specs.KNOWN
             for identity, one in target.get(kind, {}).items()
         ]
@@ -62,9 +73,9 @@ def entry(
     head += 'form = "product"\n' if product else ""
     top = {path: found for path, found in read.items() if path == "filament_diameters_um"}
     head += "".join(f"{path} = {toml_value(found.value)}\n" for path, found in top.items())
-    kind = "manual" if _manual(page.url) else "store"
+    kind = "manual" if _manual(page.url) else "wiki" if page.wiki else "store"
     digest = f'sha256 = "{hashlib.sha256(document).hexdigest()}"\n' if _manual(page.url) else ""
-    source = f'kind = "{kind}"\npublisher = "{page.brand}"\nurl = {toml_value(page.url)}\n'
+    source = f'kind = "{kind}"\npublisher = "{page.publisher}"\nurl = {toml_value(page.url)}\n'
     source += f'{digest}read = "{day.isoformat()}"\n'
     quoted = f'\n[[sources]]\ngrade = "quoted"\n{source}\n[sources.quotes]\n'
     quoted += "".join(f"{toml_value(path)} = {toml_value(found.quote)}\n" for path, found in read.items())
@@ -85,7 +96,7 @@ def drafts(reader: Reader, catalog: Catalog, day: datetime.date) -> tuple[dict[P
         try:
             document = body(reader, page.url)
             rows = manual_rows.rows if _manual(page.url) else page_rows.rows
-            read = page_specs.read(page.kind, rows(document))
+            read = page_specs.read(page.kind, rows(document), wiki=page.wiki)
         except (NotAsked, OSError) as error:
             failed.append(f"{page.url}: {error}")
             continue

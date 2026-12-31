@@ -1,0 +1,13 @@
+# Pages of BigTreeTech's wiki that hold a part's parameter table. BIQU is its brand for these parts.
+publisher = "bigtreetech"
+source = "wiki"
+
+[extruders.biqu-h2-v2x]
+name = "H2 V2X"
+brand = "biqu"
+url = "https://neo.bttwiki.com/en/docs/accessories-docs/extruder/h2-v2x/"
+
+[extruders.biqu-nebula]
+name = "Nebula"
+brand = "biqu"
+url = "https://neo.bttwiki.com/en/docs/accessories-docs/extruder/nebula/"

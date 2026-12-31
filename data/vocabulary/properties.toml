@@ -98,3 +98,6 @@ name = "Flame retardant grade"
 
 [terms.cleaning]
 name = "What its maker says to clean it with"
+
+[terms.gear-ratio]
+name = "Gear ratio"

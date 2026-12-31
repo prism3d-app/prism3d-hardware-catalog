@@ -20,3 +20,8 @@ name = "Bambu Lab H2C"
 width_mm = 330
 depth_mm = 320
 description = "A plate maker gives its print area as 320 x 330 mm; Bambu Lab gives the H2C's width as 330 mm."
+
+[terms.bambu-180]
+name = "Bambu Lab A1 mini"
+width_mm = 180
+depth_mm = 180

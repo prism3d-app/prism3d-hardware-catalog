@@ -91,7 +91,8 @@ summary shows them.
 Makers that state specifications on their product pages are read by
 [`draft_pages`](scripts/draft_pages.py) from the pages [targets/pages](targets/pages) lists. It takes
 a value only when it is all of what a labelled row says. A target that is a PDF manual is read
-from the pages that hold its parameter table.
+from the pages that hold its parameter table. A wiki's
+table of one part's parameters is cited as a `wiki`.
 
 A scheduled run, or a manual one with `dry-run` off, opens a pull request with the drafts, as the
 release GitHub App, and it merges itself once the required checks pass. No new one is opened while
