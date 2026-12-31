@@ -5,8 +5,8 @@ Reference data for the hardware a slicer has to know about: **printers** and the
 [Prism3D](https://github.com/prism3d-app/prism3d) will bundle a published release so that a person can
 choose a setup offline. Others are free to use it too.
 
-**Status: starting.** The schemas and their checks are here; there are no entries and no release
-yet. The design is proposed in [ARCH-0004](https://github.com/prism3d-app/prism3d-architecture/pull/24),
+**Status: starting.** The schemas, their checks and the release step are here; there are no entries
+and no release yet. The design is proposed in [ARCH-0004](https://github.com/prism3d-app/prism3d-architecture/blob/main/docs/adr/0004-hardware-catalog.md),
 under review in [prism3d-architecture#22](https://github.com/prism3d-app/prism3d-architecture/issues/22).
 
 ## What it holds
@@ -70,6 +70,25 @@ The tests use a [made-up catalog](tests/fixtures/catalog/data) with an entry of 
 [two-toolhead printer](tests/fixtures/catalog/data/printers/example/example-two.toml), an
 [open design in two sizes](tests/fixtures/catalog/data/printers/opendesign/open-cube.toml) and a
 [vendor's kit of it](tests/fixtures/catalog/data/printers/other/other-cube-kit.toml).
+
+## Releases
+
+A tag `catalog-<version>` on `main` publishes that revision to GHCR as
+`ghcr.io/prism3d-app/hardware-catalog:<version>`, an OCI artifact of type
+`application/vnd.prism3d.hardware-catalog.v1`. A release is refused while anything in the catalog
+is wrong. It holds:
+
+- `manifest.json`: the version, the revision, each kind's file, schema and count, and every file's
+  size and SHA-256.
+- `<kind>.json` for each kind, such as `printers.json`: its entries by id, each with the `grades`
+  its sources give every value.
+- `vocabularies.json`, `schema/`, `credits.json` (every source a value rests on) and `LICENSE`.
+
+Pin a version and its digest; do not follow `latest`. To see a release without publishing one:
+
+```sh
+uv run hardware-publish /tmp/hardware-catalog 2026.12.1 "$(git rev-parse HEAD)"
+```
 
 ## What it does not hold
 
