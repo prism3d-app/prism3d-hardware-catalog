@@ -51,7 +51,21 @@ terms = 'https://wiki.bambulab.com/en/home'
 reviewed = "2026-12-30"
 verdict = 'refused'
 clause = "Use of the Site: \"You may not use any 'deep-link', 'page-scrape', 'robot', 'spider' or other automatic devices\""
-note = "A notice on the wiki's home page, in Bambu Lab's own words. Its robots.txt is empty. The terms of bambulab.com itself are not reviewed: its robots.txt disallows the pages that hold them."
+note = "A notice on the wiki's home page, in Bambu Lab's own words. Its robots.txt is empty. bambulab.com and its stores have entries of their own; their terms say nothing of the wiki."
+
+[[site]]
+host = 'bambulab.com'
+terms = 'https://bambulab.com/en/policies/terms'
+reviewed = "2026-12-30"
+verdict = 'allowed'
+note = "Terms of Use last updated 24 April 2024, read in a browser: the site's robots.txt disallows /policies to automated clients. They license the device and its software and say nothing of the website, automated access or its content. 3.1 forbids using Bambu Lab intellectual property to develop software without consent; published specifications are facts, and no prose, image or drawing is copied. The wiki's own notice refuses, in its entry."
+
+[[site]]
+host = 'store.bambulab.com'
+terms = 'https://bambulab.com/en/policies/page/store-tos'
+reviewed = "2026-12-30"
+verdict = 'allowed'
+note = "Online Store Terms of Sales last updated 28 October 2026, read in a browser. They cover every user who accesses or browses the regional stores, as us.store.bambulab.com, and are terms of sale: nothing on automated access or copying. 3.3(b) forbids circumventing the store's security or risk-control measures, so a client the store turns away is not disguised or retried. 7.2(a) and 10 limit purchased products to personal use."
 
 [[site]]
 host = 'store.creality.com'
