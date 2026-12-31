@@ -89,9 +89,9 @@ new printer or material system from that reading, holding only what was read; th
 summary shows them.
 
 A scheduled run, or a manual one with `dry-run` off, opens a pull request with the drafts, as the
-collect GitHub App, and it merges itself once the required checks pass. No new one is opened while
-one is open. The App's client id is the `COLLECT_APP_CLIENT_ID` variable and its key the
-`COLLECT_APP_PRIVATE_KEY` secret.
+release GitHub App, and it merges itself once the required checks pass. No new one is opened while
+one is open. The App's client id is the `RELEASE_APP_CLIENT_ID` variable and its key the
+`RELEASE_APP_PRIVATE_KEY` secret.
 
 ## Releases
 
