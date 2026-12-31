@@ -167,7 +167,7 @@ entry's `path` names the store's.
 | `allowed` | nothing in the terms forbids automated reading | reads |
 | `permission` | the maker gave permission; `recorded` says where that is kept | reads |
 | `unconsidered` | wording against it that the maker did not write for the purpose: a store platform's stock clause, a limit to personal use, or a host with no terms of its own; `clause` quotes it | reads slowly, facts only, and stops when the maker asks: the entry then becomes `refused` |
-| `refused` | the maker wrote its own words against automated reading; `clause` quotes where | never reads; ask the maker, and take its entries from contributors meanwhile |
+| `refused` | the maker wrote its own words against automated reading; `clause` quotes where | never reads; ask the maker, and take its entries from contributors meanwhile, unless the terms forbid copying by hand too |
 
 What tells `unconsidered` from `refused` is whose words they are. When in doubt, it is `refused`.
 An entry covers its host and every host under it. `uv run hardware-terms` checks the file and lists
