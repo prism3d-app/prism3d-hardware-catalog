@@ -10,61 +10,48 @@ max_nozzle_c = 300
 
 [fit.snapmaker-artisan]
 level = "drop-in"
-condition = "Snapmaker Artisan Dual Extrusion 3D Printing Module"
 
 [fit.snapmaker-2]
 level = "drop-in"
-condition = "Snapmaker 2.0 Dual Extrusion 3D Printing Module"
 
 [[nozzles]]
 diameter_um = 200
 material = "brass"
-filament_diameter_um = 1750
 
 [[nozzles]]
 diameter_um = 400
 material = "brass"
-filament_diameter_um = 1750
 
 [[nozzles]]
 diameter_um = 600
 material = "brass"
-filament_diameter_um = 1750
 
 [[nozzles]]
 diameter_um = 800
 material = "brass"
-filament_diameter_um = 1750
 
 [[nozzles]]
 diameter_um = 400
 material = "hardened-steel"
-filament_diameter_um = 1750
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/hot-end"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/hot-end"
 read = "2026-12-31"
 
-[sources.quotes]
-"nozzles" = "Hardened 0.4mm 0.2mm 0.4mm 0.6mm 0.8mm 0.2mm+0.6mm"
-"fit.snapmaker-artisan" = "Snapmaker Artisan Dual Extrusion 3D Printing Module"
-"fit.snapmaker-2" = "Snapmaker 2.0 Dual Extrusion 3D Printing Module"
-"mount" = "Can be changed tool-free in a few seconds"
+fields = ["nozzles", "fit.snapmaker-artisan", "fit.snapmaker-2", "mount"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
 read = "2026-12-31"
 
-[sources.quotes]
-"limits.max_nozzle_c" = "Max. Nozzle Temperature 300°C"
-"nozzles" = "Nozzle Material (Optional) Hardened steel"
+fields = ["limits.max_nozzle_c", "nozzles"]

@@ -26,24 +26,19 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/dual-extrusion-3d-printing-module-for-snapmaker-artisan"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/dual-extrusion-3d-printing-module-for-snapmaker-artisan"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.snapmaker-artisan" = "Snapmaker Artisan Series"
-"limits.max_nozzle_c" = "Max. Temperature 300℃"
-"specs.dimensions" = "Module Size 108*70*133 mm"
-"specs.included-nozzle-diameter" = "Nozzle Diameter 0.4 mm"
+fields = ["fit.snapmaker-artisan", "limits.max_nozzle_c", "specs.dimensions", "specs.included-nozzle-diameter"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/hot-end"
 read = "2026-12-31"
 
-[sources.quotes]
-"hotend_mount" = "Snapmaker Artisan Dual Extrusion 3D Printing Module"
+fields = ["hotend_mount"]

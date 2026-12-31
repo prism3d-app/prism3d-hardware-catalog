@@ -10,35 +10,29 @@ max_nozzle_c = 275
 
 [fit.snapmaker-2]
 level = "drop-in"
-condition = "Compatible with Snapmaker 2.0 3D Printing Module"
 
 [[nozzles]]
 diameter_um = 400
 material = "brass"
-filament_diameter_um = 1750
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/extruder-hot-end-kit-for-snapmaker-2-0"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/extruder-hot-end-kit-for-snapmaker-2-0"
 read = "2026-12-31"
 
-[sources.quotes]
-"nozzles" = "0.4 mm brass nozzle"
-"fit.snapmaker-2" = "Compatible with Snapmaker 2.0 3D Printing Module"
+fields = ["nozzles", "fit.snapmaker-2"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/3d-printing-module-for-snapmaker-2-0"
 read = "2026-12-31"
 
-[sources.quotes]
-"limits.max_nozzle_c" = "Max Nozzle Temperature 275°C"
-"mount" = "Quick release hot end mechanism for easier replacement and maintenance"
+fields = ["limits.max_nozzle_c", "mount"]

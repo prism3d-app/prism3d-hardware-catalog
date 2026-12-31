@@ -12,20 +12,16 @@ level = "drop-in"
 diameter_um = 400
 material = "hardened-steel"
 flow = "high-flow"
-filament_diameter_um = 1750
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/liber-high-flow-hotend"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/liber-high-flow-hotend"
 read = "2026-12-31"
 
-[sources.quotes]
-"nozzles" = "DLC-coated hardened steel for wear resistance."
-"fit.snapmaker-u1" = "Compatibility Snapmaker U1"
-"mount" = "Integrated design allows for easy replacement."
+fields = ["nozzles", "fit.snapmaker-u1", "mount"]

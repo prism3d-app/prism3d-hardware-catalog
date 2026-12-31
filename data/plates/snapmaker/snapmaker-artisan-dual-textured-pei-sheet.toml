@@ -27,18 +27,10 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/textured-and-smooth-pei-steel-plate-for-snapmaker-artisan"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/textured-and-smooth-pei-steel-plate-for-snapmaker-artisan"
 read = "2026-12-31"
 
-[sources.quotes]
-"sides.a.surface" = "Dual Textured PEI Sheet"
-"sides.b.surface" = "Dual Textured PEI Sheet"
-"sides.a.label" = "Dual Textured PEI Sheet"
-"sides.b.label" = "Dual Textured PEI Sheet"
-"thickness_mm" = "Thickness 0.5mm"
-"limits.max_bed_c" = "Supports heating up to 110°C."
-"fit.snapmaker-artisan" = "Snapmaker Artisan"
-"format" = "Usable Print Size 400×400mm"
+fields = ["sides.a.surface", "sides.b.surface", "sides.a.label", "sides.b.label", "thickness_mm", "limits.max_bed_c", "fit.snapmaker-artisan", "format"]

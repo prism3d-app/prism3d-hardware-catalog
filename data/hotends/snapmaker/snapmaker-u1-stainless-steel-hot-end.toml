@@ -16,7 +16,6 @@ level = "drop-in"
 [[nozzles]]
 diameter_um = 400
 material = "stainless-steel"
-flow = "standard"
 filament_diameter_um = 1750
 
 [[links]]
@@ -24,25 +23,19 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 read = "2026-12-31"
 
-[sources.quotes]
-"nozzles" = "0.4mm Stainless Steel Hot End (U1 Standard)"
-"limits.max_nozzle_c" = "Resistant to high temperatures up to 300℃."
-"fit.snapmaker-u1" = "Compatibility Snapmaker U1"
-"mount" = "Integrated design allows for easy replacement."
+fields = ["nozzles", "limits.max_nozzle_c", "fit.snapmaker-u1", "mount"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "page"
 publisher = "snapmaker"
 url = "https://www.snapmaker.com/snapmaker-u1/specs"
 read = "2026-12-31"
 
-[sources.quotes]
-"limits.max_flow_mm3_s" = "Max Flow for Hot End 32mm³/s"
-"filament_diameters_um" = "Filament Diameter 1.75mm"
+fields = ["limits.max_flow_mm3_s", "filament_diameters_um"]

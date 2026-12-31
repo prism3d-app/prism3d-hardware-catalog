@@ -24,36 +24,28 @@ suitability = "possible"
 level = "drop-in"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/FAQ/J1"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.snapmaker-j1" = "Build Plate PEI glass plate"
-"format" = "Build Plate PEI glass plate"
+fields = ["fit.snapmaker-j1", "format"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/snapmaker_j1/manual/choosing_the_proper_build_plate_side"
 read = "2026-12-31"
 
-[sources.quotes]
-"sides.a.surface" = "The glass build plate of J1/J1s is double-sided, one being glass and the other PEI-coated"
-"sides.b.surface" = "The glass build plate of J1/J1s is double-sided, one being glass and the other PEI-coated"
-"sides.a.label" = "the other PEI-coated"
-"sides.b.label" = "one being glass"
-"sides.b.guidance.tpu" = "When printing with TPU."
+fields = ["sides.a.surface", "sides.b.surface", "sides.a.label", "sides.b.label", "sides.b.guidance.tpu"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/snapmaker_j1/manual/User_Manual/Product_Introduction"
 read = "2026-12-31"
 
-[sources.quotes]
-"sides" = "PEI Glass Plate"
+fields = ["sides"]

@@ -61,34 +61,19 @@ value = "495*506*580"
 unit = "mm"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "page"
 publisher = "snapmaker"
 url = "https://www.snapmaker.com/snapmaker-2"
 read = "2026-12-31"
 
-[sources.quotes]
-"form" = "Snapmaker 2.0 Modular 3-in-1 3D Printer"
-"discontinued" = "Snapmaker 2.0 has been discontinued."
+fields = ["form", "discontinued"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "page"
 publisher = "snapmaker"
 url = "https://www.snapmaker.com/snapmaker-2/specs-at"
 read = "2026-12-31"
 
-[sources.quotes]
-"limits.max_nozzle_c" = "Max Nozzle Temperature 275°C"
-"limits.max_bed_c" = "Max Heated Bed Temperature 80℃"
-"tools" = "Single-extrusion 3D Printing Module"
-"specs.layer-height-range" = "Layer Resolution 50–300 microns"
-"specs.included-nozzle-diameter" = "Nozzle Diameter 0.4 mm"
-"specs.connectivity" = "Data Transmission Methods Wi-Fi, USB cable, USB flash drive"
-"specs.rated-power" = "Rated Power 320 W"
-"variants.a350t" = "A350T (Quick Swap)"
-"variants.a350t.volume" = "320 × 335 × 310 mm (Single-extrusion 3D Printing Module)"
-"variants.a350t.specs.dimensions" = "Dimensions (W × D × H) 495 × 506 × 580 mm"
-"variants.f350" = "F350"
-"variants.f350.volume" = "3D Printing (W × D × H) 320 × 350 × 325 mm"
-"variants.f350.specs.dimensions" = "495 × 506 × 580 mm"
+fields = ["limits.max_nozzle_c", "limits.max_bed_c", "tools", "specs.layer-height-range", "specs.included-nozzle-diameter", "specs.connectivity", "specs.rated-power", "variants.a350t", "variants.a350t.volume", "variants.a350t.specs.dimensions", "variants.f350", "variants.f350.volume", "variants.f350.specs.dimensions"]

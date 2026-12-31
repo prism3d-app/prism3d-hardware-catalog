@@ -16,42 +16,34 @@ level = "drop-in"
 [[variants]]
 diameter_um = 400
 material = "stainless-steel"
-flow = "standard"
-filament_diameter_um = 1750
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 read = "2026-12-31"
 
-[sources.quotes]
-"variants" = "0.4mm Stainless Steel Hot End (U1 Standard)"
-"interface" = "Integrated design allows for easy replacement."
-"limits.max_nozzle_c" = "Resistant to high temperatures up to 300℃."
-"fit.snapmaker-u1" = "Compatibility Snapmaker U1"
+fields = ["variants", "interface", "limits.max_nozzle_c", "fit.snapmaker-u1"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/snapmaker_u1/hot_end_guide"
 read = "2026-12-31"
 
-[sources.quotes]
-"abrasive_rated" = "the stainless steel hot end is suitable for most non-abrasive, general-purpose filaments without fibers or particles."
+fields = ["abrasive_rated"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "page"
 publisher = "snapmaker"
 url = "https://www.snapmaker.com/snapmaker-u1/specs"
 read = "2026-12-31"
 
-[sources.quotes]
-"limits.max_flow_mm3_s" = "Max Flow for Hot End 32mm³/s"
+fields = ["limits.max_flow_mm3_s"]

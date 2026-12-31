@@ -32,19 +32,10 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/textured-and-smooth-pei-steel-plate-for-snapmaker-artisan"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/textured-and-smooth-pei-steel-plate-for-snapmaker-artisan"
 read = "2026-12-31"
 
-[sources.quotes]
-"sides.a.surface" = "Dual Textured and Smooth PEI Sheet"
-"sides.b.surface" = "Dual Textured and Smooth PEI Sheet"
-"sides.a.label" = "Textured PEI Sheet"
-"sides.b.label" = "Smooth PEI Sheet"
-"sides.b.guidance.petg" = "When printing on the smooth PEI plate, it is not recommended to print highly adhesive filaments like PETG and TPU."
-"sides.b.guidance.tpu" = "When printing on the smooth PEI plate, it is not recommended to print highly adhesive filaments like PETG and TPU."
-"thickness_mm" = "Thickness 0.5mm"
-"fit.snapmaker-artisan" = "Snapmaker Artisan"
-"format" = "Usable Print Size 400×400mm"
+fields = ["sides.a.surface", "sides.b.surface", "sides.a.label", "sides.b.label", "sides.b.guidance.petg", "sides.b.guidance.tpu", "thickness_mm", "fit.snapmaker-artisan", "format"]

@@ -11,7 +11,6 @@ max_flow_mm3_s = 20
 
 [fit.snapmaker-2]
 level = "drop-in"
-condition = "Snapmaker 2.0 A350T/A350/F350/A250T/A250/F250/A150"
 
 [fit.snapmaker-artisan]
 level = "drop-in"
@@ -47,30 +46,19 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.snapmaker-2" = "Snapmaker 2.0 A350T/A350/F350/A250T/A250/F250/A150"
-"limits.max_nozzle_c" = "Max. Nozzle Temperature 300°C"
-"limits.max_flow_mm3_s" = "Flow 20 mm³/s"
-"hotend_mount" = "Quick Swap Hot Ends"
-"specs.dimensions" = "Dimensions (W × D × H) 108 mm × 70 mm × 133 mm"
-"specs.weight" = "Weight 1.0 kg"
-"specs.included-nozzle-diameter" = "Nozzle Diameter (Standard) 0.4 mm"
-"specs.nozzle-material" = "Nozzle Material (Standard) Brass"
-"specs.gear-ratio" = "7.5:1 Planetary Gears and Dual Extrusion Gears"
-"specs.recommended-printing-speed" = "Max. Recommended Printing Speed 100 mm/s"
+fields = ["fit.snapmaker-2", "limits.max_nozzle_c", "limits.max_flow_mm3_s", "hotend_mount", "specs.dimensions", "specs.weight", "specs.included-nozzle-diameter", "specs.nozzle-material", "specs.gear-ratio", "specs.recommended-printing-speed"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/FAQ/AT_A_F_Series"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.snapmaker-artisan" = "When the Dual-Extruder Module for Snapmaker 2.0 is installed on Artisan, the work area of the Y-axis of the Dual-Extruder Module for Snapmaker 2.0 is reduced by 30mm."
+fields = ["fit.snapmaker-artisan"]

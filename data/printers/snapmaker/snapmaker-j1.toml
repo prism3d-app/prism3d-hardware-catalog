@@ -98,52 +98,28 @@ value = 35
 unit = "°C"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/FAQ/J1"
 read = "2026-12-31"
 
-[sources.quotes]
-"form" = "J1/J1s Printer"
-"volume" = "Build Volume (Default & Backup Mode) 300 × 200 × 200 mm"
-"limits.max_nozzle_c" = "Max Nozzle Temperature 300℃"
-"limits.max_bed_c" = "Max Heated Bed Temperature 100℃"
-"limits.max_speed_mm_s" = "The maximum speed of the J1/J1s Printer is 350 mm/s"
-"tools" = "Extruder System Independent Dual Extruders (IDEX)"
-"specs.filament-diameter" = "Filament Diameter 1.75 mm"
-"specs.dimensions" = "Dimensions 539 × 401 × 464 mm"
-"specs.weight" = "Weight 25 kg"
-"specs.layer-height-range" = "Layer Height (0.4 mm nozzle) 0.05–0.3 mm"
-"specs.display" = "Touchscreen 5-inch, Android OS, 1280 × 720 pixels"
-"specs.connectivity" = "Data Transmission Methods Wi-Fi, USB cable, USB flash drive"
-"specs.included-nozzle-diameter" = "Nozzle Diameter 0.4 mm (included)"
-"specs.supported-nozzle-diameters" = "Optional: 0.2 mm / 0.6 mm / 0.8 mm / hardened (sold separately)"
-"specs.included-build-plate" = "Build Plate PEI glass plate"
-"stock_plate" = "Build Plate PEI glass plate"
-"plate_format" = "Build Plate PEI glass plate"
-"specs.operating-temperature-min" = "Operating Environment 10ºC–35ºC"
-"specs.operating-temperature-max" = "Operating Environment 10ºC–35ºC"
-"tools.stock" = "Nozzle Diameter 0.4 mm (included)"
+fields = ["form", "volume", "limits.max_nozzle_c", "limits.max_bed_c", "limits.max_speed_mm_s", "tools", "specs.filament-diameter", "specs.dimensions", "specs.weight", "specs.layer-height-range", "specs.display", "specs.connectivity", "specs.included-nozzle-diameter", "specs.supported-nozzle-diameters", "specs.included-build-plate", "stock_plate", "plate_format", "specs.operating-temperature-min", "specs.operating-temperature-max", "tools.stock"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/snapmaker_j1/manual/User_Manual/Product_Introduction"
 read = "2026-12-31"
 
-[sources.quotes]
-"capabilities.enclosure" = "Enclosure Door"
-"tools.hotend_mount" = "Hot End"
+fields = ["capabilities.enclosure", "tools.hotend_mount"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/snapmaker_j1/manual/performance"
 read = "2026-12-31"
 
-[sources.quotes]
-"capabilities.power-loss-recovery" = "In the case of Power Loss Recovery, the machine will resume printing in the same mode"
-"specs.max-acceleration" = "Max. Acceleration 3000 mm/s^2 8000 mm/s^2 10000 mm/s^2"
+fields = ["capabilities.power-loss-recovery", "specs.max-acceleration"]

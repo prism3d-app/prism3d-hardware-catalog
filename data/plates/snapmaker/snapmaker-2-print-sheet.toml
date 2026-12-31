@@ -64,25 +64,10 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/print-sheet-with-double-sided-printing-stickers-for-snapmaker-2-0"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/print-sheet-with-double-sided-printing-stickers-for-snapmaker-2-0"
 read = "2026-12-31"
 
-[sources.quotes]
-"sides.a.surface" = "Custom Double-sided Coating"
-"sides.b.surface" = "Custom Double-sided Coating"
-"sides.a.label" = "Print Sheet with Double Sided Printing Stickers for Snapmaker 2.0"
-"sides.b.label" = "Print Sheet with Double Sided Printing Stickers for Snapmaker 2.0"
-"variants.a150" = "Product Model A150 A250 A350"
-"variants.a250" = "Product Model A150 A250 A350"
-"variants.a350" = "Product Model A150 A250 A350"
-"variants.a150.thickness_mm" = "174 × 174 × 1.5 mm"
-"variants.a250.thickness_mm" = "244 × 264 × 1.5 mm"
-"variants.a350.thickness_mm" = "334 × 364 × 1.5 mm"
-"variants.a150.specs.weight" = "0.29 kg / 0.64 lbs."
-"variants.a250.specs.weight" = "0.53 kg / 1.17 lbs."
-"variants.a350.specs.weight" = "0.93 kg / 2.05 lbs."
-"variants.a150.fit.snapmaker-2" = "Compatibility • Snapmaker 2.0"
-"variants.a350.fit.snapmaker-2" = "Compatibility • Snapmaker 2.0"
+fields = ["sides.a.surface", "sides.b.surface", "sides.a.label", "sides.b.label", "variants.a150", "variants.a250", "variants.a350", "variants.a150.thickness_mm", "variants.a250.thickness_mm", "variants.a350.thickness_mm", "variants.a150.specs.weight", "variants.a250.specs.weight", "variants.a350.specs.weight", "variants.a150.fit.snapmaker-2", "variants.a350.fit.snapmaker-2"]

@@ -21,51 +21,37 @@ unit = "kg"
 [[variants]]
 diameter_um = 200
 material = "hardened-steel"
-flow = "standard"
-filament_diameter_um = 1750
 
 [[variants]]
 diameter_um = 400
 material = "hardened-steel"
-flow = "standard"
-filament_diameter_um = 1750
 
 [[variants]]
 diameter_um = 600
 material = "hardened-steel"
-flow = "standard"
-filament_diameter_um = 1750
 
 [[variants]]
 diameter_um = 800
 material = "hardened-steel"
-flow = "standard"
-filament_diameter_um = 1750
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 read = "2026-12-31"
 
-[sources.quotes]
-"variants" = "Hardened Steel Hot Ends (various sizes available)"
-"interface" = "Integrated design allows for easy replacement."
-"fit.snapmaker-u1" = "Compatibility Snapmaker U1"
-"specs.weight" = "Product Weight 28g"
+fields = ["variants", "interface", "fit.snapmaker-u1", "specs.weight"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/snapmaker_u1/hot_end_guide"
 read = "2026-12-31"
 
-[sources.quotes]
-"abrasive_rated" = "The hardened steel hot end is suitable for abrasive filaments containing hard particles"
-"limits.max_nozzle_c" = "Maximum Printing Temperature 300 °C 300 °C 300 °C 300 °C"
+fields = ["abrasive_rated", "limits.max_nozzle_c"]

@@ -34,17 +34,10 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/top-cover-for-snapmaker-u1"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/top-cover-for-snapmaker-u1"
 read = "2026-12-31"
 
-[sources.quotes]
-"category" = "Passive heat retention up to 50°C for more engineering filaments"
-"provides.enclosure" = "Passive heat retention up to 50°C for more engineering filaments"
-"provides.air-filter" = "Cleaner air environment with a three-stage filtration system"
-"limits.max_chamber_c" = "With top cover installed, U1 can reach an internal chamber temperature of up to 50°C"
-"fit.snapmaker-u1" = "Compatibility Snapmaker U1"
-"specs.dimensions" = "Dimensions (Top Cover) 424 mm × 510 mm × 307 mm"
-"specs.weight" = "Weight (Top Cover) 3.6 kg"
+fields = ["category", "provides.enclosure", "provides.air-filter", "limits.max_chamber_c", "fit.snapmaker-u1", "specs.dimensions", "specs.weight"]
