@@ -280,6 +280,10 @@ def _toolhead(entry: Entry, check: _References) -> None:
     check.term("nozzle-interfaces", entry.get("nozzle_interface"), "nozzle_interface")
 
 
+def _extruder(entry: Entry, check: _References) -> None:
+    check.term("nozzle-interfaces", entry.get("nozzle_interface"), "nozzle_interface")
+
+
 def _hotend(entry: Entry, check: _References) -> None:
     check.term("nozzle-interfaces", entry.get("nozzle_interface"), "nozzle_interface")
     check.term("hotend-mounts", entry.get("mount"), "mount")
@@ -335,6 +339,7 @@ def _add_on(entry: Entry, check: _References) -> None:
 _BY_KIND = {
     "printers": _printer,
     "toolheads": _toolhead,
+    "extruders": _extruder,
     "hotends": _hotend,
     "nozzles": _nozzle,
     "plates": _plate,
