@@ -3,7 +3,7 @@
 ``python -m scripts.recheck_sources [catalog root]`` prints a Markdown table with a row for each
 address: unchanged or changed where a source records a digest, read where none does, or why it could
 not be read. It writes nothing. The exit status is 1 when a document changed or could not be read.
-The words a source quotes are not looked for.
+The values are not looked for in it.
 """
 
 from __future__ import annotations

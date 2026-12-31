@@ -3,56 +3,44 @@ brand = "bambu-lab"
 name = "AMS 3H"
 form = "product"
 slots = 9
-filament_diameters_um = [1750, 2850]
+filament_diameters = { value = [1.75, 2.85], unit = "mm" }
 
 [spool]
-min_diameter_mm = 197
-max_diameter_mm = 202
-min_width_mm = 50
-max_width_mm = 68
+diameter = { min = 197, max = 202, unit = "mm" }
+width = { min = 50, max = 68, unit = "mm" }
 
 [drying]
-max_c = 85
+max_temperature = { value = 85, unit = "degC" }
 
 [capabilities.filament-drying]
 availability = "stock"
 
-[specs.drying-capacity]
-value = 2
-unit = "spools"
-
-[specs.dimensions]
-value = "480*562*460"
-unit = "mm"
-
-[specs.weight]
-value = 9
-unit = "kg"
-
-[specs.max-power]
-value = 200
-unit = "W"
+[specs]
+drying-capacity = { value = 2 }
+dimensions = { value = [480, 562, 460], unit = "mm" }
+weight = { value = 9, unit = "kg" }
+max-power = { value = 200, unit = "W" }
 
 [fit.bambu-h3c]
 level = "drop-in"
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "bambu-lab"
 url = "https://store.bblcdn.com/s7/qmpte/a236ce1320084bc1921ab2b66a0942c4/H3CC_Spec.pdf"
 sha256 = "f4d81df15c0290e5f5623cb0865ebe3cf54bc40e24fbb50e523ebf717c133cfa"
 read = "2026-12-30"
-
-[sources.quotes]
-form = "AMS 3H Specifications"
-slots = "Spool Capacity 9"
-filament_diameters_um = "Supported Filament Diameter 1.75 mm, 2.85 mm (Bypass feed only)"
-spool = "Supported Spool Dimension Width: 50 mm - 68 mm Diameter: 197 mm - 202 mm"
-drying = "Max Drying Temperature 85 °C"
-"capabilities.filament-drying" = "Max Drying Temperature 85 °C"
-"specs.drying-capacity" = "Drying Capacity 2"
-"specs.dimensions" = "Product Dimensions 480*562*460 mm³"
-"specs.weight" = "Net Weight 9 kg"
-"specs.max-power" = "Max Power High-voltage version: 200 W @ 220 V Low-voltage version: 200 W @ 110 V"
-"fit.bambu-h3c" = "Net Weight 36.28 kg (including the AMS 3H)"
+fields = [
+  "form",
+  "slots",
+  "filament_diameters",
+  "spool",
+  "drying",
+  "capabilities.filament-drying",
+  "specs.drying-capacity",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.max-power",
+  "fit.bambu-h3c",
+]

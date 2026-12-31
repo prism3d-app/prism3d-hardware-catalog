@@ -15,8 +15,10 @@ from pathlib import Path
 from typing import Any
 
 from hardware_catalog import bambu_sheet, site_terms
-from hardware_catalog.bambu_sheet import Read, Value
+from hardware_catalog.bambu_sheet import Read
 from hardware_catalog.load import Catalog, Entry, load
+from hardware_catalog.measure import is_measurement, published
+from hardware_catalog.validate import leaves
 from scripts.check_access import NotAsked, Reader
 from scripts.discover import discover
 
@@ -26,32 +28,29 @@ READERS: dict[str, Callable[[list[bambu_sheet.Row]], dict[str, Read]]] = {
 }
 
 
-def _volume(volume: dict[str, Any]) -> Value:
-    points = volume["outline"]["polygon_mm"]
-    across, deep = (max(p[axis] for p in points) - min(p[axis] for p in points) for axis in (0, 1))
-    return (float(across), float(deep), float(volume["height_mm"]))
+def _plain(value: object) -> object:
+    """A value to compare: a number in its published unit, and no difference in spacing."""
+    if isinstance(value, dict) and is_measurement(value):
+        said = published(value)
+        said.pop("conditions", None)
+        return {key: _plain(each) for key, each in said.items()}
+    return " ".join(value.split()) if isinstance(value, str) else value
 
 
-def _plain(value: object) -> Value:
-    return float(value) if isinstance(value, int | float) else " ".join(str(value).split())
-
-
-def stated(entry: Entry) -> dict[str, Value]:
+def stated(entry: Entry) -> dict[str, object]:
     """The values an entry states, by the same paths a reader gives."""
-    found: dict[str, Value] = {}
-    if "outline" in entry.get("volume", {}):
-        found["volume"] = _volume(entry["volume"])
-    if "positions" in entry.get("tools", {}):
-        found["tools.positions"] = float(entry["tools"]["positions"])
-    for table in ("limits", "drying"):
-        found |= {f"{table}.{name}": _plain(value) for name, value in entry.get(table, {}).items()}
-    found |= {f"capabilities.{name}": str(it["availability"]) for name, it in entry.get("capabilities", {}).items()}
-    found |= {f"specs.{name}": _plain(spec["value"]) for name, spec in entry.get("specs", {}).items()}
+    found: dict[str, object] = {}
+    for table in ("volume", "tools", "limits", "drying", "capabilities", "specs", "filament_diameters"):
+        for path in leaves(entry[table], table) if table in entry else ():
+            inner: Any = entry
+            for key in path.split("."):
+                inner = inner[key]
+            found[path] = _plain(inner)
     return found
 
 
 def _addresses(entry: Entry) -> list[str]:
-    """The Bambu Lab sheets an entry is quoted from."""
+    """The Bambu Lab sheets an entry cites."""
     return [
         str(source["url"])
         for source in entry.get("sources", [])
@@ -61,7 +60,7 @@ def _addresses(entry: Entry) -> list[str]:
 
 def sheets(catalog: Catalog) -> Iterator[tuple[str, Entry, str]]:
     """Each entry with a Bambu Lab sheet of its own: its kind, the entry and the sheet's address.
-    A material system quoted from a printer's sheet has none: the sheet's rows are the printer's."""
+    A material system cited from a printer's sheet has none: the sheet's rows are the printer's."""
     cited = [
         (kind, entry, url)
         for kind in READERS
@@ -77,7 +76,9 @@ def compare(entry: Entry, read: dict[str, Read]) -> tuple[int, list[str], list[s
     said = stated(entry)
     both = sorted(said.keys() & read.keys())
     differ = [
-        f"{path}: entry {said[path]!r}, sheet {read[path].value!r}" for path in both if said[path] != read[path].value
+        f"{path}: entry {said[path]!r}, sheet {read[path].value!r}"
+        for path in both
+        if said[path] != _plain(read[path].value)
     ]
     new = [f"{path} = {read[path].value!r}" for path in sorted(read.keys() - said.keys())]
     return len(both) - len(differ), differ, new, sorted(said.keys() - read.keys())

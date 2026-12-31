@@ -1,58 +1,69 @@
-import contextlib
-import hashlib
-import io
+"""Reviewing a pull request's values, without the network or GitHub."""
+
 import json
-import ssl
 import subprocess
-import urllib.request
 from pathlib import Path
 from typing import Any
 
-import pdfplumber
 import pytest
 
 from hardware_catalog import site_terms
-from scripts import review, review_model, review_sources
+from hardware_catalog.load import Catalog, load
+from scripts import review
 from scripts.check_access import Fetched, NotAsked, Reader
-from scripts.review_sources import Document, Library, plain, text_of, together, tokens
+from scripts.review_sources import Library, rows_of
 
 TERMS = [
     site_terms.Entry("maker.example", "/", "https://maker.example/t", "2026-12-31", "allowed", "n"),
+    site_terms.Entry("shop.example", "/", "https://shop.example/t", "2026-12-31", "allowed", "n"),
     site_terms.Entry("no.example", "/", "https://no.example/t", "2026-12-31", "refused", "n", "never"),
 ]
+PAGE = "https://maker.example/a"
+NAME = "data/toolheads/maker/a-head.toml"
+ASKED = f"## {review.GATHERED}\n\n- [x] by hand\n"
 
-ENTRY = """
-id = "a-nozzle"
+
+def entry(limit: int = 300, url: str = PAGE, grade: str = "official", extra: str = "") -> str:
+    return f"""
+id = "a-head"
 brand = "maker"
-name = "A nozzle"
+name = "A head"
+nozzle_interface = "v6"
+
 [limits]
-max_nozzle_c = 300
+max_nozzle = {{ value = {limit}, unit = "degC" }}
+
 [[sources]]
-grade = "quoted"
-url = "https://maker.example/a"
-[sources.quotes]
-"limits.max_nozzle_c" = "Max temperature 300 C"
-"""
+grade = "{grade}"
+kind = "page"
+publisher = "maker"
+url = "{url}"
+read = "2026-12-31"
+fields = ["limits", "nozzle_interface"]
+{extra}"""
 
 
-def repository(root: Path, files: dict[str, str]) -> tuple[str, str]:
-    def git(*args: str) -> str:
-        return subprocess.run(
-            ["git", "-C", str(root), *args], check=True, capture_output=True, text=True
-        ).stdout.strip()
+def git(root: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, text=True).stdout.strip()
 
-    git("init", "-q")
-    git("config", "user.email", "a@example.com")
-    git("config", "user.name", "a")
-    git("commit", "-q", "--allow-empty", "-m", "base")
-    base = git("rev-parse", "HEAD")
+
+def commit(root: Path, files: dict[str, str]) -> str:
     for name, text in files.items():
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text)
-    git("add", "-A")
-    git("commit", "-q", "-m", "head")
-    return base, git("rev-parse", "HEAD")
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "--allow-empty", "-m", "c")
+    return git(root, "rev-parse", "HEAD")
+
+
+@pytest.fixture
+def repository(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "config", "user.email", "a@example.com")
+    git(tmp_path, "config", "user.name", "a")
+    monkeypatch.chdir(tmp_path)
+    return tmp_path
 
 
 class Sites(Reader):
@@ -70,280 +81,273 @@ class Sites(Reader):
         return Fetched(url, status, {"content-type": kind}, body)
 
 
-def test_changed_reads_entries_and_nothing_else(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    base, head = repository(
-        tmp_path,
+def html(*rows: str) -> tuple[int, str, bytes]:
+    return 200, "text/html", "".join(f"<p>{row}</p>" for row in rows).encode()
+
+
+def reviewed(
+    base: str, head: str, pages: dict[str, Any], body: str | None = ASKED, catalog: Catalog | None = None
+) -> review.Review:
+    return review.review(base, head, catalog or load(Path.cwd()), Library(Sites(pages)), body)
+
+
+def messages(result: review.Review) -> list[str]:
+    return [finding.message for finding in result.findings]
+
+
+def test_a_new_entry_has_each_value_looked_for(repository: Path) -> None:
+    base = commit(repository, {})
+    head = commit(repository, {NAME: entry(), "data/vocabulary/brands.toml": "", "data/toolheads/x": "", "a.md": "a"})
+
+    result = reviewed(base, head, {PAGE: html("Max Nozzle Temperature: 300 °C")})
+
+    assert (result.entries, result.values, result.matched) == (1, 2, 1)
+    assert messages(result) == ["this kind of value is not read automatically"]
+    assert review.failed(result, verified=False)
+    assert not review.failed(result, verified=True)
+
+
+def test_only_what_changed_is_looked_for(repository: Path) -> None:
+    base = commit(repository, {NAME: entry()})
+    head = commit(repository, {NAME: entry(limit=350)})
+
+    result = reviewed(base, head, {PAGE: html("Max Nozzle Temperature: 300 °C")})
+
+    assert (result.values, result.matched) == (1, 0)
+    assert messages(result) == [f"differs from {PAGE}, which states 300 degC under such a label"]
+
+
+@pytest.mark.parametrize(
+    ("page", "message"),
+    [
+        (html("Colour: black"), f"not found in {PAGE}"),
+        ((200, "image/png", b"png"), f"{PAGE}: an image, or a document with no text"),
+        ((404, "text/html", b""), f"{PAGE}: not read: the site answered 404"),
+        (NotAsked("its robots.txt disallows it"), f"{PAGE}: not read: its robots.txt disallows it"),
+        ((200, "application/pdf", b"%PDF broken"), f"{PAGE}: not readable: "),
+    ],
+)
+def test_what_is_not_found_or_read_is_left_to_a_person(repository: Path, page: Any, message: str) -> None:
+    base = commit(repository, {})
+    head = commit(repository, {NAME: entry()})
+
+    result = reviewed(base, head, {PAGE: page})
+
+    assert any(said.startswith(message) for said in messages(result)), messages(result)
+
+
+@pytest.mark.parametrize(
+    ("text", "message"),
+    [
+        (entry(url="https://no.example/a"), "a refused site, not read: compare https://no.example/a by hand"),
+        (entry(url="https://unknown.example/a"), "site-terms.toml has no entry for its site"),
+        (entry(grade="user-reported"), "user-reported: there is no document to read"),
+    ],
+)
+def test_a_source_that_is_never_fetched(repository: Path, text: str, message: str) -> None:
+    base = commit(repository, {})
+    head = commit(repository, {NAME: text})
+    sites = Sites({})
+
+    result = review.review(base, head, load(repository), Library(sites), None)
+
+    assert any(message in said for said in messages(result)), messages(result)
+    assert sites.asked == []
+
+
+def test_an_entry_the_schema_refuses_or_that_cannot_be_read(repository: Path) -> None:
+    base = commit(repository, {})
+    head = commit(
+        repository,
         {
-            "data/nozzles/maker/a.toml": ENTRY,
-            "data/nozzles/maker/bad.toml": "=",
-            "data/nozzles/maker/big.toml": "#" * (review.MOST_FILE + 1),
-            "data/vocabulary/brands.toml": "",
-            "data/other/x.toml": "",
-            "README.md": "x",
+            NAME: 'id = "a-head"\n',
+            "data/toolheads/maker/bad.toml": "=",
+            "data/toolheads/maker/big.toml": "#" * (review.MOST_FILE + 1),
         },
     )
-    monkeypatch.chdir(tmp_path)
-    found = dict(review.changed(base, head))
-    assert sorted(found) == [f"data/nozzles/maker/{n}.toml" for n in ("a", "bad", "big")]
-    assert found["data/nozzles/maker/bad.toml"] is None
-    assert found["data/nozzles/maker/big.toml"] is None
-    library = Library(Sites({"https://maker.example/a": (200, "text/html", b"Max temperature <b>300</b> C")}))
-    count, findings = review.review(base, head, TERMS, library, "no template here")
-    assert count == 3
-    assert [f.level for f in findings] == [review.PROBLEM] * 3
-    assert "tick how the values" in findings[-1].message
+
+    result = reviewed(base, head, {}, body="no template here")
+
+    assert result.entries == 3
+    assert [f.level for f in result.findings] == ["unverified", "problem", "problem", "problem"]
+    # A maintainer's label does not stand for a file that cannot be read, or an unanswered template.
+    assert review.failed(result, verified=True)
 
 
-def test_offline_checks() -> None:
-    entry = {
-        "limits": {"max_nozzle_c": 400, "max_acceleration_mm_s2": 10000},
-        "specs": {"weight": {"value": 0.052, "unit": "kg"}, "speed": {"value": 1.0}},
-        "variants": [{"diameter_um": 400, "abrasive": True, "none": 0}],
-        "tools": {"positions": 2},
-        "sides": {"b": {"bed_c": 60}},
-        "sources": [
-            {
-                "grade": "quoted",
-                "url": "https://maker.example/a",
-                "quotes": {
-                    "limits.max_nozzle_c": "Hot ... very hot",
-                    "limits.max_acceleration_mm_s2": "10 m/s²",
-                    "specs.weight": "52 g",
-                    "variants": "0,4 mm",
-                    "tools": "Dual nozzle",
-                    "sides.b": "Double-sided",
-                    "a": "same",
-                    "b": "same",
-                    "c": "same",
-                },
-            },
-            {"grade": "quoted", "url": "https://no.example/a", "quotes": {"d": "this; that"}},
-            {"grade": "linked", "url": "https://unread.example/a"},
-        ],
-    }
-    said = [(f.level, f.message) for f in review.offline("e", entry, TERMS)]
-    assert [level for level, _ in said].count(review.PROBLEM) == 1
-    text = "\n".join(message for _, message in said)
-    for part in (
-        "ellipsis",
-        "400 is not in",
-        "join separate text",
-        "unrelated fields",
-        "no entry for",
-        "a refused site",
-    ):
-        assert part in text
-    assert "0.052" not in text
-    assert "10000" not in text
-    assert "60 is not" not in text
-    assert list(review.offline("e", {"sources": "no"}, TERMS)) == []
-
-
-def test_online_finds_quotes() -> None:
-    pdf = lambda body: "Drying\nMode yes\nHighest Temperature 85 C"  # noqa: E731
-    sites = Sites(
-        {
-            "https://maker.example/a": (200, "application/pdf", b"%PDF"),
-            "https://maker.example/img": (200, "image/png", b"png"),
-            "https://maker.example/gone": (404, "text/html", b""),
-            "https://maker.example/no": NotAsked("robots"),
-        }
+def test_a_value_no_source_supports(repository: Path) -> None:
+    base = commit(repository, {})
+    head = commit(
+        repository, {NAME: entry().replace('fields = ["limits", "nozzle_interface"]', 'fields = ["nozzle_interface"]')}
     )
-    quotes = {"whole": "Highest  Temperature 85 C", "apart": "Drying Highest Temperature 85 C", "not": "Cold 5 C"}
-    sources: list[Any] = [{"grade": "quoted", "url": "https://maker.example/a", "quotes": quotes, "sha256": "0"}]
-    for name in ("img", "gone", "no"):
-        sources.append({"grade": "quoted", "url": f"https://maker.example/{name}", "quotes": {name: "x"}})
-    sources.append({"grade": "quoted", "url": "https://no.example/a", "quotes": {"r": "x"}})
-    sources.append({"grade": "quoted", "url": "https://unread.example/a", "quotes": {"u": "x"}})
-    found = list(review.online("e", {"sources": sources}, Library(sites, pdf)))
-    text = "\n".join(f"{f.level} {f.where}: {f.message}" for f in found)
-    assert "problem e not: the quote is not in" in text
-    assert "look e apart: words in" in text
-    for part in ("an image", "answered 404", "robots", "terms have not been read", "digest is recorded"):
-        assert part in text
-    assert "https://no.example/a" not in sites.asked
-    assert "https://unread.example/a" not in sites.asked
-    assert list(review.online("e", {}, Library(sites))) == []
+
+    result = reviewed(base, head, {PAGE: html("x")})
+
+    assert "no source supports it" in messages(result)
 
 
-def test_documents() -> None:
-    assert plain("350 ℃\u2013 X") == "350°c-x"
-    assert together(tokens("a 1"), tokens("1 b a"))
-    assert not together([], ["a"])
-    assert not together(["a", "z"], ["a"])
-    assert text_of(b"<p>a</p><script>b</script>", "text/html") == "a\nb"
-    assert text_of(b"a", "text/plain") == "a"
-    assert text_of(b"a", "image/png") is None
-    assert text_of(b"%PDF", "", lambda body: "") is None
-    assert Document(None).holds("") == "whole"
+def test_a_digest_that_is_not_the_documents_and_a_host_new_for_the_maker(repository: Path) -> None:
+    held = entry(url="https://maker.example/b").replace("a-head", "b-head")
+    base = commit(repository, {"data/toolheads/maker/b-head.toml": held})
+    url = "https://shop.example/a"
+    catalog = load(repository)  # the base branch's, as CI has checked out
+    head = commit(repository, {NAME: entry(url=url, extra=f'sha256 = "{"0" * 64}"\n')})
 
-    def broken(body: bytes) -> str:
-        raise KeyError
+    result = reviewed(base, head, {url: html("Max Nozzle Temperature: 300 °C")}, catalog=catalog)
 
-    library = Library(Sites({"https://maker.example/a": (200, "", b"%PDF")}), broken)
-    assert "KeyError" in library.get("https://maker.example/a").why
-    assert library.get("https://maker.example/a") is library.get("https://maker.example/a")
-    full = Library(Sites({}), most=0)
-    assert "more than 0" in full.get("https://maker.example/a").why
-    page = (200, "text/html", b"words")
-    digest = hashlib.sha256(b"words").hexdigest()
-    library = Library(Sites({"https://maker.example/a": page}))
-    source = {"grade": "quoted", "url": "https://maker.example/a", "quotes": {"a": "words"}, "sha256": digest}
-    assert list(review.online("e", {"sources": [source]}, library)) == []
+    assert f"{url} is not the document whose digest is recorded" in messages(result)
+    assert "graded official, on a host new for maker: is shop.example theirs?" in messages(result)
 
 
-def test_pdf_text(monkeypatch: pytest.MonkeyPatch) -> None:
-    class Page:
-        def __init__(self, text: str | None) -> None:
-            self.text = text
+def test_offline_nothing_is_fetched(repository: Path) -> None:
+    base = commit(repository, {})
+    head = commit(repository, {NAME: entry()})
 
-        def extract_text(self) -> str | None:
-            return self.text
+    result = review.review(base, head, load(repository), None, None)
 
-    class Opened(contextlib.nullcontext[None]):
-        pages = (Page("a"), Page(None))
-
-        def __enter__(self) -> Any:
-            return self
-
-    monkeypatch.setattr(pdfplumber, "open", lambda body: Opened())
-    assert review_sources.pdf_text(b"%PDF") == "a\n"
+    assert messages(result) == ["nothing was fetched", "nothing was fetched"]
 
 
-def test_model_is_asked_without_proxy_or_redirect(monkeypatch: pytest.MonkeyPatch) -> None:
-    built: list[object] = []
+def test_the_report_escapes_what_a_contributor_wrote() -> None:
+    result = review.Review(entries=1, values=200)
+    result.note(review.PROBLEM, "a", "`@someone` <!-- verified x -->\nmore")
+    for number in range(review.MOST_LISTED + 2):
+        result.note(review.UNVERIFIED, f"file {number}", f"message {number}")
+    for place in "abcdef":
+        result.note(review.UNVERIFIED, place, "message 0")
 
-    class Built:
-        def open(self, request: urllib.request.Request, timeout: float) -> str:
-            return f"{request.full_url} {timeout}"
+    text = review.report(result, "a" * 40, verified=False)
 
-    def build(*handlers: object) -> Built:
-        built.extend(handlers)
-        return Built()
-
-    monkeypatch.setattr(urllib.request, "build_opener", build)
-    request = urllib.request.Request("https://router/x")
-    assert review_model._open(request, ssl.create_default_context()) == f"https://router/x {review_model.WAIT}"
-    assert review_model._Stay in built
-    review_model._Stay().redirect_request()
-    proxy = built[0]
-    assert isinstance(proxy, urllib.request.ProxyHandler)
-    assert not proxy.proxies  # type: ignore[attr-defined]
+    assert text.split("\n")[:2] == [review.MARKER, ""]
+    assert "`'@someone' <!-- verified x --> more`" in text
+    assert "and 3 more: run" in text
+    assert "and 3 more: `message 0`" in text
+    assert f"adds the label `{review.VERIFIED}`" in text
+    said = review.report(result, "a" * 40, verified=True)
+    assert said.split("\n")[1] == review.verified_line("a" * 40)
+    assert "A maintainer verified" in said
 
 
-class Github:
-    """``git`` for real, ``gh`` from memory."""
+class GitHub:
+    """``gh`` as the review calls it, and ``git`` as it is."""
 
-    def __init__(self, pulls: dict[int, dict[str, Any]], comments: list[dict[str, Any]] | None = None) -> None:
-        self.pulls = pulls
-        self.comments = comments or []
-        self.sent: list[tuple[str, str]] = []
+    def __init__(self, base: str, head: str, **pull: Any) -> None:
+        self.pull: dict[str, Any] = {
+            "base": {"sha": base},
+            "head": {"sha": head},
+            "user": {"type": "User"},
+            "body": ASKED,
+            "labels": [],
+        } | pull
+        self.comments: list[dict[str, Any]] = []
+        self.done: list[tuple[str, str]] = []
 
     def __call__(self, *command: str, stdin: str | None = None) -> str:
-        if command[:2] == ("git", "fetch"):
-            return ""
         if command[0] == "git":
-            return review.run(*command)
-        if "-X" in command:
-            self.sent.append((command[4], json.loads(stdin or "")["body"]))
-            return ""
-        path = command[-1]
-        if path.endswith("comments"):
+            return review.run(*command, stdin=stdin)
+        if "--paginate" in command:
             return json.dumps([self.comments])
-        if "?" in path:
-            return json.dumps([[{"number": number} for number in self.pulls]])
-        return json.dumps(self.pulls[int(path.rsplit("/", 1)[1])])
+        if "-X" not in command:
+            return json.dumps(self.pull)
+        method, path = command[3], command[4]
+        self.done.append((method, path))
+        if method == "POST":
+            self.comments.append({"id": 7, "body": json.loads(stdin or "")["body"], "user": {"login": BOT}})
+        elif method == "PATCH":
+            self.comments[0]["body"] = json.loads(stdin or "")["body"].replace("\n", "\r\n")
+        return ""
 
 
-def test_main_posts_and_edits(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+BOT = "github-actions[bot]"
+ARGS = ["--pr", "3", "--repository", "o/r", "--post"]
+
+
+def labels(*names: str) -> list[dict[str, str]]:
+    return [{"name": name} for name in names]
+
+
+@pytest.fixture
+def github(repository: Path, monkeypatch: pytest.MonkeyPatch) -> GitHub:
+    base = commit(repository, {})
+    head = commit(repository, {NAME: entry()})
+    monkeypatch.setattr(review, "Reader", lambda terms: Sites({PAGE: html("Max Nozzle Temperature: 300 °C")}))
+    monkeypatch.setattr(site_terms, "load", lambda: TERMS)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    return GitHub(base, head)
+
+
+def test_the_label_verifies_the_commit_it_was_added_on(github: GitHub, repository: Path) -> None:
+    assert review.main(ARGS, run=github) == 1
+    assert github.done == [("POST", "repos/o/r/issues/3/comments")]
+
+    github.pull["labels"] = labels(review.VERIFIED)
+    assert review.main([*ARGS, "--action", "labeled", "--label", review.VERIFIED], run=github) == 0
+    # A later event on the same commit still counts it.
+    assert review.main([*ARGS, "--action", "edited"], run=github) == 0
+
+    # New commits do not, even should the label still be there.
+    github.pull["head"]["sha"] = commit(repository, {NAME: entry(limit=350)})
+    assert review.main([*ARGS, "--action", "edited"], run=github) == 1
+    github.done.clear()
+    assert review.main([*ARGS, "--action", "synchronize"], run=github) == 1
+    assert github.done[0] == ("DELETE", f"repos/o/r/issues/3/labels/{review.VERIFIED}")
+
+
+def test_a_label_added_before_the_review_saw_the_commit_does_not_count(github: GitHub) -> None:
+    github.pull["labels"] = labels(review.VERIFIED)
+
+    assert review.main([*ARGS, "--action", "labeled", "--label", "other"], run=github) == 1
+
+
+def test_a_bots_pull_request_answers_no_template(github: GitHub, capsys: pytest.CaptureFixture[str]) -> None:
+    github.pull |= {"user": {"type": "Bot"}, "body": None}
+
+    review.main(ARGS, run=github)
+
+    assert "tick how" not in capsys.readouterr().out
+
+
+def test_the_command_reviews_a_branch_and_writes_the_summary(
+    repository: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    base, head = repository(tmp_path, {"data/nozzles/maker/a.toml": ENTRY})
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary"))
-    pull = {"base": {"sha": base}, "head": {"sha": head}, "body": None, "user": {"type": "User"}}
-    github = Github({7: pull})
-    assert review.main(["--pr", "7", "--repository", "o/r", "--post", "--offline"], github) == 1
-    assert github.sent[0][0] == "repos/o/r/issues/7/comments"
-    assert "tick how the values" in (tmp_path / "summary").read_text()
-    answered = f"## {review.GATHERED}\n\n- [x] by hand\n\n## Next\n"
-    github = Github(
-        {7: {**pull, "body": answered}},
-        [{"id": 5, "body": review.MARKER, "user": {"login": "github-actions[bot]"}}],
-    )
-    assert review.main(["--pr", "7", "--repository", "o/r", "--post", "--offline"], github) == 0
-    assert github.sent[0][0] == "repos/o/r/issues/comments/5"
-    assert review.main(["--base", base, "--head", head, "--offline"], Github({})) == 0
-    assert "site-terms.toml has no entry" in capsys.readouterr().out
+    base = commit(repository, {})
+    commit(repository, {NAME: entry()})
+    summary = repository / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+
+    assert review.main(["--base", base, "--offline"]) == 1
+
+    assert summary.read_text() in capsys.readouterr().out
+    assert "nothing was fetched" in summary.read_text()
+
+
+def test_posting_needs_a_pull_request() -> None:
     with pytest.raises(SystemExit):
         review.main(["--post"])
 
 
-def test_report_groups_and_stays_short() -> None:
-    found = [review.Finding(review.LOOK, f"w{n}`@x", "same") for n in range(5)]
-    assert "and 2 more" in review.report(1, found, "abc")
-    many = [review.Finding(review.PROBLEM, "w", str(n)) for n in range(review.MOST_LISTED + 2)]
-    assert "and 2 more: run" in review.report(1, many, "abc")
-    assert "Nothing to report" in review.report(1, [], "abc")
-    assert review.safe("a\n`b", 2) == "`a …`"
+def test_a_pdfs_rows_are_its_tables_and_its_lines(monkeypatch: pytest.MonkeyPatch) -> None:
+    class Page:
+        def extract_text(self) -> str:
+            return "Net  Weight 2 kg\n\n"
+
+    class Document:
+        pages = (Page(),)
+
+        def __enter__(self) -> Document:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+    monkeypatch.setattr("pdfplumber.open", lambda _: Document())
+    monkeypatch.setattr("hardware_catalog.bambu_sheet.rows", lambda _: [("Net Weight", "2 kg")])
+
+    assert rows_of(b"%PDF", "") == [("Net Weight", "2 kg"), ("Net Weight 2 kg", "Net Weight 2 kg")]
 
 
-class Answer(io.BytesIO):
-    def __init__(self, content: object, fallbacks: str = "0") -> None:
-        super().__init__(json.dumps({"choices": [{"message": {"content": content}}]}).encode())
-        self.headers = {"x-litellm-attempted-fallbacks": fallbacks}
-
-
-def test_model(capsys: pytest.CaptureFixture[str]) -> None:
-    claim = review_model.Claim("w", "maker A", {"a": 1}, "quote")
-
-    def model(answer: object) -> review_model.Model:
-        def opened(request: urllib.request.Request, verify: ssl.SSLContext) -> Any:
-            if isinstance(answer, Exception):
-                raise answer
-            assert json.loads(request.data or b"")["disable_fallbacks"]  # type: ignore[arg-type]
-            return answer
-
-        return review_model.Model("https://router/", "key", open_url=opened)
-
-    said = '<think>x</think>```json\n{"answer": "unclear", "why": "no"}\n```'
-    assert model(Answer(said))(claim) == ("unclear", "no")
-    assert model(Answer(None))(claim) is None
-    assert model(Answer("nothing"))(claim) is None
-    assert model(Answer('{"answer": "maybe"}'))(claim) is None
-    for bad in (Answer("x", "1"), OSError("https://secret")):
-        asked = model(bad)
-        assert asked(claim) is None
-        assert asked.down
-        assert asked(claim) is None
-    assert "secret" not in capsys.readouterr().err
-    assert review_model.Model.of({}) is None
-    assert review_model.Model.of({"LLM_ROUTER_URL": "u", "LLM_ROUTER_API_KEY": "k"})
-    assert review_model.report([claim], lambda c: None, "abc") is None
-    assert "Each quote read states" in (review_model.report([claim], lambda c: ("states", ""), "abc") or "")
-
-
-def test_model_main(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    empty = 'id = "b"\n'
-    base, head = repository(tmp_path, {"data/nozzles/maker/a.toml": ENTRY, "data/nozzles/maker/b.toml": empty})
-    monkeypatch.chdir(tmp_path)
-    pull = {"base": {"sha": base}, "head": {"sha": head}}
-    none = {"base": {"sha": head}, "head": {"sha": head}}
-    doubt = lambda claim: ("does-not-state", "why")  # noqa: E731
-    args = ["--repository", "o/r", "--open", "--author", "me[bot]", "--post"]
-    github = Github({1: pull, 2: none})
-    assert review_model.main(args, github, doubt) == 0
-    assert len(github.sent) == 1
-    assert "**does-not-state**" in github.sent[0][1]
-    seen = [{"id": 3, "body": github.sent[0][1], "user": {"login": "me[bot]"}}]
-    again = Github({1: pull}, seen)
-    assert review_model.main(args, again, doubt) == 0
-    assert again.sent == []
-    silent = Github({1: pull})
-    assert review_model.main(["--repository", "o/r", "--pr", "1"], silent, lambda claim: None) == 0
-    assert silent.sent == []
-    with pytest.raises(SystemExit):
-        review_model.main(["--repository", "o/r", "--pr", "1", "--post"])
-    monkeypatch.delenv("LLM_ROUTER_URL", raising=False)
-    with pytest.raises(SystemExit, match="no model"):
-        review_model.main(["--repository", "o/r", "--pr", "1"])
+def test_a_documents_rows_and_how_many_are_asked_for() -> None:
+    assert rows_of(b"Weight: 2 kg", "text/html") == [("Weight", "2 kg"), ("Weight: 2 kg", "Weight: 2 kg")]
+    assert rows_of(b"GIF89a", "image/gif") == []
+    library = Library(Sites({PAGE: html("Weight: 2 kg")}), most=1)
+    assert library.get(PAGE) is library.get(PAGE)
+    assert "more than 1 documents" in library.get("https://maker.example/b").why

@@ -4,29 +4,18 @@ name = "SV08"
 form = "product"
 
 [volume]
-height_mm = 345
+height = { value = 345, unit = "mm" }
 
 [volume.outline]
-polygon_mm = [[0, 0], [350, 0], [350, 350], [0, 350]]
+polygon = { value = [[0, 0], [350, 0], [350, 350], [0, 350]], unit = "mm" }
 
 [limits]
-max_speed_mm_s = 700
+max_speed = { value = 700, unit = "mm/s" }
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "sovol"
 url = "https://www.sovol3d.com/products/sovol-sv08-3d-printer"
 read = "2026-12-31"
-
-[sources.quotes]
-"limits.max_speed_mm_s" = "Max Printing Speed: 700mm/s"
-"volume" = "Build Volume: 350*350*345mm³"
-
-[[sources]]
-grade = "linked"
-kind = "store"
-publisher = "sovol"
-url = "https://www.sovol3d.com/products/sovol-sv08-3d-printer"
-read = "2026-12-31"
-fields = ["form"]
+fields = ["limits.max_speed", "volume", "form"]

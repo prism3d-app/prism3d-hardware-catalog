@@ -24,7 +24,8 @@ from pathlib import Path
 from typing import Any
 
 from hardware_catalog.load import KINDS, Catalog, Entry, load
-from hardware_catalog.validate import grades, validate
+from hardware_catalog.measure import is_measurement, published
+from hardware_catalog.validate import leaves, supports, validate
 
 CATALOG = "catalog.sqlite.gz"
 
@@ -60,6 +61,94 @@ def _entries(catalog: Catalog) -> Iterator[tuple[str, Entry]]:
     return iter(sorted(found, key=lambda pair: str(pair[1]["id"])))
 
 
+# The hardware table's own columns, an entry's earlier ids and its sources have tables of their own.
+_ELSEWHERE = {"id", "brand", "name", "moved_from", "sources"}
+
+#: A value's row, past the entry and field it is of: item, number, number_max, unit, text, conditions.
+type Cell = tuple[int, object, object, object, object, object]
+
+
+def _cell(value: object, item: int = 0, unit: object = None, conditions: object = None) -> Cell:
+    """A number, or else text: TOML reads a bare date as a date, and a release states it as text."""
+    if isinstance(value, int | float):
+        return (item, value, None, unit, None, conditions)
+    return (item, None, None, unit, None if value is None else str(value), conditions)
+
+
+def _measured(measurement: dict[str, Any]) -> Iterator[tuple[str, Cell]]:
+    """A number with its unit, in the published unit: a row an item, and for points one for x and y."""
+    converted = published(measurement)
+    unit, conditions = converted.get("unit"), converted.get("conditions")
+    if "value" not in converted:
+        yield "", (0, converted.get("min"), converted.get("max"), unit, None, conditions)
+        return
+    value = converted["value"]
+    if not isinstance(value, list):
+        yield "", _cell(value, 0, unit, conditions)
+        return
+    if not value:  # stated to be empty, such as a printer with no keep-outs
+        yield "", _cell(None, 0, unit, conditions)
+        return
+    if not isinstance(value[0], list):
+        yield from (("", _cell(each, item, unit, conditions)) for item, each in enumerate(value))
+        return
+    one = isinstance(value[0][0], int | float)  # one polygon, or several
+    for name, points in [("", value)] if one else [(f".{number}", each) for number, each in enumerate(value)]:
+        for item, (x, y) in enumerate(points):
+            yield f"{name}.x", _cell(x, item, unit, conditions)
+            yield f"{name}.y", _cell(y, item, unit, conditions)
+
+
+def _cells(value: object) -> Iterator[tuple[str, Cell]]:
+    """The rows of one value, each with what its field adds to the value's path."""
+    if isinstance(value, dict):
+        if is_measurement(value):
+            yield from _measured(value)
+        return  # an empty table states nothing
+    if not isinstance(value, list):
+        yield "", _cell(value)
+        return
+    for item, each in enumerate(value):
+        if not isinstance(each, dict):
+            yield "", _cell(each, item)
+            continue
+        # A list of tables, such as a nozzle's sizes: the item is the table's place in the list.
+        for path in leaves(each):
+            inner: Any = each
+            for key in path.split("."):
+                inner = inner[key]
+            for suffix, cell in _cells(inner):
+                yield f".{path}{suffix}", (item, *cell[1:])
+
+
+def _values(entry: Entry) -> Iterator[tuple[str, str, str, Cell]]:
+    """Each row of an entry's values: the value's path, its variant, its field and the row."""
+    sizes = isinstance(entry.get("variants"), dict)
+    for key, value in entry.items():
+        if key in _ELSEWHERE:
+            continue
+        for path in leaves(value, key):
+            inner: Any = entry
+            for part in path.split("."):
+                inner = inner[part]
+            variant, field = "", path
+            if sizes and path.startswith("variants."):
+                _, variant, field = path.split(".", 2)
+            for suffix, cell in _cells(inner):
+                yield path, variant, f"{field}{suffix}", cell
+
+
+type Source = tuple[str, str, str, str, str, str]
+
+
+def _source(source: Entry) -> Source:
+    """What names one document, or one measurement: url, publisher, kind, read, sha256 and note."""
+    url, publisher, kind, read, sha256, note = (
+        str(source.get(key, "")) for key in ("url", "publisher", "kind", "read", "sha256", "note")
+    )
+    return url, publisher, kind, read, sha256, note
+
+
 def _fits(entry: Entry) -> Iterator[Row]:
     """The printers an entry's maker says it fits: the entry's own, then each of its sizes'."""
     stated = [
@@ -85,27 +174,35 @@ def _guidance(entry: Entry) -> Iterator[Row]:
                 type_id,
                 advice.get("suitability"),
                 advice.get("adhesive"),
-                advice.get("bed_min_c"),
-                advice.get("bed_max_c"),
+                published(_table(advice.get("bed_temperature"))).get("min"),
+                published(_table(advice.get("bed_temperature"))).get("max"),
             )
 
 
 def tables(catalog: Catalog) -> dict[str, list[Row]]:
     """The rows of each published table."""
     entries = list(_entries(catalog))
+    sources = sorted({_source(source) for _, entry in entries for source in entry["sources"]})
+    numbers = {source: number for number, source in enumerate(sources, 1)}
+    values: list[Row] = []
+    backed: set[Row] = set()
+    for _, entry in entries:
+        for path, variant, field, cell in _values(entry):
+            at = (entry["id"], variant, field, cell[0])
+            values.append((*at, *cell[1:]))
+            backed |= {
+                (*at, numbers[_source(source)], source["grade"])
+                for source in entry["sources"]
+                if supports(source, path)
+            }
     return {
         "hardware": [
-            (
-                entry["id"],
-                schema,
-                entry["brand"],
-                entry["name"],
-                int(bool(entry.get("discontinued"))),
-                _text(entry),
-                _text(grades(entry)),
-            )
+            (entry["id"], schema, entry["brand"], entry["name"], int(bool(entry.get("discontinued"))))
             for schema, entry in entries
         ],
+        "hardware_values": values,
+        "hardware_sources": [(number, *(part or None for part in source)) for source, number in numbers.items()],
+        "hardware_value_sources": sorted(backed),
         "hardware_aliases": sorted((old, entry["id"]) for _, entry in entries for old in entry.get("moved_from", [])),
         "hardware_fit": [row for _, entry in entries for row in _fits(entry)],
         "hardware_guidance": [row for _, entry in entries for row in _guidance(entry)],

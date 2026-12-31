@@ -98,7 +98,7 @@ def test_drafts_are_valid_entries(tmp_path: Path) -> None:
     assert validate.validate(tmp_path) == []
     extruder = tomllib.loads(written[Path("data/extruders/sovol/c.toml")])
     assert extruder["steps_per_mm"] == {"value": 562, "microsteps": 16}
-    assert extruder["specs"]["weight"]["value"] == 0.048
+    assert extruder["specs"]["weight"] == {"value": 48, "unit": "g"}
     # An entry already held is not drafted again.
     assert list(draft_pages.drafts(reader(answers), load(tmp_path), DAY)[0]) == []
 
@@ -123,10 +123,11 @@ def test_what_a_printer_table_states() -> None:
         ("Rated Power", "350W+280W(Chamber Heating)"),
     ]
     assert {path: found.value for path, found in page_specs.read("printers", rows).items()} == {
-        "volume": (245.0, 245.0, 240.0),
-        "limits.max_acceleration_mm_s2": 20000.0,
-        "specs.included-nozzle-diameter": 0.4,
-        "specs.weight": 16.9,
+        "volume.height": {"value": 240, "unit": "mm"},
+        "volume.outline.polygon": {"value": [[0, 0], [245, 0], [245, 245], [0, 245]], "unit": "mm"},
+        "limits.max_acceleration": {"value": 20000, "unit": "mm/s2"},
+        "specs.included-nozzle-diameter": {"value": 0.4, "unit": "mm"},
+        "specs.weight": {"value": 16.9, "unit": "kg"},
     }
 
 
@@ -134,7 +135,15 @@ def test_a_bare_weight_is_read_from_a_wiki_only() -> None:
     rows = [("Weight", "143g"), ("Gear Ratio", "11.25:1"), ("Filament diameter and tolerance", "1.75mm\u00b10.05mm")]
     assert "specs.weight" not in page_specs.read("extruders", rows)
     assert {path: found.value for path, found in page_specs.read("extruders", rows, wiki=True).items()} == {
-        "specs.weight": 0.143,
-        "specs.gear-ratio": "11.25:1",
-        "filament_diameters_um": (1750,),
+        "specs.weight": {"value": 143, "unit": "g"},
+        "specs.gear-ratio": {"value": "11.25:1"},
+        "filament_diameters": {"value": [1.75], "unit": "mm"},
     }
+
+
+def test_a_build_volume_with_more_to_it_is_left_alone() -> None:
+    assert page_specs.read("printers", [("Build Volume", "350 mm cube")]) == {}
+
+
+def test_a_heater_stated_another_way_is_left_alone() -> None:
+    assert page_specs.read("hotends", [("Maximum Heating Power", "50 W")]) == {}
