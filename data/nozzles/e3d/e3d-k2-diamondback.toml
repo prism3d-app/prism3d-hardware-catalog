@@ -1,0 +1,33 @@
+id = "e3d-k2-diamondback"
+brand = "e3d"
+name = "Creality K2 DiamondBack Nozzle"
+interface = "creality-k2"
+abrasive_rated = true
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.8, unit = "mm" }
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/creality-support-creality-k2-diamondback-nozzle"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "abrasive_rated",
+]

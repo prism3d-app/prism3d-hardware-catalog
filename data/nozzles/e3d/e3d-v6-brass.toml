@@ -1,0 +1,59 @@
+id = "e3d-v6-brass"
+brand = "e3d"
+name = "V6 Brass Nozzle"
+interface = "v6"
+abrasive_rated = false
+
+[[variants]]
+diameter = { value = 0.15, unit = "mm" }
+material = "brass"
+
+[[variants]]
+diameter = { value = 0.25, unit = "mm" }
+material = "brass"
+
+[[variants]]
+diameter = { value = 0.3, unit = "mm" }
+material = "brass"
+
+[[variants]]
+diameter = { value = 0.35, unit = "mm" }
+material = "brass"
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+material = "brass"
+
+[[variants]]
+diameter = { value = 0.5, unit = "mm" }
+material = "brass"
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+material = "brass"
+
+[[variants]]
+diameter = { value = 0.8, unit = "mm" }
+material = "brass"
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[specs]
+weight = { value = 2.1, unit = "g" }
+supported-filament-diameters = { value = [1.75, 2.85], unit = "mm" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/e3d-classics-support-v6-nozzle"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "abrasive_rated",
+  "specs.weight",
+  "specs.supported-filament-diameters",
+]

@@ -23,7 +23,7 @@ flow = "standard"
 filament_diameter = { value = 1.75, unit = "mm" }
 
 [limits]
-max_nozzle = { value = 300, unit = "degC" }
+max_nozzle = { value = 350, unit = "degC" }
 
 [fit.prusa-core-one-plus-gen2]
 level = "drop-in"
@@ -42,6 +42,9 @@ level = "not-compatible"
 
 [fit.prusa-mini-plus]
 level = "not-compatible"
+
+[specs]
+weight = { value = 8, unit = "g" }
 
 [[links]]
 store = "prusa-eshop"
@@ -64,4 +67,16 @@ fields = [
   "fit.prusa-mk4s",
   "fit.prusa-core-one-plus-gen2-indx",
   "fit.prusa-mini-plus",
+]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/prusa-support-diamondback-nextruder-nozzles"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "limits.max_nozzle",
+  "specs.weight",
 ]

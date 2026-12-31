@@ -44,6 +44,9 @@ level = "not-compatible"
 [fit.prusa-mini-plus]
 level = "not-compatible"
 
+[specs]
+weight = { value = 5.52, unit = "g" }
+
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-obxidian-0-4-mm/"
@@ -75,3 +78,17 @@ publisher = "prusa"
 url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-obxidian-0-5-mm/"
 read = "2026-12-31"
 fields = ["variants"]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/prusa-support-high-flow-obxidian-nextruder-nozzles"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "specs.weight",
+  "abrasive_rated",
+]

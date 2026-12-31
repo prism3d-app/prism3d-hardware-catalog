@@ -36,3 +36,24 @@ description = "Hot end of the Snapmaker J1/J1s independent dual extruders."
 name = "Snapmaker 2.0 3D Printing Module hot end"
 integrates = ["heatbreak", "heatsink", "heater"]
 description = "Quick-release hot end of the Snapmaker 2.0 single-extrusion 3D Printing Module."
+
+[terms.revo]
+name = "E3D Revo"
+
+[terms.volcano]
+name = "E3D Volcano"
+
+[terms.creality-unicorn]
+name = "Creality Unicorn"
+
+[terms.creality-k2]
+name = "Creality K2"
+
+[terms.bambu-x1-p1]
+name = "Bambu Lab X1/P1 hot end"
+
+[terms.bambu-a1]
+name = "Bambu Lab A1 hot end"
+
+[terms.bambu-h2-p2]
+name = "Bambu Lab H2/P2 hot end"
