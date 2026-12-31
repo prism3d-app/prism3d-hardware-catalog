@@ -1,0 +1,22 @@
+id = "e3d-revo-hemera-xs"
+brand = "e3d"
+name = "Revo Hemera XS"
+filament_diameters = { value = [1.75], unit = "mm" }
+nozzle_interface = "revo"
+integrates = ["extruder"]
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/revo-support-hemera-xs"
+read = "2026-12-31"
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "integrates",
+  "limits.max_nozzle",
+]

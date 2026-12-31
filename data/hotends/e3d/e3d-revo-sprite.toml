@@ -1,0 +1,32 @@
+id = "e3d-revo-sprite"
+brand = "e3d"
+name = "Revo Creality Sprite"
+filament_diameters = { value = [1.75], unit = "mm" }
+nozzle_interface = "revo"
+sensor = "Creality thermistor"
+
+[heater]
+power = { value = 40, unit = "W" }
+voltages = { value = [12, 24], unit = "V" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[specs]
+weight = { value = 30, unit = "g" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/revo-support-revo-creality-sprite"
+read = "2026-12-31"
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "sensor",
+  "heater.power",
+  "heater.voltages",
+  "limits.max_nozzle",
+  "specs.weight",
+]

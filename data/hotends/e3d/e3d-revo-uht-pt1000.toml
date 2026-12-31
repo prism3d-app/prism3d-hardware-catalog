@@ -1,0 +1,32 @@
+id = "e3d-revo-uht-pt1000"
+brand = "e3d"
+name = "Revo UHT PT1000 HotSide"
+filament_diameters = { value = [1.75], unit = "mm" }
+nozzle_interface = "revo-htx"
+sensor = "PT1000"
+
+[heater]
+power = { value = 65, unit = "W" }
+voltages = { value = [24], unit = "V" }
+
+[limits]
+max_nozzle = { value = 500, unit = "degC" }
+
+[specs]
+weight = { value = 35, unit = "g" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/revo-support-uht-pt1000-hotside"
+read = "2026-12-31"
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "sensor",
+  "heater.power",
+  "heater.voltages",
+  "limits.max_nozzle",
+  "specs.weight",
+]

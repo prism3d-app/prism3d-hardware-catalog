@@ -1,0 +1,30 @@
+id = "e3d-revo-cr"
+brand = "e3d"
+name = "Revo CR"
+filament_diameters = { value = [1.75], unit = "mm" }
+nozzle_interface = "revo"
+sensor = "Thermistor, 100K NTC 3950"
+
+[heater]
+power = { value = 40, unit = "W" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[specs]
+weight = { value = 30, unit = "g" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/revo-support-revo-creality"
+read = "2026-12-31"
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "sensor",
+  "heater.power",
+  "limits.max_nozzle",
+  "specs.weight",
+]

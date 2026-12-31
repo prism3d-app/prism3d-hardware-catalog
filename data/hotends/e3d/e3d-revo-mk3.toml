@@ -1,0 +1,24 @@
+id = "e3d-revo-mk3"
+brand = "e3d"
+name = "Revo MK3 (Six)"
+filament_diameters = { value = [1.75], unit = "mm" }
+nozzle_interface = "revo"
+
+[heater]
+power = { value = 40, unit = "W", conditions = "The 60 W version is sold as the Revo High Flow Hotside" }
+
+[specs]
+weight = { value = 53, unit = "g" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/revo-support-revo-mk3-six"
+read = "2026-12-31"
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "heater.power",
+  "specs.weight",
+]
