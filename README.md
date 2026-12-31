@@ -71,6 +71,12 @@ The tests use a [made-up catalog](tests/fixtures/catalog/data) with an entry of 
 [open design in two sizes](tests/fixtures/catalog/data/printers/opendesign/open-cube.toml) and a
 [vendor's kit of it](tests/fixtures/catalog/data/printers/other/other-cube-kit.toml).
 
+### Rechecking sources
+
+Each week, [recheck.yml](.github/workflows/recheck.yml) fetches every document the entries cite and
+says whether each is still what was read, comparing digests where a source records one. It changes
+nothing; the table is in the run's summary. It does not yet look for the quoted words.
+
 ## Releases
 
 A tag `catalog-<version>` on `main` publishes that revision to GHCR as

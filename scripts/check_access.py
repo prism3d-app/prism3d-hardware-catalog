@@ -14,6 +14,7 @@ import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -81,6 +82,24 @@ def _open(request: urllib.request.Request) -> Any:
     return urllib.request.build_opener(_Stay).open(request, timeout=60)
 
 
+@dataclass(frozen=True)
+class Fetched:
+    """A site's last answer for an address."""
+
+    url: str
+    status: int
+    headers: dict[str, str]
+    body: bytes
+
+    @property
+    def challenged(self) -> bool:
+        return "cf-mitigated" in self.headers
+
+    @property
+    def read(self) -> bool:
+        return 200 <= self.status < 300 and not self.challenged
+
+
 class Reader:
     def __init__(self, entries: list[site_terms.Entry], open_url: Opener = _open, pause: float = PAUSE) -> None:
         self.entries = entries
@@ -111,8 +130,8 @@ class Reader:
                 raise NotAsked(f"its robots.txt answered {status}")
         return self.robots[origin]
 
-    def read(self, url: str, redirects: int = 5) -> str:
-        """What the site said of ``url``, as one line beginning ``read`` when it was read."""
+    def fetch(self, url: str, redirects: int = 5) -> Fetched:
+        """What the site answered for ``url``, after any redirects, each checked like the first."""
         if refused := site_terms.refusal(url, self.entries):
             raise NotAsked(refused)
         if urlsplit(url).scheme != "https":
@@ -121,12 +140,14 @@ class Reader:
             raise NotAsked("its robots.txt disallows it")
         status, headers, body = self._ask(url)
         if status in (301, 302, 303, 307, 308) and "location" in headers and redirects:
-            return self.read(urllib.parse.urljoin(url, headers["location"]), redirects - 1)
-        said = f"{url} answered {status}, {headers.get('content-type', 'no type')}, {len(body)} bytes"
-        challenged = "cf-mitigated" in headers
-        return f"{'read' if 200 <= status < 300 and not challenged else 'not read'}: {said}" + (
-            ", challenged" if challenged else ""
-        )
+            return self.fetch(urllib.parse.urljoin(url, headers["location"]), redirects - 1)
+        return Fetched(url, status, headers, body)
+
+    def read(self, url: str) -> str:
+        """What the site said of ``url``, as one line beginning ``read`` when it was read."""
+        got = self.fetch(url)
+        said = f"{got.url} answered {got.status}, {got.headers.get('content-type', 'no type')}, {len(got.body)} bytes"
+        return f"{'read' if got.read else 'not read'}: {said}" + (", challenged" if got.challenged else "")
 
 
 def check(reader: Reader, urls: list[str]) -> bool:

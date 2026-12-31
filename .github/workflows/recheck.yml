@@ -1,0 +1,27 @@
+name: recheck
+# Fetches the documents the catalog cites and says whether each is still what was read. Read-only: it
+# keeps nothing, opens nothing and changes nothing. The table is in the run's summary.
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/recheck.yml, scripts/recheck_sources.py, scripts/check_access.py]
+permissions:
+  contents: read
+concurrency: recheck
+jobs:
+  recheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - shell: bash
+        run: uv run python -m scripts.recheck_sources | tee -a "$GITHUB_STEP_SUMMARY"
