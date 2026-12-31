@@ -3,3 +3,6 @@ vocabulary = "brands"
 
 [terms.bambu-lab]
 name = "Bambu Lab"
+
+[terms.biqu]
+name = "BIQU"

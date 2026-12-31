@@ -11,7 +11,6 @@
     "brand",
     "name",
     "sources",
-    "format",
     "sides"
   ],
   "properties": {
@@ -43,7 +42,7 @@
       "type": "boolean"
     },
     "format": {
-      "description": "A term of the plate-formats vocabulary.",
+      "description": "A term of the plate-formats vocabulary. A plate sold in one size names it here; one sold in several names each under variants.",
       "$ref": "common.schema.json#/$defs/slug"
     },
     "sides": {
@@ -111,6 +110,49 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "variants": {
+      "description": "The sizes one plate is sold in, keyed by a short id such as 256. Its sides and their guidance are the same in each.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "format"
+        ],
+        "properties": {
+          "name": {
+            "description": "Its maker's name for the size.",
+            "type": "string",
+            "minLength": 1
+          },
+          "format": {
+            "description": "A term of the plate-formats vocabulary.",
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "identifiers": {
+            "$ref": "common.schema.json#/$defs/identifiers"
+          },
+          "discontinued": {
+            "type": "boolean"
+          },
+          "thickness_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "fit": {
+            "$ref": "common.schema.json#/$defs/fit"
+          },
+          "specs": {
+            "$ref": "common.schema.json#/$defs/specs"
           }
         }
       }

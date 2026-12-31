@@ -20,7 +20,7 @@ Eight kinds of entry, each a TOML file under `data/<kind>/<brand>/<id>.toml` wit
 | Extruder | [extruder](schema/extruder.schema.json) | what grips and pushes the filament |
 | Hotend | [hotend](schema/hotend.schema.json) | what melts it; it takes a nozzle of an interface, or has its nozzle built in |
 | Nozzle | [nozzle](schema/nozzle.schema.json) | a nozzle, or a consumable with more built in, in the sizes it is sold in |
-| Plate | [plate](schema/plate.schema.json) | a build plate, the surface of each side, and its maker's advice per material |
+| Plate | [plate](schema/plate.schema.json) | a build plate, the surface of each side, its maker's advice per material, and each size it is sold in |
 | Material system | [material-system](schema/material-system.schema.json) | a unit that holds several spools and feeds them to a printer |
 | Add-on | [add-on](schema/add-on.schema.json) | equipment outside the filament's path, such as a chamber heater or an enclosure |
 
