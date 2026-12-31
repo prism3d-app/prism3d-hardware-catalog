@@ -56,25 +56,35 @@ def _toml(value: object) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
+def _volume(volume: tuple[float, ...]) -> list[str]:
+    across, deep, high = (_toml(side) for side in volume)
+    outline = f"[[0, 0], [{across}, 0], [{across}, {deep}], [0, {deep}]]"
+    return [f"\n[volume]\nheight_mm = {high}\n", f"\n[volume.outline]\npolygon_mm = {outline}\n"]
+
+
+def _capability(name: str, value: Value, units: dict[str, str]) -> str:
+    return f"\n[capabilities.{name}]\navailability = {_toml(value)}\n"
+
+
+def _spec(name: str, value: Value, units: dict[str, str]) -> str:
+    unit = f"unit = {_toml(units[name])}\n" if units.get(name) else ""
+    return f"\n[specs.{name}]\nvalue = {_toml(value)}\n{unit}"
+
+
+_ONE_EACH = {"capabilities": _capability, "specs": _spec}
+
+
 def _tables(read: dict[str, Read], units: dict[str, str]) -> list[str]:
     """The entry's tables, from the values read, by their paths."""
-    said: list[str] = []
-    values: dict[str, Value] = {path: found.value for path, found in read.items()}
-    if isinstance(volume := values.pop("volume", None), tuple):
-        across, deep, high = (_toml(side) for side in volume)
-        said += [f"\n[volume]\nheight_mm = {high}\n"]
-        said += [f"\n[volume.outline]\npolygon_mm = [[0, 0], [{across}, 0], [{across}, {deep}], [0, {deep}]]\n"]
+    values = {path.partition(".")[::2]: found.value for path, found in read.items()}
+    volume = values.pop(("volume", ""), None)
+    said = _volume(volume) if isinstance(volume, tuple) else []
     for table in ("limits", "drying"):
-        rows = [f"{path.split('.', 1)[1]} = {_toml(v)}" for path, v in values.items() if path.startswith(f"{table}.")]
+        rows = [f"{name} = {_toml(value)}" for (group, name), value in values.items() if group == table]
         said += [f"\n[{table}]\n" + "\n".join(rows) + "\n"] if rows else []
-    for path, value in values.items():
-        group, _, name = path.partition(".")
-        if group == "capabilities":
-            said.append(f"\n[{path}]\navailability = {_toml(value)}\n")
-        if group == "specs":
-            unit = f"unit = {_toml(units[name])}\n" if units.get(name) else ""
-            said.append(f"\n[{path}]\nvalue = {_toml(value)}\n{unit}")
-    return said
+    return said + [
+        _ONE_EACH[group](name, value, units) for (group, name), value in values.items() if group in _ONE_EACH
+    ]
 
 
 def entry(page: Page, found: tuple[str, bytes, dict[str, Read]], *, units: dict[str, str], day: datetime.date) -> str:
