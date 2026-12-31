@@ -1,0 +1,27 @@
+id = "flashforge-creator-5"
+brand = "flashforge"
+name = "Creator 5"
+form = "product"
+
+[limits]
+max_speed_mm_s = 600
+max_acceleration_mm_s2 = 30000
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "flashforge"
+url = "https://www.flashforge.com/products/flashforge-creator-5"
+read = "2026-12-31"
+
+[sources.quotes]
+"limits.max_speed_mm_s" = "Speed: 600 mm/s"
+"limits.max_acceleration_mm_s2" = "Acceleration: 30,000 mm/s²"
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "flashforge"
+url = "https://www.flashforge.com/products/flashforge-creator-5"
+read = "2026-12-31"
+fields = ["form"]

@@ -1,0 +1,31 @@
+id = "bondtech-lgx-lite"
+brand = "bondtech"
+name = "LGX Lite"
+
+[limits]
+max_ambient_c = 70
+
+[steps_per_mm]
+value = 562
+microsteps = 16
+
+[specs.extruder-gear-material]
+value = "hardened steel"
+
+[specs.weight]
+value = 0.048
+unit = "kg"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "bondtech"
+url = "https://www.bondtech.se/product/lgx-lite-extruder-no-motor/"
+read = "2026-12-31"
+
+[sources.quotes]
+"steps_per_mm.value" = "e-steps value: 562 using 16 microsteps; 1124 using 32 microsteps."
+"steps_per_mm.microsteps" = "e-steps value: 562 using 16 microsteps; 1124 using 32 microsteps."
+"specs.extruder-gear-material" = "Drive wheels: hardened steel;"
+"limits.max_ambient_c" = "Max Environment operating temperature: 70°C"
+"specs.weight" = "LGX® Lite net weight: 48 g"

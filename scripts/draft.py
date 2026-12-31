@@ -50,37 +50,37 @@ def pages(root: Path) -> list[Page]:
     return found
 
 
-def _toml(value: object) -> str:
+def toml_value(value: object) -> str:
     if isinstance(value, float):
         return str(int(value)) if value.is_integer() else str(value)
     return json.dumps(value, ensure_ascii=False)
 
 
 def _volume(volume: tuple[float, ...]) -> list[str]:
-    across, deep, high = (_toml(side) for side in volume)
+    across, deep, high = (toml_value(side) for side in volume)
     outline = f"[[0, 0], [{across}, 0], [{across}, {deep}], [0, {deep}]]"
     return [f"\n[volume]\nheight_mm = {high}\n", f"\n[volume.outline]\npolygon_mm = {outline}\n"]
 
 
 def _capability(name: str, value: Value, units: dict[str, str]) -> str:
-    return f"\n[capabilities.{name}]\navailability = {_toml(value)}\n"
+    return f"\n[capabilities.{name}]\navailability = {toml_value(value)}\n"
 
 
 def _spec(name: str, value: Value, units: dict[str, str]) -> str:
-    unit = f"unit = {_toml(units[name])}\n" if units.get(name) else ""
-    return f"\n[specs.{name}]\nvalue = {_toml(value)}\n{unit}"
+    unit = f"unit = {toml_value(units[name])}\n" if units.get(name) else ""
+    return f"\n[specs.{name}]\nvalue = {toml_value(value)}\n{unit}"
 
 
 _ONE_EACH = {"capabilities": _capability, "specs": _spec}
 
 
-def _tables(read: dict[str, Read], units: dict[str, str]) -> list[str]:
+def tables(read: dict[str, Read], units: dict[str, str]) -> list[str]:
     """The entry's tables, from the values read, by their paths."""
     values = {path.partition(".")[::2]: found.value for path, found in read.items()}
     volume = values.pop(("volume", ""), None)
     said = _volume(volume) if isinstance(volume, tuple) else []
-    for table in ("limits", "drying"):
-        rows = [f"{name} = {_toml(value)}" for (group, name), value in values.items() if group == table]
+    for table in ("limits", "drying", "heater", "steps_per_mm"):
+        rows = [f"{name} = {toml_value(value)}" for (group, name), value in values.items() if group == table]
         said += [f"\n[{table}]\n" + "\n".join(rows) + "\n"] if rows else []
     return said + [
         _ONE_EACH[group](name, value, units) for (group, name), value in values.items() if group in _ONE_EACH
@@ -90,18 +90,18 @@ def _tables(read: dict[str, Read], units: dict[str, str]) -> list[str]:
 def entry(page: Page, found: tuple[str, bytes, dict[str, Read]], *, units: dict[str, str], day: datetime.date) -> str:
     """The entry's file, from a sheet's address, bytes and values."""
     url, sheet, read = found
-    head = f'id = "{page.identity}"\nbrand = "{page.brand}"\nname = {_toml(page.name)}\nform = "product"\n'
+    head = f'id = "{page.identity}"\nbrand = "{page.brand}"\nname = {toml_value(page.name)}\nform = "product"\n'
     quoted = (
-        f'\n[[sources]]\ngrade = "quoted"\nkind = "sheet"\npublisher = "{page.brand}"\nurl = {_toml(url)}\n'
+        f'\n[[sources]]\ngrade = "quoted"\nkind = "sheet"\npublisher = "{page.brand}"\nurl = {toml_value(url)}\n'
         f'sha256 = "{hashlib.sha256(sheet).hexdigest()}"\nread = "{day.isoformat()}"\n\n[sources.quotes]\n'
-        + "".join(f"{_toml(path)} = {_toml(found.quote)}\n" for path, found in read.items())
+        + "".join(f"{toml_value(path)} = {toml_value(found.quote)}\n" for path, found in read.items())
     )
     # That it is a product its maker sells is what the store page shows.
     linked = (
-        f'\n[[sources]]\ngrade = "linked"\nkind = "store"\npublisher = "{page.brand}"\nurl = {_toml(page.url)}\n'
+        f'\n[[sources]]\ngrade = "linked"\nkind = "store"\npublisher = "{page.brand}"\nurl = {toml_value(page.url)}\n'
         f'read = "{day.isoformat()}"\nfields = ["form"]\n'
     )
-    return head + "".join(_tables(read, units)) + quoted + linked
+    return head + "".join(tables(read, units)) + quoted + linked
 
 
 def _best(reader: Reader, page: Page, known: set[str], rows: Rows) -> tuple[str, bytes, dict[str, Read]] | None:

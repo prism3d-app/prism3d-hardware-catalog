@@ -1,0 +1,6 @@
+# Pages of Flashforge's store that state specifications.
+publisher = "flashforge"
+
+[printers.flashforge-creator-5]
+name = "Creator 5"
+url = "https://www.flashforge.com/products/flashforge-creator-5"

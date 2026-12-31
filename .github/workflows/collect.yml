@@ -20,7 +20,7 @@ on:
         type: boolean
         default: true
   pull_request:
-    paths: [.github/workflows/collect.yml, scripts/collect.py, scripts/discover.py, scripts/draft.py, targets/**, src/hardware_catalog/bambu_sheet.py]
+    paths: [.github/workflows/collect.yml, scripts/collect.py, scripts/discover.py, scripts/draft.py, scripts/draft_pages.py, targets/**, src/hardware_catalog/bambu_sheet.py, src/hardware_catalog/page_rows.py, src/hardware_catalog/page_specs.py]
 permissions:
   contents: read
 concurrency: collect
@@ -49,6 +49,7 @@ jobs:
         run: |
           status=0
           uv run python -m scripts.draft | tee "$RUNNER_TEMP/drafted.txt" || status=$?
+          uv run python -m scripts.draft_pages | tee -a "$RUNNER_TEMP/drafted.txt" || status=$?
           uv run hardware-validate
           echo 'checked=true' >> "$GITHUB_OUTPUT"
           {

@@ -1,0 +1,31 @@
+id = "sovol-m1d"
+brand = "sovol"
+name = "M1D"
+form = "product"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "sovol"
+url = "https://www.sovol3d.com/products/sovol-m1d-3d-printer"
+read = "2026-12-31"
+
+[sources.quotes]
+"specs.filament-diameter" = "Filament Diameter: 1.75 mm"
+"specs.included-nozzle-diameter" = "Default Nozzle Diameter: 0.4 mm hardened steel nozzle"
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "sovol"
+url = "https://www.sovol3d.com/products/sovol-m1d-3d-printer"
+read = "2026-12-31"
+fields = ["form"]
