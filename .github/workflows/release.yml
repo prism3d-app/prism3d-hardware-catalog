@@ -1,12 +1,12 @@
 name: release
-# Tags main with the next catalog-<year>.<month>.<release> each day its entries, vocabularies or
+# Tags main with the next catalog-<year>.<month>.<release> each week its entries, vocabularies or
 # schemas have changed since the last release; publish.yml then publishes the tag. It stops, and
 # fails, when the published format changed: a reader takes exactly one, so that release goes with a
 # change to its readers, by hand.
 on:
-  # Daily, off the hour, when GitHub's scheduler is busiest.
+  # Mondays, off the hour, when GitHub's scheduler is busiest.
   schedule:
-    - cron: "23 10 * * *"
+    - cron: "23 10 * * 1"
   # Run by hand to release sooner, by the same rules.
   workflow_dispatch:
 concurrency: release
