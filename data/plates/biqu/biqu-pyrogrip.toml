@@ -216,9 +216,8 @@ grade = "official"
 kind = "store"
 publisher = "biqu"
 url = "https://cdn.shopify.com/s/files/1/1619/4791/files/1-BIQU_PyroGrip_heat-activated_adhesion_warp-free_build_plate.jpg?v=1774920601"
-sha256 = "e73d2f704bd381cfd054478cd4caea1294c83ab793bdafb35122298e926ea312"
 read = "2026-12-31"
-note = "An image."
+note = "An image. Its host serves different bytes to different readers, so no digest."
 fields = ["sides.b"]
 
 [[sources]]
