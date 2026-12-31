@@ -1,0 +1,178 @@
+# What each maker's site says of reading it automatically, as its terms of use were read. Collection fetches
+# nothing on a site whose verdict is "refused". `uv run hardware-terms` checks this file and lists it. Add or
+# change an entry only after reading the terms yourself: see "Reading a maker's site" in the README.
+#
+#   host      the site, as example.com: the entry covers it and every host under it, as wiki.example.com
+#   path      only the addresses there that begin with this
+#   terms     the address of the terms of use that were read
+#   reviewed  the day they were read
+#   verdict   allowed       nothing in them forbids automated reading
+#             permission    the maker gave permission: `recorded` says where that is kept
+#             unconsidered  wording against it that the maker did not write for the purpose, as a store
+#                           platform's stock clause or a limit to personal use: `clause` quotes it, briefly
+#             refused       the maker's own words forbid automated reading: `clause` quotes where, briefly
+#   note      what was found, and what was not
+
+[[site]]
+host = 'prusa3d.com'
+terms = 'https://www.prusa3d.com/page/general-terms-and-conditions-of-use-of-the-prusa-websites_231226/'
+reviewed = "2026-12-30"
+verdict = 'refused'
+clause = 'Art. 9.1: "the user is obliged to refrain from any activities aimed at unauthorised copying, manual or automated extraction of the contents of the Websites including scraping"'
+note = "Prusa Research's own terms, in force from 20 April 2026, as recorded in the filament catalog. Covers help.prusa3d.com, whose footer links these terms and whose robots.txt asks for a crawl delay of 10 seconds."
+
+[[site]]
+host = 'snapmaker.com'
+terms = 'https://www.snapmaker.com/terms-of-use'
+reviewed = "2026-12-30"
+verdict = 'refused'
+clause = '8.5: "Without prior permission from Snapmaker, no third party shall use website, product, or service data or information, including but not limited to copying, downloading, crawling, or mining, from the website, product, or service"'
+note = "Snapmaker's own terms, last updated June 10, 2026, as recorded in the filament catalog. 6.7.3 and 8.6 forbid crawlers and AI tools besides. Covers wiki.snapmaker.com, which shows no terms of its own."
+
+[[site]]
+host = 'elegoo.com'
+terms = 'https://www.elegoo.com/pages/terms'
+reviewed = "2026-12-30"
+verdict = 'refused'
+clause = '11.1(3): "Without the express written consent of ELEGOO, conducting any systematic or automated data collection activities (including but not limited to scraping, data mining, data extraction, data harvesting, AI training data scraping)"'
+note = "ELEGOO's own User Agreement, effective September 18, 2026. Covers wiki.elegoo.com, whose home page forbids automated access in words of its own. Its robots.txt allows product pages."
+
+[[site]]
+host = 'anycubic.com'
+terms = 'https://www.anycubic.com/en/termsService'
+reviewed = "2026-12-30"
+verdict = 'refused'
+clause = '15.1(2): "using crawlers, scripts, AI batch tools or other automated means to scrape, copy or mirror platform content in batches without written permission (applies to both commercial and non-commercial scenarios)"'
+note = "Anycubic's own terms, undated; the same text is on store.anycubic.com. 6.3(3) names batch scraping of product parameters. Covers wiki.anycubic.com, which shows no terms of its own."
+
+[[site]]
+host = 'wiki.bambulab.com'
+terms = 'https://wiki.bambulab.com/en/home'
+reviewed = "2026-12-30"
+verdict = 'refused'
+clause = "Use of the Site: \"You may not use any 'deep-link', 'page-scrape', 'robot', 'spider' or other automatic devices\""
+note = "A notice on the wiki's home page, in Bambu Lab's own words. Its robots.txt is empty. The terms of bambulab.com itself are not reviewed: its robots.txt disallows the pages that hold them."
+
+[[site]]
+host = 'store.creality.com'
+terms = 'https://store.creality.com/pages/terms-conditions'
+reviewed = "2026-12-30"
+verdict = 'refused'
+clause = '16: "you are prohibited from using the site or its content to: ... (i) engage in spam, phishing, or scraping"'
+note = "Text adapted from a store platform's, undated; recorded as refused because it was rewritten. 1.2 names separate Website Terms of Use, which were not found. creality.com and wiki.creality.com are not reviewed."
+
+[[site]]
+host = 'micro-swiss.com'
+terms = 'https://store.micro-swiss.com/policies/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'refused'
+clause = 'Acceptable use of the Site: "scrape or copy Site data through unauthorized automated means"'
+note = "Micro Swiss's own terms, last updated 08/11/2026, not the store platform's stock text."
+
+[[site]]
+host = 'qidi3d.com'
+terms = 'https://qidi3d.com/pages/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = '12(i): "to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "The store platform's stock terms, undated. Covers wiki.qidi3d.com, which has an empty robots.txt and shows no terms of its own."
+
+[[site]]
+host = 'sovol3d.com'
+terms = 'https://www.sovol3d.com/pages/terms-and-conditions'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = '12(i): "to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "The store platform's stock terms, undated. Covers wiki.sovol3d.com, which has an empty robots.txt and shows no terms of its own."
+
+[[site]]
+host = 'flashforge.com'
+terms = 'https://www.flashforge.com/pages/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = 'Prohibited uses: "to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "The store platform's stock terms, last updated Nov 21, 2023. Its robots.txt disallows three product pages by name. Covers wiki.flashforge.com, which shows no terms of its own."
+
+[[site]]
+host = 'sliceengineering.com'
+terms = 'https://www.sliceengineering.com/policies/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = '12(i): "to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "The store platform's stock terms with a section on text messages, last updated 2025-11-18. Its support portal could not be read without JavaScript."
+
+[[site]]
+host = 'phaetus.com'
+terms = 'https://www.phaetus.com/policies/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = '13(d): "spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "The store platform's newer stock terms, undated; section 6 limits use to personal, non-commercial. Covers wiki.phaetus.com, which shows no terms of its own and has specification tables."
+
+[[site]]
+host = 'biqu.equipment'
+terms = 'https://biqu.equipment/policies/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = '12(i): "to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "The store platform's stock terms, undated."
+
+[[site]]
+host = 'bigtree-tech.com'
+terms = 'https://bigtree-tech.com/pages/terms-of-use/'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = '12(i): "to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "The store platform's stock terms, undated."
+
+[[site]]
+host = 'darkmoon3d.com'
+terms = 'https://darkmoon3d.com/policies/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = '12(i): "to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "The store platform's stock terms, undated."
+
+[[site]]
+host = 'whambamsystems.com'
+terms = 'https://www.whambamsystems.com/policies/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = 'Prohibited uses: "(i) to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "The store platform's stock terms."
+
+[[site]]
+host = 'e3d-online.com'
+terms = 'https://e3d-online.com/policies/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = 'Materials "may be used only for personal or informational purposes"'
+note = "E3D's own terms, last updated March 2025. They name no robots or scraping; they limit use and ask for written permission to copy materials or to use the site for a competitive or commercial purpose."
+
+[[site]]
+host = 'bttwiki.com'
+terms = 'https://neo.bttwiki.com/en/'
+reviewed = "2026-12-30"
+verdict = 'allowed'
+note = "BigTreeTech's documentation site, to which bttwiki.com redirects. It shows a copyright line and no terms; its robots.txt allows everything and lists sitemaps. It has specification tables."
+
+[[site]]
+host = 'bondtech.se'
+terms = 'https://www.bondtech.se/shop/terms-conditions/'
+reviewed = "2026-12-30"
+verdict = 'allowed'
+note = 'Terms and conditions of sale only, undated: nothing on automated access or copying. No separate website terms are linked. support.bondtech.se links the same terms.'
+
+[[site]]
+host = 'diamondbacknozzles.com'
+terms = 'https://diamondbacknozzles.com/terms-and-conditions/'
+reviewed = "2026-12-30"
+verdict = 'allowed'
+note = 'A supply agreement, not website terms: nothing on automated access. Its robots.txt asks for a crawl delay of 10 seconds.'
+
+[[site]]
+host = 'docs.vorondesign.com'
+terms = 'https://docs.vorondesign.com/'
+reviewed = "2026-12-30"
+verdict = 'allowed'
+note = 'No terms were found on the site, and it serves no robots.txt. Its source and the design repositories are GPL-3.0: record facts with a link, and copy no text or drawings.'
