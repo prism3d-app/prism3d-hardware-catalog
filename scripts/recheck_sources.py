@@ -21,16 +21,18 @@ _WELL = ("unchanged", "read, no digest")
 
 def cited(catalog: Catalog) -> dict[str, tuple[set[str], set[str]]]:
     """Each cited address, with the digests recorded for it and the entries that cite it."""
+    stated = [
+        (str(entry.get("id")), source)
+        for entries in catalog.entries.values()
+        for entry in entries.values()
+        for source in entry.get("sources", [])
+        if "url" in source
+    ]
     found: dict[str, tuple[set[str], set[str]]] = {}
-    for entries in catalog.entries.values():
-        for entry in entries.values():
-            for source in entry.get("sources", []):
-                if "url" not in source:
-                    continue
-                digests, ids = found.setdefault(str(source["url"]), (set(), set()))
-                ids.add(str(entry.get("id")))
-                if "sha256" in source:
-                    digests.add(str(source["sha256"]))
+    for identity, source in stated:
+        digests, ids = found.setdefault(str(source["url"]), (set(), set()))
+        ids.add(identity)
+        digests.update([str(source["sha256"])] if "sha256" in source else [])
     return found
 
 
