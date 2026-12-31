@@ -1,0 +1,30 @@
+id = "prusa-xl-nextruder-hotend"
+brand = "prusa"
+name = "Prusa XL+ Nextruder Hotend"
+filament_diameters_um = [1750]
+nozzle_interface = "prusa-nextruder"
+mount = "prusa-nextruder"
+
+[limits]
+max_nozzle_c = 290
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
+read = "2026-12-31"
+
+[sources.quotes]
+filament_diameters_um = "Material policy Open - any brand's 1.75 mm filament"
+nozzle_interface = "Extruder Nextruder, direct drive"
+mount = "1-5 Toolheads with High-Flow Nozzles"
+"limits.max_nozzle_c" = "Max nozzle temperature 290 °C"
+"fit.prusa-xl-plus" = "Extruder Nextruder, direct drive"

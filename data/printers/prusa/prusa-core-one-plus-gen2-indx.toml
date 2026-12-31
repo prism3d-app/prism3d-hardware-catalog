@@ -1,0 +1,123 @@
+id = "prusa-core-one-plus-gen2-indx"
+brand = "prusa"
+name = "CORE One+ (Gen 2) INDX"
+released = "2026-08"
+form = "product"
+motion = "corexy"
+plate_format = "prusa-mk52"
+stock_plate = "prusa-satin-pei-sheet"
+
+[volume]
+height_mm = 270
+
+[volume.outline]
+polygon_mm = [[0, 0], [248, 0], [248, 205], [0, 205]]
+
+[limits]
+max_nozzle_c = 300
+max_bed_c = 120
+max_chamber_c = 55
+
+[tools]
+positions = 8
+accepts = ["bondtech-indx"]
+
+[capabilities.enclosure]
+availability = "stock"
+
+[capabilities.chamber-heater]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.layer-height-range]
+value = "0.05-0.30"
+unit = "mm"
+
+[specs.display]
+value = "3.5-inch LCD Touchscreen"
+
+[specs.supported-nozzle-diameters]
+value = "0.25, 0.4, 0.5, 0.6, 0.8, 1.0"
+unit = "mm"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[variants.4-tool]
+name = "4-Tool"
+
+[variants.4-tool.tools]
+positions = 4
+accepts = ["bondtech-indx"]
+
+[variants.4-tool.specs.dimensions]
+value = "505*470*690"
+unit = "mm"
+
+[variants.4-tool.specs.weight]
+value = 24
+unit = "kg"
+
+[variants.8-tool]
+name = "8-Tool"
+
+[variants.8-tool.tools]
+positions = 8
+accepts = ["bondtech-indx"]
+
+[variants.8-tool.specs.dimensions]
+value = "620*470*690"
+unit = "mm"
+
+[variants.8-tool.specs.weight]
+value = 24.5
+unit = "kg"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
+read = "2026-12-31"
+
+[sources.quotes]
+form = "Enclosed CoreXY printer with a Bondtech INDX toolchanger system"
+motion = "Enclosed CoreXY printer with a Bondtech INDX toolchanger system"
+plate_format = "Satin Powder-Coated Print Sheet"
+stock_plate = "Satin Powder-Coated Print Sheet"
+volume = "Build volume 248 x 205 x 270 mm"
+"limits.max_nozzle_c" = "Max nozzle temperature 300 °C"
+"limits.max_bed_c" = "Heatbed Up to 120 °C / 248 °F"
+"limits.max_chamber_c" = "Chamber Up to 55 °C / 131 °F"
+tools = "Nozzles on the rack Up to 8"
+"capabilities.enclosure" = "Enclosed CoreXY printer with a Bondtech INDX toolchanger system"
+"capabilities.chamber-heater" = "Chamber Up to 55 °C / 131 °F"
+"capabilities.automatic-bed-leveling" = "First layer Automatic, load cell in the head"
+"specs.filament-diameter" = "Filament 1.75 mm, any brand, no spool chip"
+"specs.layer-height-range" = "Layer height 0.05-0.30 mm"
+"specs.display" = "Screen 3.5'' LCD Touchscreen"
+"specs.supported-nozzle-diameters" = "Supported nozzle sizes 0.25, 0.4, 0.5, 0.6, 0.8, 1.0 mm"
+"specs.included-nozzle-diameter" = "Stock nozzles 0.4 mm High flow, surface hardened nitrocarburized steel"
+"variants.4-tool" = "Printer size and weight - 4 Tool 24 kg, Width: 505 mm, Depth: 470 mm, Height: 690 mm"
+"variants.8-tool" = "Printer size and weight - 8 Tool 24.5 kg, Width: 620 mm, Depth: 470 mm, Height: 690 mm"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "prusa"
+url = "https://blog.prusa3d.com/prusa-core-one-gen-2-indx-shipping-has-started-complete-printers-open-for-orders_137623/"
+read = "2026-12-31"
+
+[sources.quotes]
+released = "August 20, 2026 ... you can order a complete Prusa CORE One+ (Gen 2) with Bondtech INDX"

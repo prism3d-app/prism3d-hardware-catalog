@@ -1,0 +1,135 @@
+id = "prusa-xl-plus"
+brand = "prusa"
+name = "XL+"
+released = "2026-08"
+form = "product"
+motion = "corexy"
+plate_format = "prusa-xl"
+stock_plate = "prusa-satin-pei-sheet"
+
+[volume]
+height_mm = 360
+
+[volume.outline]
+polygon_mm = [[0, 0], [360, 0], [360, 360], [0, 360]]
+
+[limits]
+max_nozzle_c = 290
+max_bed_c = 115
+
+[tools]
+positions = 5
+hotend_mount = "prusa-nextruder"
+
+[capabilities.enclosure]
+availability = "optional"
+part = "Enclosure for Prusa XL+"
+
+[capabilities.chamber-heater]
+availability = "optional"
+part = "Prusa XL+ (Active Heater) Upgrade"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.dimensions]
+value = "700*900*720"
+unit = "mm"
+conditions = "Approximate outer dimensions (~700 x 900 x 720 mm)"
+
+[specs.weight]
+value = 30
+unit = "kg"
+conditions = "Approximate weight (~30 kg)"
+
+[specs.connectivity]
+value = "Ethernet, optional Wi-Fi, USB drive; Prusa Connect optional (fully offline capable)"
+
+[variants.single-tool]
+name = "Single-Tool"
+
+[variants.single-tool.tools]
+positions = 1
+hotend_mount = "prusa-nextruder"
+
+[variants.single-tool.tools.stock.1]
+extruder = "prusa-nextruder"
+hotend = "prusa-xl-nextruder-hotend"
+nozzle = "prusa-nozzle-brass-cht"
+
+[variants.single-tool.tools.stock.1.nozzle_variant]
+diameter_um = 400
+material = "brass"
+flow = "high-flow"
+filament_diameter_um = 1750
+
+[variants.dual-tool]
+name = "Dual-Head (2-Tool)"
+
+[variants.dual-tool.tools]
+positions = 2
+hotend_mount = "prusa-nextruder"
+
+[variants.five-tool]
+name = "Five-Head (5-Tool)"
+
+[variants.five-tool.tools]
+positions = 5
+hotend_mount = "prusa-nextruder"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
+read = "2026-12-31"
+
+[sources.quotes]
+form = "The XL+ stands out as the largest, most advanced toolchanger available."
+motion = "Motion system CoreXY, 1.5 mm GT belts, Input Shaper, Phase Stepping"
+plate_format = "Print surface Removable Double-Sided Satin Print Sheet"
+stock_plate = "Print surface Removable Double-Sided Satin Print Sheet"
+volume = "Build volume 360 × 360 × 360 mm (46.7 l)"
+"limits.max_nozzle_c" = "Max nozzle temperature 290 °C"
+"limits.max_bed_c" = "Heatbed Segmented, 16 individually controlled tiles, up to 115 °C"
+tools = "Toolheads Up to 5 independent toolheads, automatic tool changing; Extruder Nextruder, direct drive"
+"capabilities.enclosure" = "Chamber temperature Up to 50 °C with Enclosure for Prusa XL+, up to 60 °C with the external heater (both optional)"
+"capabilities.chamber-heater" = "Chamber temperature Up to 50 °C with Enclosure for Prusa XL+, up to 60 °C with the external heater (both optional)"
+"capabilities.part-cooling-fan" = "reworked toolhead cooling"
+"capabilities.filament-runout-sensor" = "Each toolhead has filament sensors: the printer pauses, asks for a new spool, and continues."
+"capabilities.automatic-bed-leveling" = "First layer calibration Fully automatic (LoadCell)"
+"capabilities.power-loss-recovery" = "After a power failure, it recovers the print where it stopped."
+"specs.filament-diameter" = "Material policy Open - any brand's 1.75 mm filament"
+"specs.dimensions" = "Printer dimensions~700 × 900 × 720 mm, ~30 kg"
+"specs.weight" = "Printer dimensions~700 × 900 × 720 mm, ~30 kg"
+"specs.connectivity" = "Connectivity Ethernet, optional Wi-Fi; Prusa Connect optional - fully offline capable"
+"variants.single-tool" = "Prusa XL+ Single-Tool; 1-5 Toolheads with High-Flow Nozzles"
+"variants.dual-tool" = "Going from Single-tool to Dual or Five-tool takes an upgrade kit"
+"variants.five-tool" = "Up to 5 independent toolheads, automatic tool changing"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "prusa"
+url = "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+read = "2026-12-31"
+
+[sources.quotes]
+released = "August 13, 2026 ... The new Prusa XL+, CORE One+ (Gen 2), and CORE One L+"

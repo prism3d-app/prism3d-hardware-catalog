@@ -1,0 +1,18 @@
+# How a nozzle fits into a hotend or toolhead.
+vocabulary = "nozzle-interfaces"
+
+[terms.prusa-nextruder]
+name = "Prusa Nextruder"
+integrates = ["heatbreak"]
+description = "All-metal quick-swap nozzle with integrated heatbreak for Nextruder hotends."
+
+[terms.v6]
+name = "E3D V6"
+also_called = ["RepRap M6"]
+thread = "M6x1"
+length_mm = 12.5
+
+[terms.bondtech-indx]
+name = "Bondtech INDX"
+integrates = ["heatbreak"]
+description = "Passive induction-heated quick-change tool nozzle for Bondtech INDX."

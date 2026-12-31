@@ -24,3 +24,11 @@ name = "QIDI"
 
 [terms.bigtreetech]
 name = "BIGTREETECH"
+
+[terms.prusa]
+name = "Prusa Research"
+url = "https://www.prusa3d.com/"
+
+[terms.e3d]
+name = "E3D"
+url = "https://e3d-online.com/"

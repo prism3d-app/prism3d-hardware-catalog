@@ -1,0 +1,73 @@
+id = "prusa-nextruder-hotend"
+brand = "prusa"
+name = "Nextruder Hotend"
+filament_diameters_um = [1750]
+nozzle_interface = "prusa-nextruder"
+mount = "prusa-nextruder"
+sensor = "Semitec thermistor"
+
+[heater]
+power_w = 40
+voltages_v = [24]
+
+[limits]
+max_nozzle_c = 290
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/heater-40-w-120-mm-2/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one/"
+read = "2026-12-31"
+
+[sources.quotes]
+filament_diameters_um = "Filament diameter 1.75 mm"
+nozzle_interface = "Quick-Swap nozzle system Yes"
+mount = "Extruder Nextruder, Direct Drive, E3D V6 compatible (with adapter)"
+"limits.max_nozzle_c" = "Max nozzle temperature 290 °C / 554 °F"
+"fit.prusa-core-one-plus-gen2" = "Extruder Nextruder, Direct Drive, E3D V6 compatible (with adapter)"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/heater-40-w-120-mm-2/"
+read = "2026-12-31"
+
+[sources.quotes]
+"heater.power_w" = "Wattage: 40W"
+"heater.voltages_v" = "Voltage: 24V"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/"
+read = "2026-12-31"
+
+[sources.quotes]
+sensor = "4 high-precision thermistors (genuine Semitec)"
+"fit.prusa-mk4s" = "Extruder Nextruder, Direct Drive, E3D V6 compatible (with adapter)"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-l-2/"
+read = "2026-12-31"
+
+[sources.quotes]
+"fit.prusa-core-one-l-plus" = "Hotend & Filament Path All-metal hotend, aluminum heatsink, tool-free quick-swap nozzle system"

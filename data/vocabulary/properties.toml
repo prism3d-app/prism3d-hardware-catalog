@@ -101,3 +101,38 @@ name = "What its maker says to clean it with"
 
 [terms.gear-ratio]
 name = "Gear ratio"
+
+[terms.typical-power-pla]
+name = "Average power consumption (PLA)"
+unit = "W"
+
+[terms.typical-power-abs]
+name = "Average power consumption (ABS/ASA)"
+unit = "W"
+
+[terms.layer-height-range]
+name = "Supported layer height range"
+unit = "mm"
+
+[terms.mainboard]
+name = "Mainboard"
+
+[terms.stepper-drivers]
+name = "Stepper drivers"
+
+[terms.connectivity]
+name = "Connectivity"
+
+[terms.display]
+name = "Display"
+
+[terms.swap-time]
+name = "Tool or filament swap time"
+unit = "s"
+
+[terms.purge-waste]
+name = "Purge waste per change"
+unit = "g"
+
+[terms.internal-channels]
+name = "Internal melt-zone channels"

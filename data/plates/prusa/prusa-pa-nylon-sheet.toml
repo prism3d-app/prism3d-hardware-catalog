@@ -1,0 +1,92 @@
+id = "prusa-pa-nylon-sheet"
+brand = "prusa"
+name = "Special PA Nylon Powder-coated Print Sheet"
+
+[sides.a]
+surface = "pa-nylon"
+label = "PA Nylon"
+
+[sides.a.guidance.pa]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.petg]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.pla]
+suitability = "not-recommended"
+
+[sides.b]
+surface = "pa-nylon"
+label = "PA Nylon"
+
+[sides.b.guidance.pa]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.b.guidance.petg]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.b.guidance.pla]
+suitability = "not-recommended"
+
+[variants.mk52]
+name = "CORE One / MK4S / MK3 series"
+format = "prusa-mk52"
+
+[variants.mk52.fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[variants.mk52.fit.prusa-mk4s]
+level = "drop-in"
+
+[variants.core-one-l]
+name = "CORE One L"
+format = "prusa-core-one-l"
+
+[variants.core-one-l.fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[variants.xl]
+name = "XL"
+format = "prusa-xl"
+
+[variants.xl.fit.prusa-xl-plus]
+level = "drop-in"
+
+[specs.cleaning]
+value = "Wash with water before every print; NEVER use IPA, acetone, or alcohol-based solvents"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/category/print-sheets/"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/special-pa-nylon-steel-sheet_341570"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.surface" = "The sheet comes with a matt texture, similar to the satin print sheet"
+"sides.a.label" = "Special PA Nylon steel sheet"
+"sides.a.guidance.pa" = "Compatible with many types of polyamide. Made for printing without using a glue stick and other means of increasing adhesion."
+"sides.a.guidance.petg" = "The sheet is compatible with most polyamides and PETG"
+"sides.a.guidance.pla" = "other materials may have insufficient adhesion and should be printed on our standard PEI sheets."
+"sides.b" = "Double-sided! Both sides can be used repeatedly."
+"variants.mk52" = "Relevant for MK4 family, XL family, MK3.9 family"
+"variants.xl" = "Relevant for MK4 family, XL family, MK3.9 family"
+"specs.cleaning" = "Never clean the special PA Nylon sheet with acetone, IPA (isopropyl alcohol), or other alcohol-based solvents! For easy print removal, wash the print surface with water before every printing."
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/core-one-l-pa-nylon-powder-coated-print-sheet/"
+read = "2026-12-31"
+
+[sources.quotes]
+"variants.core-one-l" = "CORE One L PA Nylon Powder-coated Print Sheet"

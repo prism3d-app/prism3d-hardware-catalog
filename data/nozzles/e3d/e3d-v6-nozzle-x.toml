@@ -1,0 +1,88 @@
+id = "e3d-v6-nozzle-x"
+brand = "e3d"
+name = "Nozzle X E3D V6"
+interface = "v6"
+coating = "Nickel plating with WS2 non-stick coating"
+abrasive_rated = true
+
+[[variants]]
+diameter_um = 400
+material = "hardened-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[[variants]]
+diameter_um = 600
+material = "hardened-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[fit.prusa-mini-plus]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2]
+level = "adapter"
+condition = "Requires Nextruder V6 Nozzle Adapter."
+
+[fit.prusa-core-one-l-plus]
+level = "adapter"
+condition = "Requires Nextruder V6 Nozzle Adapter."
+
+[fit.prusa-xl-plus]
+level = "adapter"
+condition = "Requires Nextruder V6 Nozzle Adapter."
+
+[fit.prusa-mk4s]
+level = "adapter"
+condition = "Requires Nextruder V6 Nozzle Adapter."
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/nozzle-x-e3d-v6-0-4-mm/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/nozzle-x-e3d-v6-0-4-mm/"
+read = "2026-12-31"
+
+[sources.quotes]
+interface = "Nozzle X from E3D's V6 line-up"
+coating = "Nozzles are nickel-plated to maintain hardness at higher temperatures, and have a WS2 coating applied to provide the nozzle with reduced stick properties."
+abrasive_rated = "recommended for printing abrasive materials and at high temperatures"
+variants = "Nozzle X E3D V6 0.4 mm; Material: Tool-steel; 1,75mm filament"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/nozzle-x-e3d-v6-0-6-mm/"
+read = "2026-12-31"
+
+[sources.quotes]
+variants = "Nozzle X E3D V6 0.6 mm"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/different-nozzle-types_2193"
+read = "2026-12-31"
+
+[sources.quotes]
+"fit.prusa-mini-plus" = "Depending on your printer model, the hotend uses either an E3D V6 nozzle or a Prusa Nozzle."
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/installing-or-changing-the-nextruder-v6-nozzle-adapter_823792"
+read = "2026-12-31"
+
+[sources.quotes]
+"fit.prusa-core-one-plus-gen2" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
+"fit.prusa-core-one-l-plus" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
+"fit.prusa-xl-plus" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
+"fit.prusa-mk4s" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
+

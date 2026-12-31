@@ -1,0 +1,78 @@
+id = "prusa-nozzle-brass"
+brand = "prusa"
+name = "Prusa Nozzle Brass"
+interface = "prusa-nextruder"
+abrasive_rated = false
+
+[[variants]]
+diameter_um = 400
+material = "brass"
+flow = "standard"
+filament_diameter_um = 1750
+
+[[variants]]
+diameter_um = 500
+material = "brass"
+flow = "standard"
+filament_diameter_um = 1750
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2-indx]
+level = "not-compatible"
+
+[fit.prusa-mini-plus]
+level = "not-compatible"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-nozzle-brass-0-4-mm/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-nozzle-brass-0-4-mm/"
+read = "2026-12-31"
+
+[sources.quotes]
+interface = "This all-metal high-precision nozzle for the Nextruder combines both nozzle and heatbreak."
+"variants" = "Prusa Nozzle brass - 0.4 mm"
+
+"fit.prusa-core-one-plus-gen2" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-core-one-l-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-xl-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-mk4s" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-core-one-plus-gen2-indx" = "Not compatible with ... INDX (C1) INDX (C1L)"
+"fit.prusa-mini-plus" = "Not compatible with ... MINI+ ..."
+
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-nozzle-brass-0-5-mm/"
+read = "2026-12-31"
+
+[sources.quotes]
+"variants" = "Prusa Nozzle brass - 0.5 mm"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993"
+read = "2026-12-31"
+
+[sources.quotes]
+abrasive_rated = "Brass nozzles are ideal for everyday printing due to their cost-effectiveness, ease of cleaning, and high-quality surface finishes. However, they are not recommended for abrasive filaments, as these can cause rapid wear."

@@ -1,0 +1,50 @@
+id = "prusa-hardened-nozzle-nickel"
+brand = "prusa"
+name = "Prusa Hardened Nozzle (Nickel Plated)"
+interface = "prusa-nextruder"
+coating = "Nickel plating"
+abrasive_rated = true
+
+[[variants]]
+diameter_um = 400
+material = "hardened-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993"
+read = "2026-12-31"
+
+[sources.quotes]
+interface = "Prusa Nozzle types for Nextruder printers"
+coating = "Manufactured from hardened steel and coated with a nickel plating"
+abrasive_rated = "this nozzle offers good durability against abrasive filaments while also reducing friction during printing."
+"fit.prusa-core-one-plus-gen2" = "Designed for Nextruder-based printers (CORE One, XL, MK4/S, MK3.9/S)"
+"fit.prusa-xl-plus" = "Designed for Nextruder-based printers (CORE One, XL, MK4/S, MK3.9/S)"
+"fit.prusa-mk4s" = "Designed for Nextruder-based printers (CORE One, XL, MK4/S, MK3.9/S)"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-l-2/"
+read = "2026-12-31"
+
+[sources.quotes]
+variants = "0.4mm Prusa Hardened Nozzle (Nickle-plated)"
+"fit.prusa-core-one-l-plus" = "0.4mm Prusa Hardened Nozzle (Nickle-plated)"

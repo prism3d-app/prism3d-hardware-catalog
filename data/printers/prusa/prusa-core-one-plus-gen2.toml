@@ -1,0 +1,148 @@
+id = "prusa-core-one-plus-gen2"
+brand = "prusa"
+name = "CORE One+ (Gen 2)"
+released = "2026-08"
+form = "product"
+motion = "corexy"
+plate_format = "prusa-mk52"
+
+[volume]
+height_mm = 270
+
+[volume.outline]
+polygon_mm = [[0, 0], [250, 0], [250, 220], [0, 220]]
+
+[limits]
+max_nozzle_c = 290
+max_bed_c = 120
+max_chamber_c = 55
+
+[tools]
+positions = 1
+hotend_mount = "prusa-nextruder"
+
+[tools.stock.1]
+extruder = "prusa-nextruder"
+hotend = "prusa-nextruder-hotend"
+nozzle = "prusa-nozzle-brass-cht"
+
+[tools.stock.1.nozzle_variant]
+diameter_um = 400
+material = "brass"
+flow = "high-flow"
+filament_diameter_um = 1750
+
+[capabilities.enclosure]
+availability = "stock"
+
+[capabilities.chamber-heater]
+availability = "stock"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.air-filter]
+availability = "optional"
+part = "Advanced Filtration System"
+
+[capabilities.camera]
+availability = "optional"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.layer-height-range]
+value = "0.05-0.30"
+unit = "mm"
+
+[specs.dimensions]
+value = "415*444*555"
+unit = "mm"
+
+[specs.weight]
+value = 22.5
+unit = "kg"
+
+[specs.rated-power]
+value = 240
+unit = "W"
+
+[specs.typical-power-pla]
+value = 90
+unit = "W"
+
+[specs.typical-power-abs]
+value = 110
+unit = "W"
+
+[specs.mainboard]
+value = "Custom 32-bit xBuddy with STM32"
+
+[specs.stepper-drivers]
+value = "Trinamic 2130"
+
+[specs.display]
+value = "3.5-inch graphic 65k color LCD touchscreen"
+
+[specs.connectivity]
+value = "Ethernet, Wi-Fi (removable ESP module), NFC receiver, USB drive; Prusa Connect / Prusa App"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-core-one/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one/"
+read = "2026-12-31"
+
+[sources.quotes]
+form = "The CORE One+ is a fully enclosed CoreXY 3D printer with active temperature control"
+motion = "Kinematics CoreXY"
+plate_format = "Print surface Magnetic heatbed with removable PEI spring steel sheets"
+volume = "Build Volume 250 × 220 × 270 mm | 9.8 × 8.6 × 10.6 in"
+"limits.max_nozzle_c" = "Max nozzle temperature 290 °C / 554 °F"
+"limits.max_bed_c" = "Max heatbed temperature 120 °C / 248 °F"
+"limits.max_chamber_c" = "Max chamber temperature 55 °C / 131 °F"
+tools = "Extruder Nextruder, Direct Drive; Nozzle High-flow Prusa Nozzle brass CHT - 0.4 mm"
+"capabilities.enclosure" = "Enclosed chamber Yes"
+"capabilities.chamber-heater" = "Active chamber heating Yes (up to 55 °C)"
+"capabilities.part-cooling-fan" = "Cooling fan High-performance turbine, 360° cooling system"
+"capabilities.air-filter" = "HEPA filtration Optional addon"
+"capabilities.camera" = "Internal camera Optional, in-chamber solution"
+"capabilities.filament-runout-sensor" = "Filament Sensor Yes (2 sensors)"
+"capabilities.automatic-bed-leveling" = "First layer calibration Fully automatic (Load Cell sensor)"
+"capabilities.power-loss-recovery" = "PSU 240W with Power Panic HW"
+"specs.filament-diameter" = "Filament diameter 1.75 mm"
+"specs.layer-height-range" = "Layer height 0.05-0.30 mm"
+"specs.dimensions" = "Printer dimensions 22.5 kg, 415 × 444 × 555 mm; 16.3 × 17.5 × 21.8 in (X×Y×Z)"
+"specs.weight" = "Printer dimensions 22.5 kg, 415 × 444 × 555 mm"
+"specs.rated-power" = "PSU 240W with Power Panic HW"
+"specs.typical-power-pla" = "Power consumption PLA: 90W / ABS: 110W"
+"specs.typical-power-abs" = "Power consumption PLA: 90W / ABS: 110W"
+"specs.mainboard" = "Mainboard Custom 32-bit xBuddy electronics with STM32"
+"specs.stepper-drivers" = "Stepper Drivers Trinamic 2130"
+"specs.display" = "LCD screen 3.5″ graphic 65k color screen; Touch control Yes"
+"specs.connectivity" = "Connectivity Ethernet, Wi-Fi (NFC receiver, optional Wi-Fi module); Prusa Connect support Yes"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "prusa"
+url = "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+read = "2026-12-31"
+
+[sources.quotes]
+released = "August 13, 2026 ... The new Prusa XL+, CORE One+ (Gen 2), and CORE One L+"

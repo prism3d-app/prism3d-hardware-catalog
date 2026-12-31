@@ -1,0 +1,46 @@
+id = "prusa-nextruder-ht-hotend"
+brand = "prusa"
+name = "HT Hotend Upgrade (for CORE One/+ and CORE One L/+)"
+filament_diameters_um = [1750]
+nozzle_interface = "prusa-nextruder"
+mount = "prusa-nextruder"
+
+[limits]
+max_nozzle_c = 400
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+condition = "Single-extruder CORE One family only; not compatible with INDX; multi-material MMU3 printing not supported."
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+condition = "Single-extruder CORE One L family only; not compatible with INDX."
+
+[fit.prusa-mk4s]
+level = "not-compatible"
+condition = "Not supported nor recommended for MK4S."
+
+[fit.prusa-xl-plus]
+level = "not-compatible"
+condition = "Does not fit Prusa XL+ due to short wire length."
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/ht-hotend-upgrade-for-core-one-and-core-one-l/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/ht-hotend-upgrade-for-core-one-and-core-one-l/"
+read = "2026-12-31"
+
+[sources.quotes]
+filament_diameters_um = "Stock nozzle Hardened non-high-flow 0.4 mm (ObXidian 500)"
+nozzle_interface = "It is compatible with the Nextruder and does not work with induction heating."
+mount = "Swap the hotend and upgrade your CORE One to an industrial printer."
+"limits.max_nozzle_c" = "Maximum working temperature 400 °C"
+"fit.prusa-core-one-plus-gen2" = "Supported 3D printers CORE One, CORE One+, CORE One+ (gen 2), CORE One L, CORE One L+*"
+"fit.prusa-core-one-l-plus" = "Supported 3D printers CORE One, CORE One+, CORE One+ (gen 2), CORE One L, CORE One L+*"
+"fit.prusa-mk4s" = "Does this upgrade work with MK4S 3D printer? No, it is not supported, nor recommended."
+"fit.prusa-xl-plus" = "This HT Hotend version doesn't fit the Prusa XL+ due to the short wire length."

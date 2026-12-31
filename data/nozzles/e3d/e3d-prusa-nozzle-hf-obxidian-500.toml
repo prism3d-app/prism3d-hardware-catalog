@@ -1,0 +1,75 @@
+id = "e3d-prusa-nozzle-hf-obxidian-500"
+brand = "e3d"
+name = "E3D Prusa Nozzle: High Flow ObXiDian 500"
+interface = "prusa-nextruder"
+coating = "ObXiDian 500"
+abrasive_rated = true
+
+[[variants]]
+diameter_um = 400
+material = "hardened-steel"
+flow = "high-flow"
+filament_diameter_um = 1750
+
+[[variants]]
+diameter_um = 600
+material = "hardened-steel"
+flow = "high-flow"
+filament_diameter_um = 1750
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2-indx]
+level = "not-compatible"
+
+[fit.prusa-mini-plus]
+level = "not-compatible"
+
+[specs.internal-channels]
+value = 4
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-obxidian-500-0-4-mm/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-obxidian-500-0-4-mm/"
+read = "2026-12-31"
+
+[sources.quotes]
+interface = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+coating = "Powered by brand new ObXiDian® 500 technology"
+abrasive_rated = "Print ANY material, even glow in the dark filaments, with the super abrasive-resistant nozzle."
+variants = "E3D Prusa Nozzle: High Flow ObXiDian™ 500 - 0.4 mm"
+"specs.internal-channels" = "Boost your flowrate with E3D’s unique 4-channel insert."
+
+"fit.prusa-core-one-plus-gen2" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-core-one-l-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-xl-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-mk4s" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-core-one-plus-gen2-indx" = "Not compatible with ... INDX (C1) INDX (C1L)"
+"fit.prusa-mini-plus" = "Not compatible with ... MINI+ ..."
+
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-obxidian-500-0-6-mm/"
+read = "2026-12-31"
+
+[sources.quotes]
+variants = "E3D Prusa Nozzle: High Flow ObXiDian™ 500 - 0.6 mm"

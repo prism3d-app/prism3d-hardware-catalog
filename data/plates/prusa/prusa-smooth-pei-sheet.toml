@@ -1,0 +1,132 @@
+id = "prusa-smooth-pei-sheet"
+brand = "prusa"
+name = "Smooth PEI Print Sheet"
+
+[sides.a]
+surface = "smooth-pei"
+label = "Smooth PEI"
+
+[sides.a.guidance.pla]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.petg]
+suitability = "possible"
+adhesive = "recommended"
+
+[sides.a.guidance.abs]
+suitability = "recommended"
+adhesive = "recommended"
+
+[sides.a.guidance.asa]
+suitability = "recommended"
+adhesive = "recommended"
+
+[sides.a.guidance.pc]
+suitability = "possible"
+adhesive = "recommended"
+
+[sides.a.guidance.tpu]
+suitability = "not-recommended"
+adhesive = "required"
+
+[sides.b]
+surface = "smooth-pei"
+label = "Smooth PEI"
+
+[sides.b.guidance.pla]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.b.guidance.petg]
+suitability = "possible"
+adhesive = "recommended"
+
+[sides.b.guidance.abs]
+suitability = "recommended"
+adhesive = "recommended"
+
+[sides.b.guidance.asa]
+suitability = "recommended"
+adhesive = "recommended"
+
+[sides.b.guidance.pc]
+suitability = "possible"
+adhesive = "recommended"
+
+[sides.b.guidance.tpu]
+suitability = "not-recommended"
+adhesive = "required"
+
+[variants.mk52]
+name = "CORE One / MK4S / MK3 series"
+format = "prusa-mk52"
+
+[variants.mk52.fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[variants.mk52.fit.prusa-core-one-plus-gen2-indx]
+level = "drop-in"
+
+[variants.mk52.fit.prusa-mk4s]
+level = "drop-in"
+
+[variants.core-one-l]
+name = "CORE One L"
+format = "prusa-core-one-l"
+
+[variants.core-one-l.fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[variants.xl]
+name = "XL"
+format = "prusa-xl"
+
+[variants.xl.fit.prusa-xl-plus]
+level = "drop-in"
+
+[variants.mini]
+name = "MINI"
+format = "prusa-mini"
+
+[variants.mini.fit.prusa-mini-plus]
+level = "drop-in"
+
+[specs.cleaning]
+value = "~90% IPA or denatured alcohol when cold; occasional acetone (1-2 times/month)"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/core-one-smooth-pei-print-sheet/"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/smooth-steel-sheet_196550"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.surface" = "Both sides of the smooth sheet are covered by a sticker made from PEI plastic."
+"sides.a.label" = "Smooth Steel Sheet"
+"sides.a.guidance.pla" = "Ideal for printing PLA, HIPS, ABS/ASA, composite materials (metal/wood)."
+"sides.a.guidance.petg" = "Some filaments, like PETG, ASA, ABS, and PC Blend, may need a protective separation layer, like gluestick, applied thinly before printing!"
+"sides.a.guidance.abs" = "Ideal for printing PLA, HIPS, ABS/ASA; Some filaments, like PETG, ASA, ABS, and PC Blend, may need a protective separation layer, like gluestick"
+"sides.a.guidance.asa" = "Ideal for printing PLA, HIPS, ABS/ASA; Some filaments, like PETG, ASA, ABS, and PC Blend, may need a protective separation layer, like gluestick"
+"sides.a.guidance.pc" = "Some filaments, like PETG, ASA, ABS, and PC Blend, may need a protective separation layer, like gluestick, applied thinly before printing!"
+"sides.a.guidance.tpu" = "some filaments, like TPU and PETG, will adhere too much and can damage the sheet when removed."
+"sides.b" = "Double-sided! Both sides can be used interchangeably."
+"variants.mk52" = "CORE ONE, MK4/S, MK3.9/S, MK3.5/S, MK3/S/+, MK2.5/S"
+"variants.xl" = "XL"
+"variants.mini" = "MINI/+"
+"specs.cleaning" = "Clean with ~90% Isopropyl alcohol (IPA) or denatured alcohol. Can be cleaned with acetone, but do not overuse it (1-2 times per month)."
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/core-one-l-smooth-pei-print-sheet/"
+read = "2026-12-31"
+
+[sources.quotes]
+"variants.core-one-l" = "Double-sided Smooth PEI spring steel sheet for Prusa CORE One L"

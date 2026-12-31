@@ -1,0 +1,22 @@
+id = "prusa-nextruder"
+brand = "prusa"
+name = "Nextruder"
+filament_diameters_um = [1750]
+
+[specs.gear-ratio]
+value = "10:1"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-core-one/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one/"
+read = "2026-12-31"
+
+[sources.quotes]
+filament_diameters_um = "Filament diameter 1.75 mm"
+"specs.gear-ratio" = "Drive system Nextruder Planetary Gear System, 10:1 gearbox ratio"

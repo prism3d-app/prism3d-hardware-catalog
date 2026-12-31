@@ -1,0 +1,165 @@
+id = "prusa-core-one-l-plus"
+brand = "prusa"
+name = "CORE One L+"
+released = "2026-08"
+form = "product"
+motion = "corexy"
+plate_format = "prusa-core-one-l"
+stock_plate = "prusa-satin-pei-sheet"
+
+[volume]
+height_mm = 330
+
+[volume.outline]
+polygon_mm = [[0, 0], [300, 0], [300, 300], [0, 300]]
+
+[limits]
+max_nozzle_c = 290
+max_bed_c = 120
+max_chamber_c = 60
+
+[tools]
+positions = 1
+hotend_mount = "prusa-nextruder"
+
+[tools.stock.1]
+extruder = "prusa-nextruder"
+hotend = "prusa-nextruder-hotend"
+nozzle = "prusa-nozzle-brass-cht"
+
+[tools.stock.1.nozzle_variant]
+diameter_um = 400
+material = "brass"
+flow = "high-flow"
+filament_diameter_um = 1750
+
+[capabilities.enclosure]
+availability = "stock"
+
+[capabilities.chamber-heater]
+availability = "stock"
+
+[capabilities.door-sensor]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[capabilities.air-filter]
+availability = "optional"
+part = "Advanced Filtration System"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.layer-height-range]
+value = "0.05-0.30"
+unit = "mm"
+
+[specs.dimensions]
+value = "469*521*635"
+unit = "mm"
+
+[specs.weight]
+value = 21.9
+unit = "kg"
+
+[specs.typical-power-pla]
+value = 90
+unit = "W"
+
+[specs.typical-power-abs]
+value = 215
+unit = "W"
+conditions = "Average ASA printing; standby 16 W, preheating ~630 W"
+
+[specs.mainboard]
+value = "Custom 32-bit xBuddy mainboard with STM32 processor & Trinamic drivers"
+
+[specs.connectivity]
+value = "Ethernet, NFC receiver, physically removable Wi-Fi module, USB drive"
+
+[variants.standard]
+name = "Standard (290 °C Nextruder)"
+
+[variants.hightemp-hotend]
+name = "HighTemp Hotend Edition (400 °C)"
+
+[variants.hightemp-hotend.limits]
+max_nozzle_c = 400
+
+[variants.hightemp-hotend.tools]
+positions = 1
+hotend_mount = "prusa-nextruder"
+
+[variants.hightemp-hotend.tools.stock.1]
+extruder = "prusa-nextruder"
+hotend = "prusa-nextruder-ht-hotend"
+nozzle = "e3d-prusa-nozzle-sf-obxidian-500"
+
+[variants.hightemp-hotend.tools.stock.1.nozzle_variant]
+diameter_um = 400
+material = "hardened-steel"
+flow = "standard"
+filament_diameter_um = 1750
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-core-one-l-2/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-l-2/"
+read = "2026-12-31"
+
+[sources.quotes]
+form = "The Prusa CORE One L is the larger sibling of the proven Prusa CORE One"
+motion = "CoreXY speed right on your desk"
+plate_format = "Print Surface Magnetic heatbed with removable dual-sided PEI spring steel sheets"
+stock_plate = "Satin Powder-Coated Print Sheet"
+volume = "Build Volume 300 × 300 × 330 mm (29.7 Liters) | 11.8 × 11.8 × 13 inches"
+"limits.max_nozzle_c" = "Max Nozzle Temperature 290 °C / 554 °F (Up to 400 °C / 752 °F with optional HT Hotend upgrade)"
+"limits.max_bed_c" = "Max Heatbed Temperature 120 °C / 248 °F"
+"limits.max_chamber_c" = "Max Chamber Temperature 60 °C / 140 °F (Active Convection Chamber)"
+tools = "Extruder System Nextruder Direct Drive with planetary gear system (10:1 ratio); Nozzles Included Prusa Brass High-Flow CHT 0.4 mm (pre-mounted)"
+"capabilities.enclosure" = "Fully assembled enclosed 3D printer"
+"capabilities.chamber-heater" = "Max Chamber Temperature 60 °C / 140 °F (Active Convection Chamber)"
+"capabilities.door-sensor" = "Built-in Sensors 2x Filament Sensors, Load Cell Sensor, Chamber Door Open Sensor, 5x High-precision Semitec thermistors"
+"capabilities.filament-runout-sensor" = "Built-in Sensors 2x Filament Sensors"
+"capabilities.automatic-bed-leveling" = "First Layer Calibration Fully automatic, Mesh Bed Leveling exclusively on the print area via high-precision Load Cell sensor"
+"capabilities.air-filter" = "and with Advanced Filtration: ABS, ASA, HIPS, PA"
+"specs.filament-diameter" = "Filament Diameter 1.75 mm"
+"specs.layer-height-range" = "Layer Height 0.05 - 0.30 mm"
+"specs.dimensions" = "Printer Dimensions & Weight 21.9 kg (48.3 lbs), 469 × 521 × 635 mm (18.5 × 20.5 × 25 inches)"
+"specs.weight" = "Printer Dimensions & Weight 21.9 kg (48.3 lbs)"
+"specs.typical-power-pla" = "Power Consumption Standby: 16W | Preheating: ~630W | Average PLA Printing: ~90W / ASA: ~215W"
+"specs.typical-power-abs" = "Power Consumption Standby: 16W | Preheating: ~630W | Average PLA Printing: ~90W / ASA: ~215W"
+"specs.mainboard" = "Electronics & Mainboard Custom 32-bit xBuddy mainboard with STM32 processor & Trinamic drivers"
+"specs.connectivity" = "Connectivity Ethernet, NFC receiver, Wi-Fi (physically removable module for high-security offline setups)"
+"variants.standard" = "Max Nozzle Temperature 290 °C / 554 °F"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-l-hightemp-hotend/"
+read = "2026-12-31"
+
+[sources.quotes]
+"variants.hightemp-hotend" = "CORE One L+ with HT Hotend Technical Specifications; Nozzle Included ObXidian 500: Hardened 0.4 mm non-high-flow nozzle; Max Nozzle Temperature 400 °C / 752 °F"
+
+[[sources]]
+grade = "quoted"
+kind = "page"
+publisher = "prusa"
+url = "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
+read = "2026-12-31"
+
+[sources.quotes]
+released = "August 13, 2026 ... The new Prusa XL+, CORE One+ (Gen 2), and CORE One L+"

@@ -1,0 +1,105 @@
+id = "prusa-mini-plus"
+brand = "prusa"
+name = "Original Prusa MINI+"
+form = "product"
+motion = "bed-y"
+plate_format = "prusa-mini"
+stock_plate = "prusa-smooth-pei-sheet"
+
+[volume]
+height_mm = 180
+
+[volume.outline]
+polygon_mm = [[0, 0], [180, 0], [180, 180], [0, 180]]
+
+[limits]
+max_nozzle_c = 280
+max_bed_c = 100
+
+[tools]
+positions = 1
+
+[tools.stock.1]
+hotend = "prusa-mini-hotend"
+nozzle = "prusa-nozzle-v6-brass"
+
+[tools.stock.1.nozzle_variant]
+diameter_um = 400
+material = "brass"
+flow = "standard"
+filament_diameter_um = 1750
+
+[capabilities.filament-runout-sensor]
+availability = "optional"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "none"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.layer-height-range]
+value = "0.05-0.25"
+unit = "mm"
+
+[specs.dimensions]
+value = "380*330*380"
+unit = "mm"
+conditions = "Without spool holder & external PSU"
+
+[specs.weight]
+value = 4.5
+unit = "kg"
+
+[specs.gear-ratio]
+value = "3:1"
+conditions = "Bowden extruder"
+
+[specs.mainboard]
+value = "Custom 32-bit Buddy electronics with STM32"
+
+[specs.stepper-drivers]
+value = "Trinamic 2209"
+
+[specs.display]
+value = "2.8-inch graphic 65k color screen with G-Code preview"
+
+[specs.connectivity]
+value = "USB port, Ethernet RJ-45, optional ESP Wi-Fi module; Prusa Connect / Prusa Link"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
+read = "2026-12-31"
+
+[sources.quotes]
+form = "Original Prusa MINI+ Semi-assembled 3D Printer"
+motion = "Sensorless homing for X and Y axes"
+plate_format = "Print surface Removable magnetic steel sheets(*) with different surface finishes"
+stock_plate = "The package includes a Smooth PEI print sheet and filament sensor."
+volume = "Build Volume 180 x 180 x 180 mm | 7 x 7 x 7 in"
+"limits.max_nozzle_c" = "Max nozzle temperature 280 °C / 536 °F"
+"limits.max_bed_c" = "Max heatbed temperature 100 °C / 212 °F"
+tools = "Nozzle 0.4 mm default, wide range of other diameters/nozzles supported"
+"capabilities.filament-runout-sensor" = "Filament Sensor Optional upgrade"
+"capabilities.automatic-bed-leveling" = "SuperPINDA probe features a high-quality sensor for a fully automatic Mesh Bed Leveling process."
+"capabilities.power-loss-recovery" = "Power panic No"
+"specs.filament-diameter" = "Filament diameter 1.75 mm"
+"specs.layer-height-range" = "Layer height 0.05 – 0.25 mm"
+"specs.dimensions" = "Printer dimensions (without spool holder & external PSU) 4.5 kg 380×330×380 mm"
+"specs.weight" = "Printer dimensions (without spool holder & external PSU) 4.5 kg 380×330×380 mm"
+"specs.gear-ratio" = "Extruder Bowden system with 3:1 gearing"
+"specs.mainboard" = "Mainboard Custom 32-bit Buddy electronics with STM32"
+"specs.stepper-drivers" = "Stepper Drivers Trinamic 2209"
+"specs.display" = "LCD: 2.8'' graphic 65k color screen with G-Code preview"
+"specs.connectivity" = "Connectivity: USB port, RJ-45, Wi-Fi module (optional accessory); fully compatible with remote print management system Prusa Connect"

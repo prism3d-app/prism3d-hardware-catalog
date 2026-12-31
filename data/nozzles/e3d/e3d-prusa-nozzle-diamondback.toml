@@ -1,0 +1,69 @@
+id = "e3d-prusa-nozzle-diamondback"
+brand = "e3d"
+name = "Prusa Nozzle E3D DiamondBack"
+interface = "prusa-nextruder"
+abrasive_rated = true
+
+[[variants]]
+diameter_um = 400
+material = "pcd"
+flow = "standard"
+filament_diameter_um = 1750
+
+[[variants]]
+diameter_um = 600
+material = "pcd"
+flow = "standard"
+filament_diameter_um = 1750
+
+[[variants]]
+diameter_um = 800
+material = "pcd"
+flow = "standard"
+filament_diameter_um = 1750
+
+[limits]
+max_nozzle_c = 300
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2-indx]
+level = "not-compatible"
+
+[fit.prusa-mini-plus]
+level = "not-compatible"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-nozzle-e3d-diamondback-0-6-mm/"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-nozzle-e3d-diamondback-0-6-mm/"
+read = "2026-12-31"
+
+[sources.quotes]
+interface = "Compatible with Nextruder"
+abrasive_rated = "Ultimate abrasion resistance"
+variants = "Input diameter: 1.75mm; Available in 0.4, 0.6 and 0.8 mm; NOT high flow; Polycrystalline Diamond (PCD) tips"
+"limits.max_nozzle_c" = "Max temperature: 300°C"
+
+"fit.prusa-core-one-plus-gen2" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-core-one-l-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-xl-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-mk4s" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
+"fit.prusa-core-one-plus-gen2-indx" = "Not compatible with ... INDX (C1) INDX (C1L)"
+"fit.prusa-mini-plus" = "Not compatible with ... MINI+ ..."
+

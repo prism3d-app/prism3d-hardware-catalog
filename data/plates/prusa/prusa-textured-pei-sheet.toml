@@ -1,0 +1,141 @@
+id = "prusa-textured-pei-sheet"
+brand = "prusa"
+name = "Textured Powder-coated Print Sheet"
+
+[sides.a]
+surface = "textured-pei"
+label = "Textured PEI"
+
+[sides.a.guidance.petg]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.tpu]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.pla]
+suitability = "possible"
+adhesive = "none"
+
+[sides.a.guidance.abs]
+suitability = "possible"
+adhesive = "required"
+
+[sides.a.guidance.asa]
+suitability = "possible"
+adhesive = "required"
+
+[sides.a.guidance.pc]
+suitability = "possible"
+adhesive = "required"
+
+[sides.a.guidance.pa]
+suitability = "possible"
+adhesive = "required"
+
+[sides.b]
+surface = "textured-pei"
+label = "Textured PEI"
+
+[sides.b.guidance.petg]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.b.guidance.tpu]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.b.guidance.pla]
+suitability = "possible"
+adhesive = "none"
+
+[sides.b.guidance.abs]
+suitability = "possible"
+adhesive = "required"
+
+[sides.b.guidance.asa]
+suitability = "possible"
+adhesive = "required"
+
+[sides.b.guidance.pc]
+suitability = "possible"
+adhesive = "required"
+
+[sides.b.guidance.pa]
+suitability = "possible"
+adhesive = "required"
+
+[variants.mk52]
+name = "CORE One / MK4S / MK3 series"
+format = "prusa-mk52"
+
+[variants.mk52.fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[variants.mk52.fit.prusa-core-one-plus-gen2-indx]
+level = "drop-in"
+
+[variants.mk52.fit.prusa-mk4s]
+level = "drop-in"
+
+[variants.core-one-l]
+name = "CORE One L"
+format = "prusa-core-one-l"
+
+[variants.core-one-l.fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[variants.xl]
+name = "XL"
+format = "prusa-xl"
+
+[variants.xl.fit.prusa-xl-plus]
+level = "drop-in"
+
+[variants.mini]
+name = "MINI"
+format = "prusa-mini"
+
+[variants.mini.fit.prusa-mini-plus]
+level = "drop-in"
+
+[specs.cleaning]
+value = "~90% IPA or denatured alcohol when cold; never use acetone; avoid submerging in water"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/category/print-sheets/"
+
+[[sources]]
+grade = "quoted"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/textured-steel-sheet_196534"
+read = "2026-12-31"
+
+[sources.quotes]
+"sides.a.surface" = "The powder-coated sheet, also referred to as the textured sheet, has its surface covered with a special polymer (Ultem PEI)"
+"sides.a.label" = "Textured steel sheet"
+"sides.a.guidance.petg" = "Ideal for extensive printing of PETG, CPE, TPEE/TPU."
+"sides.a.guidance.tpu" = "No need for glue-stick with flexible filaments (TPU/TPEE)."
+"sides.a.guidance.pla" = "Small PLA prints may require a Brim."
+"sides.a.guidance.abs" = "Prints from ASA, ABS, Nylon, and PC Blend require the application of a glue stick (separation layer)."
+"sides.a.guidance.asa" = "Prints from ASA, ABS, Nylon, and PC Blend require the application of a glue stick (separation layer)."
+"sides.a.guidance.pc" = "Prints from ASA, ABS, Nylon, and PC Blend require the application of a glue stick (separation layer)."
+"sides.a.guidance.pa" = "Prints from ASA, ABS, Nylon, and PC Blend require the application of a glue stick (separation layer)."
+"sides.b" = "Double-sided! Both sides can be used interchangeably."
+"variants.mk52" = "CORE One; MK4/S, MK3.9/S, MK3.5/S, MK3/S/+, MK2.5/S"
+"variants.xl" = "XL"
+"variants.mini" = "MINI/+"
+"specs.cleaning" = "To be cleaned with ~90% IPA or denatured alcohol when cold. Never clean the sheet with acetone!"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/core-one-l-textured-powder-coated-print-sheet/"
+read = "2026-12-31"
+
+[sources.quotes]
+"variants.core-one-l" = "Double-sided textured PEI powder-coated spring steel sheet for Prusa CORE One L."
