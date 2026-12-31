@@ -20,6 +20,60 @@ filament_diameter = { value = 1.75, unit = "mm" }
 [limits]
 max_nozzle = { value = 500, unit = "degC" }
 
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 12, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 14, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.8, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 15, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 17, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 18, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.8, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 20, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 15, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 16, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.8, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 17, unit = "mm3/s" }
+
 [[sources]]
 grade = "official"
 kind = "page"
@@ -27,6 +81,7 @@ publisher = "e3d"
 url = "https://e3d-online.com/pages/revo-support-obxidian-500-nozzles"
 read = "2026-12-31"
 fields = [
+  "flow_rates",
   "interface",
   "variants",
   "limits.max_nozzle",

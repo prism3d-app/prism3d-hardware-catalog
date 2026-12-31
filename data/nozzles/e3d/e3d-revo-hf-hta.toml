@@ -41,6 +41,114 @@ max_nozzle = { value = 500, unit = "degC" }
 [specs]
 weight = { value = 8, unit = "g" }
 
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 16, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 23, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.4, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 25, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 22, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 28, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.6, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 28, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.8, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 28, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.8, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 34, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 0.8, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 33, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 1.0, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 35, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 1.0, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 38, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 1.0, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 41, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 1.2, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 37, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 1.2, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 42, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 1.2, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 46, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 1.4, unit = "mm" }
+type_id = "pla"
+temperature = { value = 220, unit = "degC" }
+rate = { value = 37, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 1.4, unit = "mm" }
+type_id = "petg"
+temperature = { value = 240, unit = "degC" }
+rate = { value = 44, unit = "mm3/s" }
+
+[[flow_rates]]
+diameter = { value = 1.4, unit = "mm" }
+type_id = "asa"
+temperature = { value = 260, unit = "degC" }
+rate = { value = 46, unit = "mm3/s" }
+
 [[sources]]
 grade = "official"
 kind = "page"
@@ -48,6 +156,7 @@ publisher = "e3d"
 url = "https://e3d-online.com/pages/revo-support-high-flow-hta-nozzles"
 read = "2026-12-31"
 fields = [
+  "flow_rates",
   "interface",
   "variants",
   "limits.max_nozzle",
