@@ -31,15 +31,10 @@ def _text(cell: str) -> str:
 
 def rows(pdf: bytes) -> list[Row]:
     """Each table row's label and value: its last two cells that hold anything."""
-    found: list[Row] = []
     with pdfplumber.open(io.BytesIO(pdf)) as document:
-        for page in document.pages:
-            for table in page.extract_tables():
-                for cells in table:
-                    filled = [_text(cell) for cell in cells if cell and cell.strip()]
-                    if len(filled) >= 2:
-                        found.append((filled[-2], filled[-1]))
-    return found
+        tables = [table for page in document.pages for table in page.extract_tables()]
+    filled = [[_text(cell) for cell in cells if cell and cell.strip()] for table in tables for cells in table]
+    return [(cells[-2], cells[-1]) for cells in filled if len(cells) >= 2]
 
 
 _NUMBER = r"(\d[\d,]*(?:\.\d+)?)"

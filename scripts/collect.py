@@ -46,19 +46,26 @@ def stated(entry: Entry) -> dict[str, Value]:
     return found
 
 
+def _addresses(entry: Entry) -> list[str]:
+    """The Bambu Lab sheets an entry is quoted from."""
+    return [
+        str(source["url"])
+        for source in entry.get("sources", [])
+        if source.get("kind") == "sheet" and source.get("publisher") == "bambu-lab"
+    ]
+
+
 def sheets(catalog: Catalog) -> Iterator[tuple[str, Entry, str]]:
     """Each entry with a Bambu Lab sheet of its own: its kind, the entry and the sheet's address.
     A material system quoted from a printer's sheet has none: the sheet's rows are the printer's."""
-    of_printers: set[str] = set()
-    for kind in READERS:
-        for entry in sorted(catalog.entries.get(kind, {}).values(), key=lambda entry: str(entry.get("id"))):
-            for source in entry.get("sources", []):
-                if source.get("kind") == "sheet" and source.get("publisher") == "bambu-lab":
-                    url = str(source["url"])
-                    if url not in of_printers:
-                        yield kind, entry, url
-                    if kind == "printers":
-                        of_printers.add(url)
+    cited = [
+        (kind, entry, url)
+        for kind in READERS
+        for entry in sorted(catalog.entries.get(kind, {}).values(), key=lambda entry: str(entry.get("id")))
+        for url in _addresses(entry)
+    ]
+    of_printers = {url for kind, _, url in cited if kind == "printers"}
+    return ((kind, entry, url) for kind, entry, url in cited if kind == "printers" or url not in of_printers)
 
 
 def compare(entry: Entry, read: dict[str, Read]) -> tuple[int, list[str], list[str], list[str]]:

@@ -4,7 +4,6 @@ from typing import Any
 
 import pytest
 
-from hardware_catalog import bambu_sheet
 from hardware_catalog.bambu_sheet import Read, Row
 from hardware_catalog.load import Catalog
 from scripts import collect as collecting
@@ -91,4 +90,3 @@ def test_the_command_reads_the_catalog_it_is_given(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(sys, "argv", ["collect"])
     monkeypatch.setattr(collecting, "load", lambda root: catalog())
     assert main() == 0
-    assert bambu_sheet.rows
