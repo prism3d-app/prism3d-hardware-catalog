@@ -138,18 +138,18 @@ class _References:
             if unit is not None and _table(spec).get("unit") != unit:
                 self.found.append(f"{where}.{name}: its unit is {unit!r}")
 
-    def fit(self, value: object) -> None:
+    def fit(self, value: object, where: str = "fit") -> None:
         """A part's fit names printers, and only variants and positions those printers have."""
         for printer, stated in _table(value).items():
-            self.entry("printers", printer, f"fit.{printer}")
+            self.entry("printers", printer, f"{where}.{printer}")
             target = self.catalog.entry("printers", printer) or {}
             for variant in _list(_table(stated).get("variants")):
                 if variant not in _table(target.get("variants")):
-                    self.found.append(f"fit.{printer}.variants: {printer!r} has no variant {variant!r}")
+                    self.found.append(f"{where}.{printer}.variants: {printer!r} has no variant {variant!r}")
             positions = _table(target.get("tools")).get("positions")
             for position in _list(_table(stated).get("positions")):
                 if isinstance(positions, int) and position > positions:
-                    self.found.append(f"fit.{printer}.positions: position {position} of {positions}")
+                    self.found.append(f"{where}.{printer}.positions: position {position} of {positions}")
 
     def shared(self, entry: Entry) -> None:
         self.term("brands", entry.get("brand"), "brand")
@@ -193,8 +193,9 @@ class _References:
         plate = body.get("stock_plate")
         self.entry("plates", plate, f"{prefix}stock_plate")
         stocked = self.catalog.entry("plates", plate)
-        if stocked is not None and "plate_format" in body and stocked.get("format") != body["plate_format"]:
-            self.found.append(f"{prefix}stock_plate: {plate!r} is of format {stocked.get('format')!r}")
+        if stocked is not None and "plate_format" in body and body["plate_format"] not in formats(stocked):
+            sold = ", ".join(sorted(map(repr, formats(stocked))))
+            self.found.append(f"{prefix}stock_plate: {plate!r} is of format {sold}")
 
 
 def _form(entry: Entry, check: _References) -> None:
@@ -241,8 +242,22 @@ def _nozzle(entry: Entry, check: _References) -> None:
     check.variants(entry.get("variants"), "variants")
 
 
+def formats(plate: Entry) -> set[object]:
+    """The formats a plate is sold in: its own, or each of its variants'."""
+    return {
+        plate.get("format"),
+        *(_table(variant).get("format") for variant in _table(plate.get("variants")).values()),
+    } - {None}
+
+
 def _plate(entry: Entry, check: _References) -> None:
+    if ("format" in entry) == ("variants" in entry):
+        check.found.append("format: a plate names its format, or the variants it is sold in, and not both")
     check.term("plate-formats", entry.get("format"), "format")
+    for name, variant in _table(entry.get("variants")).items():
+        check.term("plate-formats", _table(variant).get("format"), f"variants.{name}.format")
+        check.specs(_table(variant).get("specs"), f"variants.{name}.specs")
+        check.fit(_table(variant).get("fit"), f"variants.{name}.fit")
     for name, side in _table(entry.get("sides")).items():
         check.term("surfaces", _table(side).get("surface"), f"sides.{name}.surface")
 

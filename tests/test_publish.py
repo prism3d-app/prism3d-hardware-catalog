@@ -191,7 +191,7 @@ def test_the_command_publishes_and_says_what_it_wrote(
     main()
 
     count = len(tree(tmp_path / "out"))
-    assert capsys.readouterr().out == f"{VERSION}: 11 entries in {count} files\n"
+    assert capsys.readouterr().out == f"{VERSION}: 12 entries in {count} files\n"
 
 
 def test_the_command_publishes_the_working_directory(
@@ -202,7 +202,7 @@ def test_the_command_publishes_the_working_directory(
 
     main()
 
-    assert capsys.readouterr().out.startswith(f"{VERSION}: 11 entries")
+    assert capsys.readouterr().out.startswith(f"{VERSION}: 12 entries")
 
 
 def test_the_command_fails_on_a_refusal(catalog: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

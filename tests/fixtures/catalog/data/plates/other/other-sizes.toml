@@ -1,0 +1,34 @@
+# Synthetic: no maker sells this. One plate sold in two sizes, with the same surface in each.
+id = "other-sizes"
+brand = "other"
+name = "Other Plate"
+
+[sides.a]
+surface = "smooth-pei"
+
+[variants.200]
+name = "For the Example Two"
+format = "example-200"
+
+[variants.200.fit.example-two]
+level = "drop-in"
+
+[variants.350]
+name = "For 350 mm beds"
+format = "flex-350"
+
+[variants.350.specs.weight]
+value = 0.4
+unit = "kg"
+
+[variants.350.fit.open-cube]
+level = "drop-in"
+variants = ["350"]
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "other"
+url = "https://example.com/other/plate"
+read = "2026-12-30"
+fields = ["sides", "variants"]

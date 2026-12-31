@@ -18,3 +18,8 @@ description = "A PEI film."
 name = "Satin PEI"
 chemistry = "PEI"
 finish = "satin"
+
+[terms.smooth-coated]
+name = "Smooth coating"
+finish = "smooth"
+description = "A smooth coating whose maker does not say what it is made of."

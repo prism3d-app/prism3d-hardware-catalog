@@ -95,3 +95,6 @@ name = "Power input"
 
 [terms.flame-retardant-grade]
 name = "Flame retardant grade"
+
+[terms.cleaning]
+name = "What its maker says to clean it with"

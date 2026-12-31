@@ -1,0 +1,113 @@
+id = "biqu-cryogrip-pro-glacier"
+brand = "biqu"
+name = "CryoGrip Pro Glacier"
+
+[sides.a]
+surface = "smooth-coated"
+label = "Glacier"
+
+[sides.a.guidance.pla]
+suitability = "recommended"
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 55
+
+[sides.a.guidance.pla-cf]
+suitability = "recommended"
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 55
+
+[sides.a.guidance.petg]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.abs]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.tpu]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.pva]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.pa]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.pa-cf]
+suitability = "recommended"
+adhesive = "none"
+
+[variants.256]
+name = "P1P/P1S/P2S/X1C/X1E/A1/X2D"
+format = "bambu-256"
+
+[variants.256.fit.bambu-p2s]
+level = "drop-in"
+
+[variants.h2d]
+name = "H2D"
+format = "bambu-h2d"
+
+[variants.h2d.fit.bambu-h2d]
+level = "drop-in"
+
+[variants.h2c]
+name = "H2C/A2L"
+format = "bambu-h2c"
+
+[variants.h2c.fit.bambu-h2c]
+level = "drop-in"
+
+[specs.cleaning]
+value = "Water and soap, or alcohol"
+
+# The filament compatibility chart.
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "biqu"
+url = "https://cdn.shopify.com/s/files/1/1619/4791/files/CryoGrip_Pro_Frostbite_EN_10__20260522.jpg?v=1782476197"
+read = "2026-12-30"
+note = "An image on the product page, https://biqu.equipment/products/biqu-panda-buildplate-cryogrip-pro. GSI is its grip strength index, from 1 to 10; NAR is no adhesive required; FMRT is the filament maker's recommended heatbed temperature, so no range is recorded for it. PETG's range is left out: this chart gives 55-75°C and the comparison table 60-70°C."
+
+[sources.quotes]
+"sides.a.guidance.pla" = "PLA/CF Pro Glacier HT 45-55°C GSI 8 AAR NAR"
+"sides.a.guidance.pla-cf" = "PLA/CF Pro Glacier HT 45-55°C GSI 8 AAR NAR"
+"sides.a.guidance.petg" = "PETG/CF Pro Glacier GSI 8 AAR NAR"
+"sides.a.guidance.abs" = "ABS/CF Pro Glacier HT FMRT GSI 8 AAR NAR"
+"sides.a.guidance.tpu" = "TPU Pro Glacier HT FMRT GSI 10 AAR NAR"
+"sides.a.guidance.pva" = "PVA Pro Glacier HT FMRT GSI 8 AAR NAR"
+"sides.a.guidance.pa" = "Nylon/CF Pro Glacier HT FMRT GSI 9 AAR NAR"
+"sides.a.guidance.pa-cf" = "Nylon/CF Pro Glacier HT FMRT GSI 9 AAR NAR"
+
+# The table comparing Frostbite and Glacier.
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "biqu"
+url = "https://cdn.shopify.com/s/files/1/1619/4791/files/CryoGrip_Pro_Frostbite_EN_2__20260522.png?v=1782475912"
+read = "2026-12-30"
+
+[sources.quotes]
+"sides.a.surface" = "Surface Finishes Smooth Texture"
+"sides.a.label" = "Model Glacier"
+"specs.cleaning" = "Cleaning Methods Water and Soap Alcohol"
+
+# The table of compatible models.
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "biqu"
+url = "https://cdn.shopify.com/s/files/1/1619/4791/files/CryoGrip_Pro_Glacier_EN_12__20260609.jpg?v=1782475713"
+read = "2026-12-30"
+note = "It lists ten more sizes, for printers the catalog does not hold yet."
+
+[sources.quotes]
+"variants.256" = "For Bambu Lab P1P/P1S/P2S/X1C/X1E/A1/X2D 256 x 256 mm"
+"variants.h2d" = "For Bambu Lab H2D 325 x 350 mm"
+"variants.h2c" = "For Bambu Lab H2C/A2L 320 x 330 mm"

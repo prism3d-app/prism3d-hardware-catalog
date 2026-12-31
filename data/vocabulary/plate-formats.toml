@@ -1,0 +1,22 @@
+# The plate a bed takes: its printable size and how it is held. Printers and plates meet through a
+# term here, not a list of pairs. Add a term before an entry uses it; size alone does not make two
+# beds one format.
+vocabulary = "plate-formats"
+
+[terms.bambu-256]
+name = "Bambu Lab 256 mm"
+width_mm = 256
+depth_mm = 256
+description = "The plate of the Bambu Lab P1P, P1S, P2S, X1C, X1E and A1."
+
+[terms.bambu-h2d]
+name = "Bambu Lab H2D"
+width_mm = 350
+depth_mm = 325
+description = "A plate maker gives its print area as 325 x 350 mm; Bambu Lab gives the H2D's width as 350 mm."
+
+[terms.bambu-h2c]
+name = "Bambu Lab H2C"
+width_mm = 330
+depth_mm = 320
+description = "A plate maker gives its print area as 320 x 330 mm; Bambu Lab gives the H2C's width as 330 mm."

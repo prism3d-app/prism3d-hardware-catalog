@@ -13,6 +13,7 @@ DESIGN = "data/printers/opendesign/open-cube.toml"
 KIT = "data/printers/other/other-cube-kit.toml"
 HOTEND = "data/hotends/other/other-hotend.toml"
 PLATE = "data/plates/example/example-textured.toml"
+SIZES = "data/plates/other/other-sizes.toml"
 FEEDER = "data/material-systems/example/example-feeder.toml"
 HEATER = "data/add-ons/other/other-heater.toml"
 
@@ -98,6 +99,28 @@ def test_a_value_takes_its_best_sources_grade() -> None:
         (HOTEND, 'nozzle_interface = "v6"', 'nozzle_interface = "mk8"', "'mk8' is not in the nozzle-interfaces"),
         (PLATE, 'surface = "smooth-pei"', 'surface = "glass"', "sides.b.surface: 'glass' is not in the surfaces"),
         (PLATE, "[sides.b]", "[sides.c]", "sides: 'c' is not one of ['a', 'b']"),
+        (PLATE, 'format = "example-200"\n', "", "format: a plate names its format, or the variants it is sold in"),
+        (
+            SIZES,
+            'name = "Other Plate"',
+            'name = "Other Plate"\nformat = "flex-350"',
+            "or the variants it is sold in, and not",
+        ),
+        (SIZES, 'format = "flex-350"', 'format = "round"', "variants.350.format: 'round' is not in the plate-formats"),
+        (SIZES, 'unit = "kg"', 'unit = "lb"', "variants.350.specs.weight: its unit is 'kg'"),
+        (
+            SIZES,
+            "[variants.200.fit.example-two]",
+            "[variants.200.fit.a-printer]",
+            "variants.200.fit.a-printer: no entry",
+        ),
+        (SIZES, 'variants = ["350"]', 'variants = ["500"]', "variants.350.fit.open-cube.variants: 'open-cube' has no"),
+        (
+            PRINTER,
+            'plate_format = "example-200"\nstock_plate = "example-textured"',
+            'plate_format = "round"\nstock_plate = "other-sizes"',
+            "stock_plate: 'other-sizes' is of format 'example-200', 'flex-350'",
+        ),
         (FEEDER, 'form = "product"', 'form = "design"', "license: a design names its license"),
         (FEEDER, 'publisher = "example"', 'publisher = "someone"', "sources.publisher: 'someone' is not in the brands"),
         (HEATER, 'id = "other-enclosure" }', 'id = "a-tent" }', "requires: no entry 'a-tent' in add-ons"),
@@ -120,7 +143,7 @@ def test_an_id_names_one_entry_even_one_it_had_before(catalog: Path) -> None:
     )
     assert found == []
     other = catalog / "data/plates/other"
-    other.mkdir()
+    other.mkdir(exist_ok=True)
     (other / "old-plate.toml").write_text(
         (catalog / PLATE)
         .read_text()
@@ -138,7 +161,7 @@ def test_the_command_fails_on_a_problem(
     with pytest.raises(SystemExit) as passed:
         main()
     assert passed.value.code == 0
-    assert "11 entries, 12 vocabularies, 0 problems" in capsys.readouterr().out
+    assert "12 entries, 12 vocabularies, 0 problems" in capsys.readouterr().out
     change(catalog, PRINTER, 'motion = "corexy"\n', 'motion = "scara"\n')
     with pytest.raises(SystemExit) as failed:
         main()
