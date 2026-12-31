@@ -2,6 +2,9 @@ id = "biqu-pyrogrip"
 brand = "biqu"
 name = "PyroGrip"
 
+[specs.cleaning]
+value = "Mild neutral detergent and warm water, not acetone"
+
 [sides.a]
 surface = "textured-pei"
 
@@ -205,14 +208,15 @@ note = "It names one surface for both sides."
 "sides.b.surface" = "BIQU Pyrogrip Build Plate 346MM x 355MM Spring Steel Sheet Double-Sided Textured PEI Grid for Bambu Lab H3C/H2D/H2S/H2C/A2L Printers"
 "fit.bambu-a2l" = "BIQU Pyrogrip Build Plate 346MM x 355MM Spring Steel Sheet Double-Sided Textured PEI Grid for Bambu Lab H3C/H2D/H2S/H2C/A2L Printers"
 
-# The page's specification chart, an image: its table of sizes and its printing guide.
+# The specification chart: the table of sizes and the printing guide.
 [[sources]]
 grade = "quoted"
 kind = "store"
 publisher = "biqu"
-url = "https://biqu.equipment/products/biqu-pyrogrip-build-plate"
+url = "https://cdn.shopify.com/s/files/1/1619/4791/files/3010200073-PyroGrip_Build_Plate_EN_11__20261218.jpg?v=1798092358"
+sha256 = "764e401ad8e8379232cd7697aa96d8263a8a447f60bdbbadbf9878a281863af1"
 read = "2026-12-31"
-note = "Read from a chart image a person supplied. The guide's glass cover column is not held."
+note = "An image. The guide's glass cover column is not held."
 
 [sources.quotes]
 "variants.h2d" = "For Bambu Lab H2D, H2S 350 x 325 mm"
@@ -243,3 +247,29 @@ note = "Read from a chart image a person supplied. The guide's glass cover colum
 "sides.b.guidance.pc-cf" = "PC / PC-CF 90–110℃ Yes"
 "sides.b.guidance.pa" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
 "sides.b.guidance.pa-cf" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
+
+# The banner's feature list.
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "biqu"
+url = "https://cdn.shopify.com/s/files/1/1619/4791/files/1-BIQU_PyroGrip_heat-activated_adhesion_warp-free_build_plate.jpg?v=1774920601"
+sha256 = "aa1f4da965fecc41d180eb38b9750b6580d980288d244b6c42cfb9a58e724a6c"
+read = "2026-12-31"
+note = "An image."
+
+[sources.quotes]
+"sides.b" = "Double-Sided Printing"
+
+# The notes under what is in the box.
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "biqu"
+url = "https://cdn.shopify.com/s/files/1/1619/4791/files/3010200073-PyroGrip-Build-Plate-_EN-_12.jpg?v=1798092370"
+sha256 = "ea84814456ae673255c1626acf5eacd1d6a63cc93412ca61eedc6f3e31d5677a"
+read = "2026-12-31"
+note = "An image."
+
+[sources.quotes]
+"specs.cleaning" = "mild neutral detergent and warm water. Do not use acetone"
