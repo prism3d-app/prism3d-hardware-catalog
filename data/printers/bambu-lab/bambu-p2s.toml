@@ -1,0 +1,109 @@
+id = "bambu-p2s"
+brand = "bambu-lab"
+name = "P2S"
+form = "product"
+
+[volume]
+height_mm = 256
+
+[volume.outline]
+polygon_mm = [[0, 0], [256, 0], [256, 256], [0, 256]]
+
+[limits]
+max_nozzle_c = 300
+max_bed_c = 110
+max_speed_mm_s = 1000
+max_acceleration_mm_s2 = 20000
+max_flow_mm3_s = 40
+
+[capabilities.air-filter]
+availability = "stock"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.auxiliary-fan]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.door-sensor]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[specs.supported-nozzle-diameters]
+value = "0.2, 0.4, 0.6, 0.8"
+unit = "mm"
+
+[specs.nozzle-material]
+value = "Hardened Steel"
+
+[specs.extruder-gear-material]
+value = "Hardened Steel"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.included-build-plate]
+value = "Textured PEI Plate"
+
+[specs.supported-build-plates]
+value = "Textured PEI plate, Smooth PEI Plate, Cool Plate SuperTack"
+
+[specs.dimensions]
+value = "392*406*478"
+unit = "mm"
+
+[specs.weight]
+value = 14.9
+unit = "kg"
+
+[specs.max-power]
+value = 1200
+unit = "W"
+conditions = "at 220 V; 1000 W at 110 V"
+
+[[sources]]
+grade = "quoted"
+kind = "sheet"
+publisher = "bambu-lab"
+url = "https://store.bblcdn.com/s7/default/33f61f1f1eea42ab8e6605e97b30a379/P2S_spec.pdf"
+sha256 = "b29050f072b00599dc7ca75d530983ba9c692fdf60c898d40854fd1781fe977d"
+read = "2026-12-30"
+
+[sources.quotes]
+form = "P2S Spec Sheet"
+volume = "Build Volume (W*D*H) 256*256*256 mm³"
+"limits.max_nozzle_c" = "Max Nozzle Temperature 300 °C"
+"limits.max_bed_c" = "Max Heatbed Temperature 110 °C"
+"limits.max_speed_mm_s" = "Max Speed of Toolhead 1000 mm/s"
+"limits.max_acceleration_mm_s2" = "Max Acceleration of Toolhead 20,000 mm/s²"
+"limits.max_flow_mm3_s" = "Max Flow for Hotend (Standard Flow Hotend) 40 mm³/s"
+"capabilities.air-filter" = "Activated Carbon Filter Type Granulated Coconut Shell"
+"capabilities.part-cooling-fan" = "Part Cooling Fan Closed Loop Control"
+"capabilities.auxiliary-fan" = "Auxiliary Part Cooling Fan Closed Loop Control"
+"capabilities.camera" = "Camera Built-in; 1920*1080; 30 fps HD"
+"capabilities.door-sensor" = "Door Sensor Supported"
+"capabilities.filament-runout-sensor" = "Filament Run Out Sensor Supported"
+"capabilities.power-loss-recovery" = "Power Loss Recovery Supported"
+"specs.supported-nozzle-diameters" = "Supported Nozzle Diameter 0.2 mm, 0.4 mm, 0.6 mm, 0.8 mm"
+"specs.nozzle-material" = "Nozzle Hardened Steel"
+"specs.extruder-gear-material" = "Extruder Gear Hardened Steel"
+"specs.included-nozzle-diameter" = "Included Nozzle Diameter 0.4 mm"
+"specs.filament-diameter" = "Filament Diameter 1.75 mm"
+"specs.included-build-plate" = "Included Build Plate Type Textured PEI Plate"
+"specs.supported-build-plates" = "Supported Build Plate Type Textured PEI plate, Smooth PEI Plate, Cool Plate SuperTack"
+"specs.dimensions" = "Physical Dimensions 392*406*478 mm³"
+"specs.weight" = "Net Weight 14.9 kg"
+"specs.max-power" = "Max Power 1200 W@220 V / 1000 W@110 V"
