@@ -94,4 +94,4 @@ def test_the_command_reads_the_catalog_it_is_given(monkeypatch: pytest.MonkeyPat
 
 
 def test_an_entrys_tool_positions_are_compared() -> None:
-    assert collect.stated({"tools": {"positions": 2}}) == {"tools.positions": 2.0}
+    assert stated({"tools": {"positions": 2}}) == {"tools.positions": 2.0}
