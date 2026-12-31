@@ -7,15 +7,17 @@ names a printer or part and links the maker's own documentation for it.
 - `main` is protected. Land changes by pull request from a branch off `origin/main`. The `check` and
   attribution checks must pass, and review threads be resolved.
 - Do not credit an agent in a commit message or pull request description.
-- Give a source for every value, and its grade: a maker's page (`linked`), the maker's own words
-  (`quoted`), or what you measured or built yourself (`community`). A maker's document outranks a
-  slicer profile. Do not copy presets, textures, bed models, images or a maker's prose.
+- State a number once, with its unit, as its source does: `{ value = 52, unit = "g" }`.
+- Give a source for every value: the fields it supports, and its grade: the maker's own document
+  (`official`), another publisher's (`third-party`), or what you measured or built yourself
+  (`user-reported`). A maker's document outranks a slicer profile. Do not copy a source's wording,
+  presets, textures, bed models or images.
 - Leave out what you cannot source. A missing value is unknown, not a guess from a similar model.
-- A quote is the source's own words, unbroken, and states the value it is given for.
+- Check that each document a source names states the values it is given for.
 - [site-terms.toml](site-terms.toml) records what each site's terms say. A `refused` site is never read
-  by a script or tool. You may type facts from it in by hand as `linked` sources: the value and the
-  address, with no quotes, prose or images. Our position is that bare facts, measurements and
-  dimensions are not protected; it is not the maker's permission.
+  by a script or tool. You may type facts from it in by hand: the value and the address, with no
+  wording or images. Our position is that bare facts, measurements and dimensions are not protected;
+  it is not the maker's permission.
 - Say in the pull request how you gathered each value. The
   [template](.github/PULL_REQUEST_TEMPLATE.md) asks.
 - A change to the published schema, artifact identity or provenance contract follows the

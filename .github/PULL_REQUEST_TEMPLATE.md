@@ -15,7 +15,7 @@ How the values were gathered (tick all that apply):
 - [ ] I read the maker's pages or documents and typed the values in myself
 - [ ] I ran this repository's scripts (say which):
 - [ ] I used another script or an AI tool to fetch or extract them (say which, and whether it fetched from the site):
-- [ ] I measured or built it myself (graded `community`)
+- [ ] I measured or built it myself (graded `user-reported`)
 
 ## Sources
 
@@ -27,9 +27,9 @@ How the values were gathered (tick all that apply):
 
 ## Terms and accuracy
 
-- [ ] From a `refused` site I typed facts in by hand, as `linked` sources with no quotes, or the maker gave permission (say where that is recorded)
+- [ ] From a `refused` site I typed facts in by hand, or the maker gave permission (say where that is recorded)
 - [ ] Nothing was read by a script or tool from a `refused` site, or from a path its robots.txt disallows
-- [ ] Each quote is the source's own words, unbroken (no `...` and nothing joined), and states the value it is given for
+- [ ] Each document a source names states the values it is given for, and the grade says who publishes it
 - [ ] No value is inferred, worked out or taken from a similar model
-- [ ] I added no presets, profiles, textures, bed models, images or makers' prose beyond the short quotes
+- [ ] I added no presets, profiles, textures, bed models, images or makers' wording
 - [ ] I may contribute this under the [MIT License](../blob/main/LICENSE)
