@@ -42,41 +42,28 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/prusa-nozzle-brass-cht-0-4-mm/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-nozzle-brass-cht-0-4-mm/"
 read = "2026-12-31"
 
-[sources.quotes]
-interface = "This all-metal high-precision high-flow nozzle with a CHT (Core Heating Technology) for the Nextruder combines both nozzle and heatbreak."
-"variants" = "Prusa Nozzle brass CHT - 0.4 mm"
-
-"fit.prusa-core-one-plus-gen2" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
-"fit.prusa-core-one-l-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
-"fit.prusa-xl-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
-"fit.prusa-mk4s" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
-"fit.prusa-core-one-plus-gen2-indx" = "Not compatible with ... INDX (C1) INDX (C1L)"
-"fit.prusa-mini-plus" = "Not compatible with ... MINI+ ..."
-
+fields = ["interface", "variants", "fit.prusa-core-one-plus-gen2", "fit.prusa-core-one-l-plus", "fit.prusa-xl-plus", "fit.prusa-mk4s", "fit.prusa-core-one-plus-gen2-indx", "fit.prusa-mini-plus"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-nozzle-brass-cht-0-6-mm/"
 read = "2026-12-31"
 
-[sources.quotes]
-"variants" = "Prusa Nozzle brass CHT - 0.6 mm"
+fields = ["variants"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993"
 read = "2026-12-31"
 
-[sources.quotes]
-abrasive_rated = "However, when using abrasive filaments, the brass nozzle tends to wear too quickly, so abrasion-resistant nozzles are available."
-"specs.internal-channels" = "Prusa Nozzle CHT® nozzles split the filament into 3 thinner strands"
+fields = ["abrasive_rated", "specs.internal-channels"]

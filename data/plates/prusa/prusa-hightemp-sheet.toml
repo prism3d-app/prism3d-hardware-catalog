@@ -64,21 +64,10 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/hightemp-print-sheet/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/hightemp-print-sheet/"
 read = "2026-12-31"
 
-[sources.quotes]
-"sides.a.surface" = "HighTemp Powder-coated Print Sheet; Rough texture"
-"sides.a.label" = "HighTemp Powder-coated Print Sheet"
-"sides.a.guidance.pps-cf" = "Material compatibility (CORE One series 3D printers with HT Hotend) PPS Carbon Fiber, PPS Glass Fiber, PEKK Carbon Fiber, PES, PSU"
-"sides.a.guidance.pps-gf" = "Material compatibility (CORE One series 3D printers with HT Hotend) PPS Carbon Fiber, PPS Glass Fiber, PEKK Carbon Fiber, PES, PSU"
-"sides.a.guidance.pekk-cf" = "Material compatibility (CORE One series 3D printers with HT Hotend) PPS Carbon Fiber, PPS Glass Fiber, PEKK Carbon Fiber, PES, PSU"
-"sides.a.guidance.pla" = "Unsuitable for low-temperature materials, such as PLA and PETG"
-"sides.a.guidance.petg" = "Unsuitable for low-temperature materials, such as PLA and PETG"
-"sides.b" = "Double-sided HighTemp spring steel sheet"
-"variants.mk52" = "Dimensions 254 × 241 mm (CORE One) / 305 × 310 mm (CORE One L)"
-"variants.core-one-l" = "Dimensions 254 × 241 mm (CORE One) / 305 × 310 mm (CORE One L)"
-"specs.cleaning" = "Never clean the HighTemp print sheet with IPA, acetone, or any other alcohol-based solvents! Clean the print surface with dish soap and water before every printing."
+fields = ["sides.a.surface", "sides.a.label", "sides.a.guidance.pps-cf", "sides.a.guidance.pps-gf", "sides.a.guidance.pekk-cf", "sides.a.guidance.pla", "sides.a.guidance.petg", "sides.b", "variants.mk52", "variants.core-one-l", "specs.cleaning"]

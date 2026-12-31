@@ -3,22 +3,20 @@ brand = "prusa"
 name = "Original Prusa MMU3"
 form = "product"
 slots = 5
-filament_diameters_um = [1750]
 
 [fit.prusa-mk4s]
 level = "drop-in"
 max_units = 1
-condition = "Dedicated MMU3 for MK4S/MK3.9S kit or assembled unit; standard 0.4 mm brass nozzle recommended over CHT/HF."
 
 [fit.prusa-core-one-plus-gen2]
 level = "drop-in"
 max_units = 1
-condition = "Available as MMU3 Enclosed (modified top cover) or MMU3 Lite (open top); requires firmware 6.5.3+ (printer) and 3.0.4+ (MMU3) for 2026 speed boost."
+condition = "Requires firmware 6.5.3 (printer) and 3.0.4 (MMU3) for 2026 speed improvements."
 
 [fit.prusa-core-one-l-plus]
 level = "printed-part"
 max_units = 1
-condition = "No official retail version for CORE One L; supported as a community mod using CORE One MMU3."
+condition = "Compatible as a community mod."
 
 [fit.prusa-mini-plus]
 level = "not-compatible"
@@ -29,53 +27,43 @@ availability = "stock"
 [specs.swap-time]
 value = 42
 unit = "s"
-conditions = "Average ~42 s per filament swap with March 2026 firmware update (35-45 s range)"
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-mmu3-assembled-unit-for-mk4s-mk3-9s/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-mmu3-lite-for-core-one-full-kit/"
 read = "2026-12-31"
 
-[sources.quotes]
-form = "The Original Prusa MMU3 is our fast, efficient, and easy-to-use solution for printing with up to five filaments at the same time"
-slots = "5 Colors at once In a single print job, with one nozzle"
-"fit.prusa-core-one-plus-gen2" = "The MMU3 Enclosed is designed specifically for the Original Prusa CORE One and Prusa CORE One+. To take advantage of the 2026 speed improvements, you need firmware 6.5.3 (printer) and 3.0.4 (MMU3)"
-"capabilities.filament-runout-sensor" = "detect and resolve many issues automatically - filament runouts, loading errors, and sensor faults"
-"specs.swap-time" = "~42 sec Per filament swap"
+fields = ["form", "slots", "fit.prusa-core-one-plus-gen2", "capabilities.filament-runout-sensor", "specs.swap-time"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-mmu3-assembled-unit-for-mk4s-mk3-9s/"
 read = "2026-12-31"
 
-[sources.quotes]
-filament_diameters_um = "Prusa Nozzle brass 0.4mm"
-"fit.prusa-mk4s" = "As an add-on for the Original Prusa MK3.9/S and MK4/S, it enables automatic switching between loaded materials."
+fields = ["fit.prusa-mk4s"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/mmu3-compatibility_470808"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.prusa-core-one-l-plus" = "Prusa CORE One L: MMU3 unit Compatible as a Community mod."
+fields = ["fit.prusa-core-one-l-plus"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.prusa-mini-plus" = "MMU3 support: No"
+fields = ["fit.prusa-mini-plus"]
