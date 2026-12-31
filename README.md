@@ -76,17 +76,30 @@ The tests use a [made-up catalog](tests/fixtures/catalog/data) with an entry of 
 A tag `catalog-<version>` on `main` publishes that revision to GHCR as
 `ghcr.io/prism3d-app/hardware-catalog:<version>`, an OCI artifact of type
 `application/vnd.prism3d.hardware-catalog.v1`. A release is refused while anything in the catalog
-is wrong. It holds:
+is wrong. It has the shape of the
+[Filament catalog](https://github.com/prism3d-app/prism3d-filament-catalog)'s releases, so a reader
+fetches and checks both the same way:
 
-- `manifest.json`: the version, the revision, each kind's file, schema and count, and every file's
-  size and SHA-256.
-- `<kind>.json` for each kind, such as `printers.json`: its entries by id, each with the `grades`
-  its sources give every value.
-- `vocabularies.json`, `schema/`, `credits.json` (every source a value rests on) and `LICENSE`.
+- `catalog.sqlite.gz`: a plain SQLite file with exactly the schema in
+  [catalog.sqlite.sql](src/hardware_catalog/catalog.sqlite.sql). A reader takes that schema exactly, so
+  a change to it goes with a change to its readers and a new artifact type.
+- `manifest.json`: the version, the revision, the license, each maker's credit, how many entries of
+  each kind, and each file's SHA-256.
+
+| Table | Holds |
+| --- | --- |
+| `hardware` | every entry: its id, kind, brand and name, the whole entry as JSON in `entry`, following its kind's schema, and the grade of each value in `grades` |
+| `hardware_aliases` | each id an entry had before, and the entry it now finds |
+| `hardware_fit` | each printer a part's maker says it fits, for the part or for one size of it |
+| `hardware_guidance` | a maker's advice per material, for a plate's side or a material system; `type_id` is a type of the Filament catalog |
+| `hardware_terms` | the vocabularies' terms |
+
+Every table's name starts with `hardware`, so one connection can open this file beside the Filament
+catalog's. An id names one entry in the whole catalog, whatever its kind.
 
 Each day, [release.yml](.github/workflows/release.yml) tags `main` with the next
 `catalog-<year>.<month>.<release>` when its entries, vocabularies or schemas differ from the last
-release's. It stops when the published format changed, which is released by hand with its readers.
+release's. It stops when the published format changed (those tables, the artifact type or a schema's version), which is released by hand with its readers.
 It pushes the tag as a GitHub App, since a tag pushed with a workflow's own token starts no
 workflow: set the variable `RELEASE_APP_CLIENT_ID` and the secret `RELEASE_APP_PRIVATE_KEY` for an
 App installed on this repository with write access to its contents.

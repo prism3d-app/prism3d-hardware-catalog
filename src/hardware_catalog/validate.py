@@ -322,8 +322,9 @@ def validate(root: Path) -> list[Problem]:
     """Everything wrong with the catalog under ``root``, in file order."""
     catalog = load(root)
     problems = [*catalog.problems, *_vocabulary_problems(catalog)]
+    # An id names one entry in the whole catalog, whatever its kind: a release keys every entry by it.
+    first: dict[str, Path] = {}
     for kind, entries in catalog.entries.items():
-        first: dict[str, Path] = {}
         for path, entry in entries.items():
             problems += [Problem(path, message) for message in _entry_problems(kind, path, entry, catalog)]
             for identity in [str(entry.get("id")), *map(str, _list(entry.get("moved_from")))]:
