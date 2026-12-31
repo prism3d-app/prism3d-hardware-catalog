@@ -102,6 +102,10 @@ format = "snapmaker-u1"
 [variants.u1.fit.snapmaker-u1]
 level = "drop-in"
 
+[variants.voron-300]
+name = "VORON Trident 300 and 2.4 (300) - 305 x 305"
+format = "voron-300"
+
 [[sources]]
 grade = "official"
 kind = "store"
@@ -187,4 +191,14 @@ url = "https://www.whambamsystems.com/products/flexi-plate-with-textured-ultem-p
 read = "2026-12-31"
 fields = [
   "variants.u1",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "wham-bam"
+url = "https://www.whambamsystems.com/products/powder-painted-pei-flexi-plate-305-x-305-voron-2-4-300-and-voron-trident-300_"
+read = "2026-12-31"
+fields = [
+  "variants.voron-300",
 ]

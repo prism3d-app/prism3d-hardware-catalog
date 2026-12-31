@@ -86,3 +86,36 @@ name = "Snapmaker 2.0 A350"
 width = { value = 334, unit = "mm" }
 depth = { value = 364, unit = "mm" }
 description = "Print sheet format for the Snapmaker 2.0 A350T/F350/A350 (334 x 364 x 1.5 mm sheet)."
+
+[terms.creality-k2]
+name = "Creality K2"
+
+[terms.creality-k2-pro]
+name = "Creality K2 Pro"
+
+[terms.creality-k2-plus]
+name = "Creality K2 Plus"
+
+[terms.creality-k1c]
+name = "Creality K1C"
+
+[terms.qidi-q2]
+name = "QIDI Q2 and Q2C"
+
+[terms.qidi-plus4]
+name = "QIDI Plus4"
+
+[terms.qidi-max4]
+name = "QIDI Max4"
+
+[terms.voron-0]
+name = "Voron 0"
+
+[terms.voron-250]
+name = "Voron 250"
+
+[terms.voron-300]
+name = "Voron 300"
+
+[terms.voron-350]
+name = "Voron 350"

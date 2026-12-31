@@ -86,6 +86,39 @@ level = "drop-in"
 [variants.h2c.fit.bambu-a2l]
 level = "drop-in"
 
+[variants.k2-plus]
+name = "370mm (K2 Plus)"
+format = "creality-k2-plus"
+
+[variants.plus4]
+name = "300mm (Plus4)"
+format = "qidi-plus4"
+
+[variants.max4]
+name = "390mm (Max4)"
+format = "qidi-max4"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-cfx-carbon-fiber-build-plate-for-creality-printers"
+read = "2026-12-31"
+fields = [
+  "variants.k2-plus",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-cfx-carbon-fiber-build-plate-for-qidi-printers"
+read = "2026-12-31"
+fields = [
+  "variants.plus4",
+  "variants.max4",
+]
+
 [[sources]]
 grade = "official"
 kind = "store"

@@ -70,6 +70,143 @@ level = "drop-in"
 [variants.h2c.fit.bambu-a2l]
 level = "drop-in"
 
+[variants.k2-plus]
+name = "370mm (K2 Plus)"
+format = "creality-k2-plus"
+
+[variants.k2]
+name = "260mm (K2)"
+format = "creality-k2"
+
+[variants.k2-pro]
+name = "300mm (K2 Pro)"
+format = "creality-k2-pro"
+
+[variants.k1c]
+name = "235mm (K1C)"
+format = "creality-k1c"
+
+[variants.plus4]
+name = "300mm (Plus4)"
+format = "qidi-plus4"
+
+[variants.q2]
+name = "270mm (Q2/Q2C)"
+format = "qidi-q2"
+
+[variants.q2.fit.qidi-q2]
+level = "drop-in"
+
+[variants.q2.fit.qidi-q2c]
+level = "drop-in"
+
+[variants.max4]
+name = "390mm (Max4)"
+format = "qidi-max4"
+
+[variants.prusa-xl]
+name = "360mm (XL)"
+format = "prusa-xl"
+
+[variants.prusa-mk]
+name = "250x210mm (MK2.5 - MK4)"
+format = "prusa-mk52"
+
+[variants.prusa-mini]
+name = "180mm (Mini/+)"
+format = "prusa-mini"
+
+[variants.prusa-mini.fit.prusa-mini-plus]
+level = "drop-in"
+
+[variants.core-one-l]
+name = "300mm (Core ONE L)"
+format = "prusa-core-one-l"
+
+[variants.voron-0]
+name = "Voron 0 (120mm)"
+format = "voron-0"
+
+[variants.voron-250]
+name = "Voron 250mm"
+format = "voron-250"
+
+[variants.voron-300]
+name = "Voron 300mm"
+format = "voron-300"
+
+[variants.voron-350]
+name = "Voron 350mm"
+format = "voron-350"
+
+[variants.u1]
+name = "270mm (U1)"
+format = "snapmaker-u1"
+
+[variants.u1.fit.snapmaker-u1]
+level = "drop-in"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-g10-garolite-build-plate-for-creality-printers"
+read = "2026-12-31"
+fields = [
+  "variants.k2-plus",
+  "variants.k2",
+  "variants.k2-pro",
+  "variants.k1c",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-g10-garolite-build-plate-for-qidi-printers"
+read = "2026-12-31"
+fields = [
+  "variants.plus4",
+  "variants.q2",
+  "variants.max4",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-g10-garolite-build-plate-for-prusa-printers"
+read = "2026-12-31"
+fields = [
+  "variants.prusa-xl",
+  "variants.prusa-mk",
+  "variants.prusa-mini",
+  "variants.core-one-l",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-satin-build-plate-for-voron-printers-copy"
+read = "2026-12-31"
+fields = [
+  "variants.voron-0",
+  "variants.voron-250",
+  "variants.voron-300",
+  "variants.voron-350",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "darkmoon"
+url = "https://darkmoon3d.com/products/darkmoon-g10-garolite-build-plate-for-snapmaker-printers"
+read = "2026-12-31"
+fields = [
+  "variants.u1",
+]
+
 [[sources]]
 grade = "official"
 kind = "store"
