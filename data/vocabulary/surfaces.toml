@@ -53,3 +53,18 @@ description = "A glass plate with a PEI coating."
 name = "Glass"
 finish = "smooth"
 description = "Bare glass."
+
+[terms.carbon-fiber]
+name = "Carbon fiber"
+finish = "smooth"
+description = "Woven carbon fiber in resin, leaving its weave on a smooth bottom."
+
+[terms.g10-garolite]
+name = "G10 Garolite"
+chemistry = "G10"
+finish = "smooth"
+
+[terms.pex]
+name = "PEX"
+chemistry = "PEX"
+finish = "smooth"

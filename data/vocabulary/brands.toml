@@ -37,3 +37,9 @@ url = "https://e3d-online.com/"
 [terms.snapmaker]
 name = "Snapmaker"
 url = "https://www.snapmaker.com/"
+
+[terms.darkmoon]
+name = "DarkMoon"
+
+[terms.wham-bam]
+name = "Wham Bam"

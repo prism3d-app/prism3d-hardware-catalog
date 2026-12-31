@@ -282,3 +282,12 @@ terms = 'https://docs.vorondesign.com/'
 reviewed = "2026-12-30"
 verdict = 'allowed'
 note = 'No terms were found on the site, and it serves no robots.txt. Its source and the design repositories are GPL-3.0: record facts with a link, and copy no text or drawings.'
+
+[[site]]
+host = 'cdn.shopify.com'
+path = '/s/files/1/0016/6179/6450/'
+terms = 'https://www.whambamsystems.com/policies/terms-of-service'
+reviewed = "2026-12-30"
+verdict = 'unconsidered'
+clause = 'Prohibited uses: "(i) to spam, phish, pharm, pretext, spider, crawl, or scrape"'
+note = "Wham Bam's store on Shopify's shared host, as its support pages link its specification sheets."

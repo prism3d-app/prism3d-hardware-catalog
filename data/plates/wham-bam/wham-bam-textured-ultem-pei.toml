@@ -1,0 +1,190 @@
+id = "wham-bam-textured-ultem-pei"
+brand = "wham-bam"
+name = "Flexi Plate with Textured ULTEM PEI"
+
+[sides.a]
+surface = "textured-pei"
+label = "Textured ULTEM PEI"
+
+[sides.a.guidance.pla]
+adhesive = "none"
+bed_temperature = { min = 70, max = 70, unit = "degC" }
+
+[sides.a.guidance.pla-cf]
+adhesive = "none"
+bed_temperature = { min = 70, max = 70, unit = "degC" }
+
+[sides.a.guidance.pla-gf]
+adhesive = "none"
+bed_temperature = { min = 70, max = 70, unit = "degC" }
+
+[sides.a.guidance.tpu]
+adhesive = "none"
+bed_temperature = { min = 50, max = 50, unit = "degC" }
+
+[sides.a.guidance.petg]
+adhesive = "required"
+bed_temperature = { min = 70, max = 70, unit = "degC" }
+
+[sides.a.guidance.abs]
+adhesive = "required"
+bed_temperature = { min = 100, max = 100, unit = "degC" }
+
+[sides.a.guidance.asa]
+bed_temperature = { min = 100, max = 100, unit = "degC" }
+
+[sides.a.guidance.pa]
+adhesive = "required"
+bed_temperature = { min = 100, max = 100, unit = "degC" }
+
+[sides.a.guidance.petg-cf]
+adhesive = "required"
+bed_temperature = { min = 70, max = 70, unit = "degC" }
+
+[sides.a.guidance.petg-gf]
+adhesive = "required"
+bed_temperature = { min = 70, max = 70, unit = "degC" }
+
+[sides.a.guidance.abs-cf]
+bed_temperature = { min = 110, max = 110, unit = "degC" }
+
+[sides.a.guidance.abs-gf]
+bed_temperature = { min = 110, max = 110, unit = "degC" }
+
+[sides.a.guidance.asa-cf]
+bed_temperature = { min = 100, max = 100, unit = "degC" }
+
+[sides.a.guidance.asa-gf]
+bed_temperature = { min = 100, max = 100, unit = "degC" }
+
+[sides.a.guidance.pa-cf]
+bed_temperature = { min = 110, max = 110, unit = "degC" }
+
+[sides.a.guidance.pa-gf]
+bed_temperature = { min = 110, max = 110, unit = "degC" }
+
+[variants.256]
+name = "Bambu Lab A1 / P1 & 2 Series / X1 & 2 Series - 258 x 258"
+format = "bambu-256"
+
+[variants.180]
+name = "Bambu Lab A1 mini - 184 x 184"
+format = "bambu-180"
+
+[variants.h2d]
+name = "Bambu Lab H2D / H2D PRO / H2S - 355 x 325"
+format = "bambu-h2d"
+
+[variants.h2d.fit.bambu-h2d]
+level = "drop-in"
+
+[variants.h2d.fit.bambu-h2s]
+level = "drop-in"
+
+[variants.h2c]
+name = "Bambu Lab A2L / H2C - 335 x 325"
+format = "bambu-h2c"
+
+[variants.h2c.fit.bambu-h2c]
+level = "drop-in"
+
+[variants.h2c.fit.bambu-a2l]
+level = "drop-in"
+
+[variants.core-one-l]
+name = "Prusa Core One L - 305 x 305"
+format = "prusa-core-one-l"
+
+[variants.u1]
+name = "Snapmaker U1 - 276 x 274"
+format = "snapmaker-u1"
+
+[variants.u1.fit.snapmaker-u1]
+level = "drop-in"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "wham-bam"
+url = "https://www.whambamsystems.com/products/powder-painted-pei-flexi-plate-258-x-258-bambu-lab-x1-x1-carbon-or-x1c-x1e-p1p-and-p1ps"
+read = "2026-12-31"
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "variants.256",
+  "sides.a.guidance.pla.bed_temperature",
+  "sides.a.guidance.pla.adhesive",
+  "sides.a.guidance.pla-cf.bed_temperature",
+  "sides.a.guidance.pla-cf.adhesive",
+  "sides.a.guidance.pla-gf.bed_temperature",
+  "sides.a.guidance.pla-gf.adhesive",
+  "sides.a.guidance.tpu.bed_temperature",
+  "sides.a.guidance.tpu.adhesive",
+  "sides.a.guidance.petg.bed_temperature",
+  "sides.a.guidance.petg.adhesive",
+  "sides.a.guidance.abs.bed_temperature",
+  "sides.a.guidance.abs.adhesive",
+  "sides.a.guidance.asa.bed_temperature",
+  "sides.a.guidance.pa.bed_temperature",
+  "sides.a.guidance.pa.adhesive",
+  "sides.a.guidance.petg-cf.bed_temperature",
+  "sides.a.guidance.petg-cf.adhesive",
+  "sides.a.guidance.petg-gf.bed_temperature",
+  "sides.a.guidance.petg-gf.adhesive",
+  "sides.a.guidance.abs-cf.bed_temperature",
+  "sides.a.guidance.abs-gf.bed_temperature",
+  "sides.a.guidance.asa-cf.bed_temperature",
+  "sides.a.guidance.asa-gf.bed_temperature",
+  "sides.a.guidance.pa-cf.bed_temperature",
+  "sides.a.guidance.pa-gf.bed_temperature",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "wham-bam"
+url = "https://www.whambamsystems.com/products/powder-painted-pei-flexi-plate-184-x-184-bambu-lab-a1-mini"
+read = "2026-12-31"
+fields = [
+  "variants.180",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "wham-bam"
+url = "https://www.whambamsystems.com/products/xtr-flexi-plate-with-textured-ultem-pei-bambu-labs-h2d-355-x-325"
+read = "2026-12-31"
+fields = [
+  "variants.h2d",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "wham-bam"
+url = "https://www.whambamsystems.com/products/xtr-flexi-plate-with-textured-ultem-pei-bambu-lab-h2c-335-x-325"
+read = "2026-12-31"
+fields = [
+  "variants.h2c",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "wham-bam"
+url = "https://www.whambamsystems.com/products/flexi-plate-with-textured-ultem-pei-prusa-core-one-l-305-x-305"
+read = "2026-12-31"
+fields = [
+  "variants.core-one-l",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "wham-bam"
+url = "https://www.whambamsystems.com/products/flexi-plate-with-textured-ultem-pei-snapmaker-u1-276-x-274"
+read = "2026-12-31"
+fields = [
+  "variants.u1",
+]
