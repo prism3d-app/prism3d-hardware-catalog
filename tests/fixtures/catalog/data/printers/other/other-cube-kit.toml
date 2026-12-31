@@ -1,0 +1,24 @@
+# Synthetic: a vendor's kit of the 350 mm Open Cube. Unlike the design, it has its own stock parts.
+id = "other-cube-kit"
+brand = "other"
+name = "Other Parts Open Cube 350 Kit"
+form = "kit"
+
+[implements]
+printer = "open-cube"
+variant = "350"
+
+[tools]
+positions = 1
+
+[tools.stock.1]
+extruder = "example-drive"
+hotend = "other-hotend"
+
+[[sources]]
+grade = "linked"
+kind = "page"
+publisher = "other"
+url = "https://example.com/other/product"
+read = "2026-12-30"
+fields = ["form", "implements", "tools"]

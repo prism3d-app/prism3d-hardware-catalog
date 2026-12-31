@@ -1,8 +1,8 @@
 id = "example-nozzle"
 brand = "example"
 name = "Example Nozzle"
-tier = "reviewed"
 interface = "example-quick"
+abrasive_rated = true
 
 [[variants]]
 diameter_um = 400
@@ -14,13 +14,15 @@ diameter_um = 800
 material = "hardened-steel"
 flow = "standard"
 
-[[evidence]]
+[[sources]]
+grade = "quoted"
 kind = "sheet"
 publisher = "example"
-url = "https://example.com/specs.pdf"
+url = "https://example.com/example/specs.pdf"
 sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 read = "2026-12-30"
 
-[evidence.quotes]
+[sources.quotes]
 interface = "Example quick-change"
 variants = "0.4 mm stainless steel, 0.8 mm hardened steel"
+abrasive_rated = "Suitable for filled filaments"

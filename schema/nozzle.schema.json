@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/prism3d-app/prism3d-hardware-catalog/blob/main/schema/nozzle.schema.json",
   "title": "Nozzle",
-  "description": "A nozzle or hotend family, with the sizes and materials it is sold in.",
+  "description": "A nozzle, or a consumable with more built in, in the sizes and materials it is sold in.",
   "x-version": 1,
   "type": "object",
   "additionalProperties": false,
@@ -10,8 +10,7 @@
     "id",
     "brand",
     "name",
-    "tier",
-    "evidence",
+    "sources",
     "interface",
     "variants"
   ],
@@ -20,15 +19,17 @@
       "$ref": "common.schema.json#/$defs/slug"
     },
     "brand": {
+      "description": "A term of the brands vocabulary.",
       "$ref": "common.schema.json#/$defs/slug"
     },
     "name": {
-      "description": "The maker's name for it.",
+      "description": "Its maker's name for it.",
       "type": "string",
       "minLength": 1
     },
-    "tier": {
-      "$ref": "common.schema.json#/$defs/tier"
+    "moved_from": {
+      "description": "Ids it had before. An id is never given to another entry.",
+      "$ref": "common.schema.json#/$defs/slugs"
     },
     "identifiers": {
       "$ref": "common.schema.json#/$defs/identifiers"
@@ -46,11 +47,15 @@
       "$ref": "common.schema.json#/$defs/slug"
     },
     "variants": {
-      "type": "array",
-      "items": {
-        "$ref": "common.schema.json#/$defs/nozzle_variant"
-      },
-      "minItems": 1
+      "$ref": "common.schema.json#/$defs/nozzle_variants"
+    },
+    "coating": {
+      "description": "As its maker names it.",
+      "type": "string"
+    },
+    "abrasive_rated": {
+      "description": "Whether its maker rates it for filled filaments.",
+      "type": "boolean"
     },
     "limits": {
       "type": "object",
@@ -67,18 +72,23 @@
         }
       }
     },
-    "excludes_printers": {
-      "description": "Printers its maker states it does not fit, despite the interface.",
-      "$ref": "common.schema.json#/$defs/slugs"
+    "fit": {
+      "$ref": "common.schema.json#/$defs/fit"
+    },
+    "requires": {
+      "$ref": "common.schema.json#/$defs/requires"
     },
     "specs": {
       "$ref": "common.schema.json#/$defs/specs"
     },
+    "links": {
+      "$ref": "common.schema.json#/$defs/links"
+    },
     "aliases": {
       "$ref": "common.schema.json#/$defs/aliases"
     },
-    "evidence": {
-      "$ref": "common.schema.json#/$defs/evidences"
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
     }
   }
 }

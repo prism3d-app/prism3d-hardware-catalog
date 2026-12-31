@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/prism3d-app/prism3d-hardware-catalog/blob/main/schema/vocabulary.schema.json",
   "title": "Vocabulary",
-  "description": "The terms entries may use for one field.",
+  "description": "The terms entries may use for one field. A term may carry what is true of everything that uses it.",
   "x-version": 1,
   "type": "object",
   "additionalProperties": false,
@@ -14,20 +14,24 @@
     "vocabulary": {
       "enum": [
         "brands",
+        "stores",
         "surfaces",
         "nozzle-materials",
         "flow-classes",
         "plate-formats",
         "nozzle-interfaces",
+        "hotend-mounts",
         "motion-systems",
         "capabilities",
-        "properties"
+        "properties",
+        "add-on-categories"
       ]
     },
     "terms": {
+      "description": "Keyed by the term.",
       "type": "object",
       "propertyNames": {
-        "$ref": "common.schema.json#/$defs/slug"
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       },
       "additionalProperties": {
         "type": "object",
@@ -47,9 +51,29 @@
             "type": "string",
             "format": "uri"
           },
+          "also_called": {
+            "description": "Other makers' names for the same thing.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
           "unit": {
-            "description": "For a property: the unit its values are in.",
+            "description": "properties: the unit its values are in.",
             "type": "string"
+          },
+          "chemistry": {
+            "description": "surfaces: what the coating is, where its maker says.",
+            "type": "string"
+          },
+          "finish": {
+            "description": "surfaces.",
+            "enum": [
+              "textured",
+              "smooth",
+              "satin"
+            ]
           },
           "width_mm": {
             "type": "number",
@@ -62,6 +86,44 @@
           "diameter_mm": {
             "type": "number",
             "exclusiveMinimum": 0
+          },
+          "attachment": {
+            "description": "plate-formats: how the plate is held.",
+            "enum": [
+              "magnetic",
+              "clips",
+              "vacuum",
+              "fixed"
+            ]
+          },
+          "generation": {
+            "description": "plate-formats: its maker's generation, where plates of one size differ.",
+            "type": "string"
+          },
+          "thread": {
+            "description": "nozzle-interfaces: such as M6x1.",
+            "type": "string"
+          },
+          "thread_length_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "length_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "integrates": {
+            "description": "nozzle-interfaces: what a nozzle of it has built in.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "heatbreak",
+                "heatsink",
+                "heater",
+                "sensor"
+              ]
+            }
           }
         }
       }

@@ -1,8 +1,8 @@
-# Synthetic: no maker sells this. It has two tool positions that ship with different nozzles.
+# Synthetic: no maker sells this. A product with two tool positions that ship with different nozzles.
 id = "example-two"
 brand = "example"
 name = "Example Two"
-tier = "reviewed"
+form = "product"
 motion = "corexy"
 plate_format = "example-200"
 stock_plate = "example-textured"
@@ -23,21 +23,21 @@ max_bed_c = 110
 positions = 2
 accepts = ["example-head"]
 
-[[tools.stock]]
-position = 1
+[tools.stock.1]
 toolhead = "example-head"
 nozzle = "example-nozzle"
-variant = { diameter_um = 400, material = "stainless-steel", flow = "standard" }
+nozzle_variant = { diameter_um = 400, material = "stainless-steel", flow = "standard" }
 
-[[tools.stock]]
-position = 2
+[tools.stock.2]
 toolhead = "example-head"
 nozzle = "example-nozzle"
-variant = { diameter_um = 800, material = "hardened-steel", flow = "standard" }
+nozzle_variant = { diameter_um = 800, material = "hardened-steel", flow = "standard" }
+
+[tools.reach.2]
+polygon_mm = [[20, 0], [200, 0], [200, 200], [20, 200]]
 
 [material_systems]
-accepts = ["example-feeder"]
-max_units = 2
+stock = ["example-feeder"]
 
 [capabilities.auxiliary-fan]
 availability = "optional"
@@ -49,25 +49,48 @@ availability = "none"
 value = 12.5
 unit = "kg"
 
+[[links]]
+store = "example-store"
+region = "us"
+url = "https://example.com/store/example-two"
+
 [aliases.orca]
 model = "Example Two"
 variants = ["0.4", "0.8"]
 
-[[evidence]]
+[[sources]]
+grade = "quoted"
 kind = "sheet"
 publisher = "example"
-url = "https://example.com/specs.pdf"
+url = "https://example.com/example/specs.pdf"
 sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 read = "2026-12-30"
 
-[evidence.quotes]
+[sources.quotes]
+form = "Ready to print"
 motion = "CoreXY"
 volume = "Build volume 200 × 200 × 210 mm, the whole plate printable"
 limits = "Nozzle up to 300 °C, bed up to 110 °C"
 plate_format = "200 mm flexible plate"
 stock_plate = "Includes: textured PEI plate"
-tools = "Two toolheads; includes one 0.4 mm stainless and one 0.8 mm hardened nozzle"
-material_systems = "Works with up to two Example Feeders"
+"tools.positions" = "Two toolheads"
+"tools.accepts" = "Example Head"
+"tools.stock" = "Includes one 0.4 mm stainless and one 0.8 mm hardened nozzle"
+material_systems = "Ships with one Example Feeder"
 "capabilities.auxiliary-fan" = "Auxiliary fan: optional"
 "capabilities.chamber-heater" = "No active chamber heating"
-"specs.weight" = "Weight 12.5 kg"
+
+[[sources]]
+grade = "linked"
+kind = "page"
+publisher = "example"
+url = "https://example.com/example/product"
+read = "2026-12-30"
+fields = ["tools.reach"]
+
+[[sources]]
+grade = "community"
+kind = "measurement"
+read = "2026-12-30"
+note = "Weighed by an owner."
+fields = ["specs.weight"]

@@ -10,8 +10,7 @@
     "id",
     "brand",
     "name",
-    "tier",
-    "evidence",
+    "sources",
     "format",
     "sides"
   ],
@@ -20,15 +19,17 @@
       "$ref": "common.schema.json#/$defs/slug"
     },
     "brand": {
+      "description": "A term of the brands vocabulary.",
       "$ref": "common.schema.json#/$defs/slug"
     },
     "name": {
-      "description": "The maker's name for it.",
+      "description": "Its maker's name for it.",
       "type": "string",
       "minLength": 1
     },
-    "tier": {
-      "$ref": "common.schema.json#/$defs/tier"
+    "moved_from": {
+      "description": "Ids it had before. An id is never given to another entry.",
+      "$ref": "common.schema.json#/$defs/slugs"
     },
     "identifiers": {
       "$ref": "common.schema.json#/$defs/identifiers"
@@ -46,10 +47,16 @@
       "$ref": "common.schema.json#/$defs/slug"
     },
     "sides": {
-      "type": "array",
-      "minItems": 1,
-      "maxItems": 2,
-      "items": {
+      "description": "Its sides, keyed a and b. One-sided plates have only a.",
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "a",
+          "b"
+        ]
+      },
+      "minProperties": 1,
+      "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
         "required": [
@@ -59,9 +66,58 @@
           "surface": {
             "description": "A term of the surfaces vocabulary.",
             "$ref": "common.schema.json#/$defs/slug"
+          },
+          "label": {
+            "description": "Its maker's name for the surface.",
+            "type": "string"
+          },
+          "pattern": {
+            "description": "A printed-in pattern, as its maker names it.",
+            "type": "string"
+          },
+          "guidance": {
+            "description": "Its maker's advice for a material, keyed by a Prism3D filament catalog type id. Advice, never a limit.",
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "suitability": {
+                  "enum": [
+                    "recommended",
+                    "possible",
+                    "not-recommended"
+                  ]
+                },
+                "adhesive": {
+                  "enum": [
+                    "none",
+                    "recommended",
+                    "required"
+                  ]
+                },
+                "bed_min_c": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                },
+                "bed_max_c": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              }
+            }
           }
         }
       }
+    },
+    "thickness_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
     },
     "limits": {
       "type": "object",
@@ -74,18 +130,20 @@
         }
       }
     },
-    "excludes_printers": {
-      "description": "Printers its maker states it does not fit, despite the format.",
-      "$ref": "common.schema.json#/$defs/slugs"
+    "fit": {
+      "$ref": "common.schema.json#/$defs/fit"
     },
     "specs": {
       "$ref": "common.schema.json#/$defs/specs"
     },
+    "links": {
+      "$ref": "common.schema.json#/$defs/links"
+    },
     "aliases": {
       "$ref": "common.schema.json#/$defs/aliases"
     },
-    "evidence": {
-      "$ref": "common.schema.json#/$defs/evidences"
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
     }
   }
 }

@@ -1,0 +1,18 @@
+id = "other-enclosure"
+brand = "other"
+name = "Other Enclosure"
+category = "enclosure"
+
+[provides.enclosure]
+availability = "stock"
+
+[fit.example-two]
+level = "drop-in"
+
+[[sources]]
+grade = "linked"
+kind = "page"
+publisher = "other"
+url = "https://example.com/other/product"
+read = "2026-12-30"
+fields = ["category", "provides", "fit"]

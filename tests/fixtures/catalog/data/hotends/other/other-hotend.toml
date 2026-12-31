@@ -1,0 +1,38 @@
+id = "other-hotend"
+brand = "other"
+name = "Other Hotend"
+filament_diameters_um = [1750]
+nozzle_interface = "v6"
+mount = "open-mount"
+sensor = "104NT"
+
+[heater]
+power_w = 50
+voltages_v = [12, 24]
+
+[limits]
+max_nozzle_c = 500
+max_flow_mm3_s = 35
+
+[fit.open-cube]
+level = "drop-in"
+
+[fit.example-two]
+level = "printed-part"
+condition = "Needs a printed carriage; position 1 only."
+positions = [1]
+
+[[sources]]
+grade = "linked"
+kind = "page"
+publisher = "other"
+url = "https://example.com/other/product"
+read = "2026-12-30"
+fields = ["filament_diameters_um", "nozzle_interface", "mount", "sensor", "heater", "limits", "fit.open-cube"]
+
+[[sources]]
+grade = "community"
+kind = "measurement"
+read = "2026-12-30"
+note = "Reported by a builder."
+fields = ["fit.example-two"]

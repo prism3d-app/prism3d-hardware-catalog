@@ -1,8 +1,9 @@
 # Prism3D hardware catalog
 
-Reviewed reference data for the hardware a slicer has to know about: **printers**, **build plates**
-and **nozzles**. [Prism3D](https://github.com/prism3d-app/prism3d) will bundle a published release so
-that a person can choose a setup offline. Others are free to use it too.
+Reference data for the hardware a slicer has to know about: **printers** and the **toolheads**,
+**hotends**, **nozzles**, **build plates** and **material systems** that fit them.
+[Prism3D](https://github.com/prism3d-app/prism3d) will bundle a published release so that a person can
+choose a setup offline. Others are free to use it too.
 
 **Status: starting.** The schemas and their checks are here; there are no entries and no release
 yet. The design is proposed in [ARCH-0004](https://github.com/prism3d-app/prism3d-architecture/pull/24),
@@ -10,33 +11,54 @@ under review in [prism3d-architecture#22](https://github.com/prism3d-app/prism3d
 
 ## What it holds
 
-Five kinds of entry, each a TOML file under `data/<kind>/<brand>/<id>.toml` with its own schema:
+Eight kinds of entry, each a TOML file under `data/<kind>/<brand>/<id>.toml` with its own schema:
 
-| Kind | Schema | What it states |
+| Kind | Schema | What it is |
 |---|---|---|
-| Printer | [printer](schema/printer.schema.json) | printable outline, origin, height and fixed keep-outs; limits; plate format; tool positions and the toolheads and material systems it takes; what it ships with |
-| Toolhead | [toolhead](schema/toolhead.schema.json) | the filament diameters it takes, its nozzle interface and its limits |
-| Nozzle | [nozzle](schema/nozzle.schema.json) | its interface, and the diameters, materials and flow classes it is sold in |
-| Plate | [plate](schema/plate.schema.json) | its format and the surface of each side |
-| Material system | [material-system](schema/material-system.schema.json) | its slots, the spools it takes and the printers it fits |
+| Printer | [printer](schema/printer.schema.json) | a maker's product, an open design, or a vendor's kit of a design, with its sizes as variants |
+| Toolhead | [toolhead](schema/toolhead.schema.json) | the assembly at one tool position, and what is built into it |
+| Extruder | [extruder](schema/extruder.schema.json) | what grips and pushes the filament |
+| Hotend | [hotend](schema/hotend.schema.json) | what melts it; it takes a nozzle of an interface, or has its nozzle built in |
+| Nozzle | [nozzle](schema/nozzle.schema.json) | a nozzle, or a consumable with more built in, in the sizes it is sold in |
+| Plate | [plate](schema/plate.schema.json) | a build plate, the surface of each side, and its maker's advice per material |
+| Material system | [material-system](schema/material-system.schema.json) | a unit that holds several spools and feeds them to a printer |
+| Add-on | [add-on](schema/add-on.schema.json) | equipment outside the filament's path, such as a chamber heater or an enclosure |
 
-A printer and a part meet through a **plate format** or a **nozzle interface**, not a list of pairs:
-a new plate needs no change to each printer it fits. A printer's tool positions are separate, so a
-setup may have a different toolhead, nozzle and filament diameter in each.
+**Printers.** A printer's `form` is `product`, `design` or `kit`. A design, such as an open-source
+printer built in several sizes, lists each size under `variants` and ships with nothing: its builder
+chooses the hotend and plate. A kit names the design and size it `implements`, and has stock parts of
+its own. What one person built is theirs to describe in Prism3D, not an entry here.
 
-Fans, a chamber heater, an enclosure and the like are `capabilities`: `stock`, `optional` or `none`.
-Whatever no maker states is left out, and means unknown. Any other data point a maker gives goes in
-`specs`, under a name and unit from the [properties vocabulary](data/vocabulary/properties.toml). The
-[vocabularies](data/vocabulary) hold every term a field may use; [shared definitions](schema/common.schema.json)
-hold what the schemas have in common.
+**Tool positions.** A printer states how many toolheads it holds. What ships at each position is
+listed apart, so one may have a 0.4 mm nozzle and another 0.8 mm, on different filament diameters, and
+a position may have its own printable outline.
 
-### Every value has the maker's words
+**How parts meet printers.** A printer and a plate share a **plate format**; a hotend or toolhead and
+a nozzle share a **nozzle interface**; a printer and a hotend share a **hotend mount**. These are
+[vocabularies](data/vocabulary) whose terms carry what is true of everything that uses them, such as
+an interface's thread. Beyond that, a part's `fit` says what its own maker states of a printer:
+`drop-in`, `adapter`, `printed-part` or `not-compatible`, with the maker's caveat.
 
-An entry's `evidence` lists the documents read: the address, the day it was read, its SHA-256 when it
-does not change, and under `quotes` the document's own words for each field. `hardware-validate`
-refuses a value no quote covers, a quote of a value the entry lacks, and a name that is not an entry
-or a vocabulary term. Collection, which is not written yet, will hold back a value its sources
-disagree on and publish the conflict, not merge it.
+**Everything else a maker states.** Fans, a chamber heater, an enclosure and the like are
+`capabilities`: `stock`, `optional` or `none`; what nobody states is left out, and means unknown. Any
+other data point goes in `specs`, under a name and unit from the
+[properties vocabulary](data/vocabulary/properties.toml). `links` say where a part is sold, never its
+price. [Shared definitions](schema/common.schema.json) hold what the schemas have in common.
+
+### What each value rests on
+
+An entry's `sources` say what its values rest on, and each has a grade:
+
+| Grade | The source | Who adds it |
+|---|---|---|
+| `quoted` | a maker's document, with its own words for each field; a check finds the words in the document | collection, or a careful contributor |
+| `linked` | a maker's page that states the fields, without the words | a contributor |
+| `community` | what an owner or builder reports, with no maker's document | a contributor, as for a self-sourced build |
+
+A value has the best grade of the sources that support it, so a reader can take only the grades it
+trusts. `hardware-validate` refuses a value no source supports, a source for a value the entry lacks,
+and a name that is not an entry or a vocabulary term. Collection, which is not written yet, will hold
+back a value its sources disagree on and publish the conflict, not merge it.
 
 ```sh
 uv sync
@@ -44,8 +66,10 @@ uv run hardware-validate   # every entry and vocabulary
 uv run pytest
 ```
 
-The tests use a [made-up printer](tests/fixtures/catalog/data/printers/example/example-two.toml) with
-two tool positions, which shows a whole entry.
+The tests use a [made-up catalog](tests/fixtures/catalog/data) with an entry of every kind: a
+[two-toolhead printer](tests/fixtures/catalog/data/printers/example/example-two.toml), an
+[open design in two sizes](tests/fixtures/catalog/data/printers/opendesign/open-cube.toml) and a
+[vendor's kit of it](tests/fixtures/catalog/data/printers/other/other-cube-kit.toml).
 
 ## What it does not hold
 
@@ -56,10 +80,11 @@ two tool positions, which shows a whole entry.
 
 ## Sources and license
 
-No open catalog of printer hardware exists to build on, so entries are reviewed against makers' own
-documentation. Slicer profile bundles are read only to propose candidates and expose disagreements.
+No open catalog of printer hardware exists to build on. Entries come from makers' own documentation,
+read automatically where a maker's site and terms allow it, and from contributors. Slicer profile
+bundles are read only to compare and to find what is missing.
 
 Code and data are [MIT](LICENSE) licensed. Only facts are published: dimensions, compatibility and
-identifiers, each crediting its source.
+identifiers, each with its source.
 
 [Contribute](CONTRIBUTING.md)

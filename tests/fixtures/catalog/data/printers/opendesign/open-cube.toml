@@ -1,0 +1,43 @@
+# Synthetic: an open design in two sizes. Its builder chooses the hotend and plate, so it ships with nothing.
+id = "open-cube"
+brand = "opendesign"
+name = "Open Cube"
+form = "design"
+license = "GPL-3.0-only"
+motion = "corexy"
+
+[tools]
+positions = 1
+hotend_mount = "open-mount"
+
+[capabilities.enclosure]
+availability = "stock"
+
+[variants.250]
+name = "Open Cube 250"
+
+[variants.250.volume]
+origin = "front-left"
+height_mm = 220
+
+[variants.250.volume.outline]
+polygon_mm = [[0, 0], [250, 0], [250, 250], [0, 250]]
+
+[variants.350]
+name = "Open Cube 350"
+plate_format = "flex-350"
+
+[variants.350.volume]
+origin = "front-left"
+height_mm = 330
+
+[variants.350.volume.outline]
+polygon_mm = [[0, 0], [350, 0], [350, 350], [0, 350]]
+
+[[sources]]
+grade = "linked"
+kind = "repository"
+publisher = "opendesign"
+url = "https://example.com/opendesign/open-cube"
+read = "2026-12-30"
+fields = ["form", "license", "motion", "tools", "capabilities", "variants"]

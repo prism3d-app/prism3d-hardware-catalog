@@ -14,15 +14,8 @@
       },
       "uniqueItems": true
     },
-    "tier": {
-      "description": "reviewed: every value has maker evidence. derived: from agreeing slicer profiles only.",
-      "enum": [
-        "reviewed",
-        "derived"
-      ]
-    },
     "availability": {
-      "description": "stock: ships with it. optional: the maker sells it as an add-on. none: the maker states it lacks it. Leave out what no maker states.",
+      "description": "stock: ships with it. optional: sold as an add-on. none: its maker states it lacks it. Leave out what nobody states.",
       "enum": [
         "stock",
         "optional",
@@ -49,16 +42,16 @@
       "description": "Keyed by a term of the capabilities vocabulary.",
       "type": "object",
       "propertyNames": {
-        "$ref": "common.schema.json#/$defs/slug"
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       },
       "additionalProperties": {
         "$ref": "common.schema.json#/$defs/capability"
       }
     },
     "spec": {
-      "description": "A data point with no field of its own, keyed by a term of the properties vocabulary.",
       "type": "object",
       "additionalProperties": false,
+      "description": "A data point with no field of its own.",
       "required": [
         "value"
       ],
@@ -72,13 +65,18 @@
         },
         "unit": {
           "type": "string"
+        },
+        "conditions": {
+          "description": "How it was measured, as its source says.",
+          "type": "string"
         }
       }
     },
     "specs": {
+      "description": "Keyed by a term of the properties vocabulary.",
       "type": "object",
       "propertyNames": {
-        "$ref": "common.schema.json#/$defs/slug"
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       },
       "additionalProperties": {
         "$ref": "common.schema.json#/$defs/spec"
@@ -134,6 +132,33 @@
         }
       ]
     },
+    "volume": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "description": "Where machine (0, 0) is, with X to the right and Y to the back.",
+          "enum": [
+            "front-left",
+            "center"
+          ]
+        },
+        "outline": {
+          "$ref": "common.schema.json#/$defs/outline"
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "keep_outs_mm": {
+          "description": "Fixed areas inside the outline that cannot be printed on. Empty when a source states there are none.",
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/polygon"
+          }
+        }
+      }
+    },
     "filament_diameters": {
       "description": "Micrometres, such as 1750 and 2850.",
       "type": "array",
@@ -149,9 +174,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "diameter_um",
-        "material",
-        "flow"
+        "diameter_um"
       ],
       "properties": {
         "diameter_um": {
@@ -160,20 +183,35 @@
           "maximum": 3000
         },
         "material": {
+          "description": "A term of the nozzle-materials vocabulary.",
           "$ref": "common.schema.json#/$defs/slug"
         },
         "flow": {
+          "description": "A term of the flow-classes vocabulary.",
           "$ref": "common.schema.json#/$defs/slug"
         },
+        "filament_diameter_um": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 3500
+        },
         "part": {
+          "description": "The maker's number for this size.",
           "type": "string"
         }
       }
     },
+    "nozzle_variants": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/nozzle_variant"
+      },
+      "minItems": 1
+    },
     "identifiers": {
-      "description": "The maker's own numbers for the product.",
       "type": "object",
       "additionalProperties": false,
+      "description": "The maker's own numbers for the product.",
       "properties": {
         "model_numbers": {
           "type": "array",
@@ -188,6 +226,94 @@
             "type": "string"
           },
           "uniqueItems": true
+        },
+        "gtins": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{8,14}$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "fit_level": {
+      "description": "drop-in: fits as sold. adapter: needs a part its maker names. printed-part: needs a part the owner prints. not-compatible: its maker says it does not fit.",
+      "enum": [
+        "drop-in",
+        "adapter",
+        "printed-part",
+        "not-compatible"
+      ]
+    },
+    "fit": {
+      "description": "Which printers a part fits, keyed by printer id, as the part's own maker states it. A printer's format or interface says the rest.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "level"
+        ],
+        "properties": {
+          "level": {
+            "$ref": "common.schema.json#/$defs/fit_level"
+          },
+          "condition": {
+            "description": "The source's own caveat, such as a revision or the part needed.",
+            "type": "string"
+          },
+          "variants": {
+            "description": "Only these variants of the printer. All of them when left out.",
+            "$ref": "common.schema.json#/$defs/slugs"
+          },
+          "positions": {
+            "description": "Only these tool positions. All of them when left out.",
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "uniqueItems": true
+          },
+          "max_units": {
+            "description": "For a material system: how many this printer runs at once.",
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "requires": {
+      "description": "Other entries this one needs fitted first, such as an enclosure.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "id"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "printers",
+              "toolheads",
+              "extruders",
+              "hotends",
+              "nozzles",
+              "plates",
+              "material-systems",
+              "add-ons"
+            ]
+          },
+          "id": {
+            "$ref": "common.schema.json#/$defs/slug"
+          }
         }
       }
     },
@@ -195,7 +321,7 @@
       "description": "What other sources call this entry, keyed by source. Never a source of values.",
       "type": "object",
       "propertyNames": {
-        "$ref": "common.schema.json#/$defs/slug"
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
       },
       "additionalProperties": {
         "type": "object",
@@ -216,61 +342,226 @@
         }
       }
     },
-    "evidence": {
-      "description": "One document, and its words for each field it states.",
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "kind",
-        "publisher",
-        "url",
-        "read",
-        "quotes"
-      ],
-      "properties": {
-        "kind": {
-          "enum": [
-            "sheet",
-            "manual",
-            "page",
-            "store",
-            "wiki"
-          ]
-        },
-        "publisher": {
-          "description": "The brand that published it.",
-          "$ref": "common.schema.json#/$defs/slug"
-        },
-        "url": {
-          "type": "string",
-          "format": "uri",
-          "pattern": "^https://"
-        },
-        "sha256": {
-          "description": "Of the bytes read, for a document that does not change.",
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
-        },
-        "read": {
-          "description": "The day it was read.",
-          "type": "string",
-          "format": "date"
-        },
-        "quotes": {
-          "description": "Field path, such as volume.height_mm, to the document's words that state it.",
-          "type": "object",
-          "minProperties": 1,
-          "additionalProperties": {
+    "links": {
+      "description": "Where it is sold. Never a price or stock.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "store",
+          "url"
+        ],
+        "properties": {
+          "store": {
+            "description": "A term of the stores vocabulary.",
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "region": {
+            "description": "ISO 3166-1 alpha-2, or eu.",
             "type": "string",
-            "minLength": 1
+            "pattern": "^[a-z]{2}$"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "variant": {
+            "description": "The store's own id for the variant.",
+            "type": "string"
           }
         }
       }
     },
-    "evidences": {
+    "source": {
+      "description": "What a value rests on. quoted: the maker's own words, which a check finds in the document. linked: a maker's page that states it, without the words. community: what an owner or builder reports, with no maker's document.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "grade",
+            "kind",
+            "publisher",
+            "url",
+            "read",
+            "quotes"
+          ],
+          "properties": {
+            "grade": {
+              "const": "quoted"
+            },
+            "kind": {
+              "description": "What was read.",
+              "enum": [
+                "sheet",
+                "manual",
+                "page",
+                "store",
+                "wiki",
+                "repository",
+                "measurement"
+              ]
+            },
+            "publisher": {
+              "description": "The brand that published it.",
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "sha256": {
+              "description": "Of the bytes read, for a document that does not change.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "read": {
+              "description": "The day it was read or measured.",
+              "type": "string",
+              "format": "date"
+            },
+            "note": {
+              "type": "string"
+            },
+            "quotes": {
+              "description": "Field path to the document's words that state it.",
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "grade",
+            "kind",
+            "publisher",
+            "url",
+            "read",
+            "fields"
+          ],
+          "properties": {
+            "grade": {
+              "const": "linked"
+            },
+            "kind": {
+              "description": "What was read.",
+              "enum": [
+                "sheet",
+                "manual",
+                "page",
+                "store",
+                "wiki",
+                "repository",
+                "measurement"
+              ]
+            },
+            "publisher": {
+              "description": "The brand that published it.",
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "sha256": {
+              "description": "Of the bytes read, for a document that does not change.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "read": {
+              "description": "The day it was read or measured.",
+              "type": "string",
+              "format": "date"
+            },
+            "note": {
+              "type": "string"
+            },
+            "fields": {
+              "description": "The field paths it supports, such as volume.height_mm.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "grade",
+            "read",
+            "fields"
+          ],
+          "properties": {
+            "grade": {
+              "const": "community"
+            },
+            "kind": {
+              "description": "What was read.",
+              "enum": [
+                "sheet",
+                "manual",
+                "page",
+                "store",
+                "wiki",
+                "repository",
+                "measurement"
+              ]
+            },
+            "publisher": {
+              "description": "The brand that published it.",
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "sha256": {
+              "description": "Of the bytes read, for a document that does not change.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "read": {
+              "description": "The day it was read or measured.",
+              "type": "string",
+              "format": "date"
+            },
+            "note": {
+              "type": "string"
+            },
+            "fields": {
+              "description": "The field paths it supports, such as volume.height_mm.",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        }
+      ]
+    },
+    "sources": {
       "type": "array",
       "items": {
-        "$ref": "common.schema.json#/$defs/evidence"
+        "$ref": "common.schema.json#/$defs/source"
       },
       "minItems": 1
     }

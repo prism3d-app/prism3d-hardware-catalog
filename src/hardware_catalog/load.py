@@ -14,9 +14,12 @@ from typing import Any
 KINDS = {
     "printers": "printer",
     "toolheads": "toolhead",
+    "extruders": "extruder",
+    "hotends": "hotend",
     "nozzles": "nozzle",
     "plates": "plate",
     "material-systems": "material-system",
+    "add-ons": "add-on",
 }
 
 type Entry = dict[str, Any]
@@ -46,6 +49,10 @@ class Catalog:
 
     def ids(self, kind: str) -> set[str]:
         return {str(entry.get("id")) for entry in self.entries.get(kind, {}).values()}
+
+    def entry(self, kind: str, identity: object) -> Entry | None:
+        """The entry of that kind and id, or ``None`` when the catalog has none."""
+        return next((entry for entry in self.entries.get(kind, {}).values() if entry.get("id") == identity), None)
 
     def terms(self, vocabulary: str) -> dict[str, Entry]:
         for contents in self.vocabularies.values():

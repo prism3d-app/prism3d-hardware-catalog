@@ -2,3 +2,10 @@ vocabulary = "nozzle-interfaces"
 
 [terms.example-quick]
 name = "Example quick-change"
+integrates = ["heatbreak"]
+
+[terms.v6]
+name = "V6"
+also_called = ["RepRap M6"]
+thread = "M6x1"
+length_mm = 12.5

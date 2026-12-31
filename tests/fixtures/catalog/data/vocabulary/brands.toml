@@ -2,3 +2,9 @@ vocabulary = "brands"
 
 [terms.example]
 name = "Example"
+
+[terms.opendesign]
+name = "Open Design"
+
+[terms.other]
+name = "Other Parts"

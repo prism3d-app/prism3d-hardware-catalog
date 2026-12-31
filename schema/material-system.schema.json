@@ -10,24 +10,25 @@
     "id",
     "brand",
     "name",
-    "tier",
-    "evidence",
-    "slots"
+    "sources",
+    "form"
   ],
   "properties": {
     "id": {
       "$ref": "common.schema.json#/$defs/slug"
     },
     "brand": {
+      "description": "A term of the brands vocabulary.",
       "$ref": "common.schema.json#/$defs/slug"
     },
     "name": {
-      "description": "The maker's name for it.",
+      "description": "Its maker's name for it.",
       "type": "string",
       "minLength": 1
     },
-    "tier": {
-      "$ref": "common.schema.json#/$defs/tier"
+    "moved_from": {
+      "description": "Ids it had before. An id is never given to another entry.",
+      "$ref": "common.schema.json#/$defs/slugs"
     },
     "identifiers": {
       "$ref": "common.schema.json#/$defs/identifiers"
@@ -40,10 +41,30 @@
     "discontinued": {
       "type": "boolean"
     },
+    "form": {
+      "description": "product: sold by its maker. design: published plans a builder sources parts for.",
+      "enum": [
+        "product",
+        "design"
+      ]
+    },
+    "license": {
+      "description": "For a design: its SPDX license.",
+      "type": "string"
+    },
     "slots": {
       "description": "Spools one unit holds.",
       "type": "integer",
       "minimum": 1
+    },
+    "slot_options": {
+      "description": "For a design built in several sizes: the slot counts it is built with.",
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true
     },
     "filament_diameters_um": {
       "$ref": "common.schema.json#/$defs/filament_diameters"
@@ -74,9 +95,49 @@
         }
       }
     },
-    "fits_printers": {
-      "description": "Printers its own maker states it fits.",
-      "$ref": "common.schema.json#/$defs/slugs"
+    "drying": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "power_w": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "guidance": {
+      "description": "Its maker's advice for a material, keyed by a Prism3D filament catalog type id.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "suitability"
+        ],
+        "properties": {
+          "suitability": {
+            "enum": [
+              "recommended",
+              "possible",
+              "not-recommended"
+            ]
+          }
+        }
+      }
+    },
+    "fit": {
+      "$ref": "common.schema.json#/$defs/fit"
+    },
+    "requires": {
+      "$ref": "common.schema.json#/$defs/requires"
     },
     "capabilities": {
       "$ref": "common.schema.json#/$defs/capabilities"
@@ -84,11 +145,14 @@
     "specs": {
       "$ref": "common.schema.json#/$defs/specs"
     },
+    "links": {
+      "$ref": "common.schema.json#/$defs/links"
+    },
     "aliases": {
       "$ref": "common.schema.json#/$defs/aliases"
     },
-    "evidence": {
-      "$ref": "common.schema.json#/$defs/evidences"
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
     }
   }
 }

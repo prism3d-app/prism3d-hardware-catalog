@@ -1,0 +1,4 @@
+vocabulary = "stores"
+
+[terms.example-store]
+name = "Example Store"

@@ -4,3 +4,10 @@ vocabulary = "plate-formats"
 name = "Example 200 mm"
 width_mm = 200
 depth_mm = 200
+attachment = "magnetic"
+
+[terms.flex-350]
+name = "350 mm flexible sheet"
+width_mm = 350
+depth_mm = 350
+attachment = "magnetic"
