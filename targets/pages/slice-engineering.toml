@@ -1,0 +1,14 @@
+# Pages of Slice Engineering's store that state specifications.
+publisher = "slice-engineering"
+
+[hotends.slice-mosquito]
+name = "Mosquito"
+url = "https://www.sliceengineering.com/products/the-mosquito-hotend"
+
+[hotends.slice-mosquito-magnum]
+name = "Mosquito Magnum"
+url = "https://www.sliceengineering.com/products/mosquito-magnum-hotend"
+
+[hotends.slice-copperhead]
+name = "Copperhead"
+url = "https://www.sliceengineering.com/products/copperhead-hotends"

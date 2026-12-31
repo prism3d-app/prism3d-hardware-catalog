@@ -1,0 +1,10 @@
+# Pages of Bondtech's shop that state specifications.
+publisher = "bondtech"
+
+[hotends.bondtech-lgx-ace-copperhead]
+name = "LGX ACE Copperhead"
+url = "https://www.bondtech.se/product/lgx-ace-copperhead-hotend/"
+
+[extruders.bondtech-lgx-lite]
+name = "LGX Lite"
+url = "https://www.bondtech.se/product/lgx-lite-extruder-no-motor/"

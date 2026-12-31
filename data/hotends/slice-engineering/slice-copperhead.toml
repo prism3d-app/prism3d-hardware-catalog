@@ -1,0 +1,26 @@
+id = "slice-copperhead"
+brand = "slice-engineering"
+name = "Copperhead"
+filament_diameters_um = [1750]
+
+[limits]
+max_nozzle_c = 450
+max_flow_mm3_s = 33
+
+[heater]
+power_w = 50
+voltages_v = [12, 24]
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "slice-engineering"
+url = "https://www.sliceengineering.com/products/copperhead-hotends"
+read = "2026-12-31"
+
+[sources.quotes]
+"filament_diameters_um" = "Filament Diameter: 1.75 mm"
+"limits.max_nozzle_c" = "Temperature Rating: 450°C"
+"limits.max_flow_mm3_s" = "Maximum Flow Rate Capacity: 33 mm3/s"
+"heater.power_w" = "Maximum Heating Power: 50 W (12 or 24 V)"
+"heater.voltages_v" = "Maximum Heating Power: 50 W (12 or 24 V)"

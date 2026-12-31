@@ -6,3 +6,15 @@ name = "Bambu Lab"
 
 [terms.biqu]
 name = "BIQU"
+
+[terms.bondtech]
+name = "Bondtech"
+
+[terms.flashforge]
+name = "Flashforge"
+
+[terms.slice-engineering]
+name = "Slice Engineering"
+
+[terms.sovol]
+name = "Sovol"

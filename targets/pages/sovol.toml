@@ -1,0 +1,14 @@
+# Pages of Sovol's store that state specifications. An entry's id is its table's name.
+publisher = "sovol"
+
+[printers.sovol-sv08]
+name = "SV08"
+url = "https://www.sovol3d.com/products/sovol-sv08-3d-printer"
+
+[printers.sovol-sv08-max]
+name = "SV08 Max"
+url = "https://www.sovol3d.com/products/sovol-sv08-max-3d-printer"
+
+[printers.sovol-m1d]
+name = "M1D"
+url = "https://www.sovol3d.com/products/sovol-m1d-3d-printer"
