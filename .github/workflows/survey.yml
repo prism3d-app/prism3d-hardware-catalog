@@ -28,7 +28,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync --locked
       - env:
-          URLS: ${{ inputs.urls || 'https://www.sovol3d.com/products/sovol-sv08-max-3d-printer https://www.sovol3d.com/products/sovol-m1d-3d-printer https://www.flashforge.com/products/flashforge-ad5x-3d-printer https://www.flashforge.com/products/adventurer-5m-pro-3d-printer https://www.sliceengineering.com/products/mosquito-magnum-hotend https://www.sliceengineering.com/products/copperhead-hotends https://www.bondtech.se/product/lgx-lite-extruder-no-motor/ https://www.bondtech.se/product/lgx-ace-copperhead-hotend/' }}
+          URLS: ${{ inputs.urls || 'https://www.phaetus.com/products/rapido2 https://www.phaetus.com/products/rapido-plus-hotend-2 https://www.phaetus.com/products/dragon-hotend-st https://www.phaetus.com/products/apus-2-extruder%C2%AE https://www.phaetus.com/products/dxc-extruder https://www.phaetus.com/products/conch-hotend%E2%84%A2-plus-x1-p1-series https://biqu.equipment/products/biqu-h2-v2-0-extruder https://biqu.equipment/products/h2-v2x https://biqu.equipment/products/biqu-hurakan-diy-3d-printer https://darkmoon3d.com/products/darkmoon-g10-garolite-build-plate-for-prusa-printers https://darkmoon3d.com/products/darkmoon-lux-build-plate https://darkmoon3d.com/products/bambu-lab-satin-build-plate' }}
         run: |
           set -f
           uv run python -m scripts.survey $URLS | tee -a "$GITHUB_STEP_SUMMARY"

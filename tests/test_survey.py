@@ -48,3 +48,11 @@ def test_main_wants_an_address(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sys, "argv", ["survey"])
     with pytest.raises(SystemExit, match="usage"):
         survey.main()
+
+
+def test_a_row_of_labelled_cells_states_each() -> None:
+    cell = "<td><span>{}</span> <span>{}</span></td>"
+    paired = "<tr>" + cell.format("Net Weight", "18 kg") + cell.format("Nozzle Diameter", "0.4 mm") + "</tr>"
+    split = "<tr>" + cell.format("Build", "Volume") + cell.format("256", "mm") + "</tr>"
+    assert page_rows.rows(paired.encode()) == [("Net Weight", "18 kg"), ("Nozzle Diameter", "0.4 mm")]
+    assert page_rows.rows(split.encode()) == [("Build Volume", "256 mm")]

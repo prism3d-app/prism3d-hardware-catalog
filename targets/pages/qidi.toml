@@ -1,0 +1,14 @@
+# Pages of QIDI's store that state specifications.
+publisher = "qidi"
+
+[printers.qidi-q2]
+name = "Q2"
+url = "https://qidi3d.com/products/qidi-q2"
+
+[printers.qidi-q2c]
+name = "Q2C"
+url = "https://qidi3d.com/products/q2c"
+
+[printers.qidi-q1-pro]
+name = "Q1 Pro"
+url = "https://qidi3d.com/products/q1-pro-3d-printer"
