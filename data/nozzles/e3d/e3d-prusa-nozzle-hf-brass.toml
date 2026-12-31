@@ -38,6 +38,7 @@ level = "not-compatible"
 level = "not-compatible"
 
 [specs]
+weight = { value = 5.52, unit = "g" }
 internal-channels = { value = 4 }
 
 [[links]]
@@ -70,3 +71,16 @@ publisher = "prusa"
 url = "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993"
 read = "2026-12-31"
 fields = ["abrasive_rated"]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/prusa-support-high-flow-brass-nextruder-nozzles"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "specs.weight",
+]

@@ -1,0 +1,33 @@
+id = "e3d-v6-diamondback"
+brand = "e3d"
+name = "DiamondBack V6 Nozzle"
+interface = "v6"
+abrasive_rated = true
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[specs]
+weight = { value = 2, unit = "g" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/diamondback-support-diamondback-v6-nozzle"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "abrasive_rated",
+  "specs.weight",
+]

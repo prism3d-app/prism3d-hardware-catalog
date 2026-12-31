@@ -1,0 +1,40 @@
+id = "e3d-volcano-nozzle-x"
+brand = "e3d"
+name = "Volcano Nozzle X"
+interface = "volcano"
+abrasive_rated = true
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.8, unit = "mm" }
+
+[[variants]]
+diameter = { value = 1.0, unit = "mm" }
+
+[[variants]]
+diameter = { value = 1.2, unit = "mm" }
+
+[limits]
+max_nozzle = { value = 500, unit = "degC" }
+
+[specs]
+supported-filament-diameters = { value = [1.75, 2.85], unit = "mm" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/e3d-classics-support-volcano-nozzles"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "abrasive_rated",
+  "specs.supported-filament-diameters",
+]

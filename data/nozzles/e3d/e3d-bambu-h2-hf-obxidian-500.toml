@@ -1,0 +1,57 @@
+id = "e3d-bambu-h2-hf-obxidian-500"
+brand = "e3d"
+name = "H2/P2/X2/A2 High Flow ObXiDian 500 HotEnd"
+interface = "bambu-h2-p2"
+coating = "ObXiDian 500"
+abrasive_rated = true
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+flow = "high-flow"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+flow = "high-flow"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[limits]
+max_nozzle = { value = 500, unit = "degC" }
+
+[fit.bambu-h2c]
+level = "drop-in"
+
+[fit.bambu-h2d]
+level = "drop-in"
+
+[fit.bambu-h2s]
+level = "drop-in"
+
+[fit.bambu-p2s]
+level = "drop-in"
+
+[fit.bambu-x2d]
+level = "drop-in"
+
+[fit.bambu-a2l]
+level = "drop-in"
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/bambu-lab-support-h2-p2-high-flow-obxidian-500-hotend"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "abrasive_rated",
+  "coating",
+  "fit.bambu-h2c",
+  "fit.bambu-h2d",
+  "fit.bambu-h2s",
+  "fit.bambu-p2s",
+  "fit.bambu-x2d",
+  "fit.bambu-a2l",
+]

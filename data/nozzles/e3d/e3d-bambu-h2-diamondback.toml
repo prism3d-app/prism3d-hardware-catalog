@@ -1,0 +1,57 @@
+id = "e3d-bambu-h2-diamondback"
+brand = "e3d"
+name = "DiamondBack H2/P2/X2/A2 HotEnd"
+interface = "bambu-h2-p2"
+abrasive_rated = true
+
+[[variants]]
+diameter = { value = 0.2, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.8, unit = "mm" }
+
+[limits]
+max_nozzle = { value = 350, unit = "degC" }
+
+[fit.bambu-h2c]
+level = "drop-in"
+
+[fit.bambu-h2d]
+level = "drop-in"
+
+[fit.bambu-h2s]
+level = "drop-in"
+
+[fit.bambu-p2s]
+level = "drop-in"
+
+[fit.bambu-x2d]
+level = "drop-in"
+
+[fit.bambu-a2l]
+level = "drop-in"
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/diamondback-h2-p2-hotend"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "abrasive_rated",
+  "fit.bambu-h2c",
+  "fit.bambu-h2d",
+  "fit.bambu-h2s",
+  "fit.bambu-p2s",
+  "fit.bambu-x2d",
+  "fit.bambu-a2l",
+]

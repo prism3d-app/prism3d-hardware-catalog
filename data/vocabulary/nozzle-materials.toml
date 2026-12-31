@@ -17,3 +17,6 @@ description = "Solid polycrystalline diamond tip insert."
 [terms.nitrocarburized-steel]
 name = "Nitrocarburized steel"
 description = "Surface-hardened nitrocarburized steel."
+
+[terms.plated-copper]
+name = "Plated copper"

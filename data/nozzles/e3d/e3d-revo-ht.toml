@@ -1,0 +1,37 @@
+id = "e3d-revo-ht"
+brand = "e3d"
+name = "Revo HT Nozzle"
+interface = "revo"
+abrasive_rated = false
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.8, unit = "mm" }
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[limits]
+max_nozzle = { value = 500, unit = "degC" }
+
+[specs]
+weight = { value = 8, unit = "g" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/revo-support-ht-nozzles"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "abrasive_rated",
+  "specs.weight",
+]
