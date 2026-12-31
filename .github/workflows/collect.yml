@@ -1,0 +1,28 @@
+name: collect
+run-name: collect (dry run)
+# Reads the specification sheets the catalog cites and says where the reader and the entries differ.
+# Read-only: it proposes and changes nothing yet. The report is in the run's summary.
+on:
+  schedule:
+    - cron: "47 7 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/collect.yml, scripts/collect.py, src/hardware_catalog/bambu_sheet.py]
+permissions:
+  contents: read
+concurrency: collect
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - shell: bash
+        run: uv run python -m scripts.collect | tee -a "$GITHUB_STEP_SUMMARY"
