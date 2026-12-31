@@ -2,49 +2,39 @@ id = "bambu-ams-2-pro"
 brand = "bambu-lab"
 name = "AMS 2 Pro"
 form = "product"
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 
 [spool]
-min_diameter_mm = 197
-max_diameter_mm = 202
-min_width_mm = 50
-max_width_mm = 68
+diameter = { min = 197, max = 202, unit = "mm" }
+width = { min = 50, max = 68, unit = "mm" }
 
 [drying]
-max_c = 65
+max_temperature = { value = 65, unit = "degC" }
 
 [capabilities.filament-drying]
 availability = "stock"
 
-[specs.dimensions]
-value = "372*280*226"
-unit = "mm"
-
-[specs.weight]
-value = 2.5
-unit = "kg"
-
-[specs.housing-material]
-value = "ABS/PC"
-
-[specs.power-input]
-value = "24 V 4 A"
+[specs]
+dimensions = { value = [372, 280, 226], unit = "mm" }
+weight = { value = 2.5, unit = "kg" }
+housing-material = { value = "ABS/PC" }
+power-input = { value = "24 V 4 A" }
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "bambu-lab"
 url = "https://store.bblcdn.com/s3/default/02bc9c24b207476a9608a314b8039509/AMS_2_Pro-EN.pdf"
 sha256 = "8473dcf905c0414d726120dd0a854116e91b27f7203e12cdbc8f117005bb5e24"
 read = "2026-12-30"
-
-[sources.quotes]
-form = "AMS 2 Pro Spec Sheet"
-filament_diameters_um = "Filament Diameter 1.75 mm"
-spool = "Spool Dimension Width: 50 mm-68 mm Diameter: 197 mm-202 mm"
-drying = "Drying Highest Temperature 65 °C"
-"capabilities.filament-drying" = "Drying Highest Temperature 65 °C"
-"specs.dimensions" = "Dimensions 372*280*226 mm³"
-"specs.weight" = "Net Weight 2.5 kg"
-"specs.housing-material" = "Housing Material ABS/PC"
-"specs.power-input" = "Power Input 24 V 4 A"
+fields = [
+  "form",
+  "filament_diameters",
+  "spool",
+  "drying",
+  "capabilities.filament-drying",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.housing-material",
+  "specs.power-input",
+]

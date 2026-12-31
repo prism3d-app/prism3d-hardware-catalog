@@ -1,31 +1,30 @@
 id = "slice-mosquito-magnum"
 brand = "slice-engineering"
 name = "Mosquito Magnum"
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 
 [limits]
-max_nozzle_c = 500
-max_flow_mm3_s = 40
+max_nozzle = { value = 500, unit = "degC" }
+max_flow = { value = 40, unit = "mm3/s" }
 
 [heater]
-power_w = 50
-voltages_v = [12, 24]
+power = { value = 50, unit = "W" }
+voltages = { value = [12, 24], unit = "V" }
 
-[specs.dimensions]
-value = "27*18*41"
-unit = "mm"
+[specs]
+dimensions = { value = [27, 18, 41], unit = "mm" }
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "slice-engineering"
 url = "https://www.sliceengineering.com/products/mosquito-magnum-hotend"
 read = "2026-12-31"
-
-[sources.quotes]
-"specs.dimensions" = "Dimensions: 27 x 18 x 41 mm"
-"filament_diameters_um" = "Filament Diameter: 1.75 mm"
-"limits.max_nozzle_c" = "Temperature Rating: 500°C"
-"limits.max_flow_mm3_s" = "Maximum Flow Rate Capacity: 40 mm3/s"
-"heater.power_w" = "Maximum Heating Power: 50 W (12 or 24 V)"
-"heater.voltages_v" = "Maximum Heating Power: 50 W (12 or 24 V)"
+fields = [
+  "specs.dimensions",
+  "filament_diameters",
+  "limits.max_nozzle",
+  "limits.max_flow",
+  "heater.power",
+  "heater.voltages",
+]

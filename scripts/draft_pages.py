@@ -2,7 +2,7 @@
 
 ``python -m scripts.draft_pages [catalog root]`` reads the pages ``targets/pages/*.toml`` lists that
 have no entry yet, and writes ``data/<kind>/<brand>/<id>.toml`` for each, holding only what was read,
-each value quoted.
+each value naming the page.
 """
 
 from __future__ import annotations
@@ -13,13 +13,14 @@ import sys
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any
 
 from hardware_catalog import manual_rows, page_rows, page_specs, site_terms
 from hardware_catalog.bambu_sheet import Read
 from hardware_catalog.load import Catalog, load
 from scripts.check_access import NotAsked, Reader
 from scripts.discover import body
-from scripts.draft import tables, toml_value
+from scripts.draft import grade, nested, toml
 
 #: A page that states fewer values than this is not worth an entry.
 FEWEST = 2
@@ -64,30 +65,21 @@ def _manual(url: str) -> bool:
     return url.endswith(".pdf")
 
 
-def entry(
-    page: Page, read: dict[str, Read], *, units: dict[str, str], day: datetime.date, document: bytes = b""
-) -> str:
-    """The entry's file, from a page's or a manual's values."""
-    head = f'id = "{page.identity}"\nbrand = "{page.brand}"\nname = {toml_value(page.name)}\n'
+def entry(page: Page, read: dict[str, Read], *, by: str, day: datetime.date, document: bytes = b"") -> str:
+    """The entry's file, from a page's or a manual's values. ``by`` is the grade of who states them."""
     product = page.kind == "printers"
-    head += 'form = "product"\n' if product else ""
-    top = {path: found for path, found in read.items() if path == "filament_diameters_um"}
-    head += "".join(f"{path} = {toml_value(found.value)}\n" for path, found in top.items())
-    kind = "manual" if _manual(page.url) else "wiki" if page.wiki else "store"
-    digest = f'sha256 = "{hashlib.sha256(document).hexdigest()}"\n' if _manual(page.url) else ""
-    source = f'kind = "{kind}"\npublisher = "{page.publisher}"\nurl = {toml_value(page.url)}\n'
-    source += f'{digest}read = "{day.isoformat()}"\n'
-    quoted = f'\n[[sources]]\ngrade = "quoted"\n{source}\n[sources.quotes]\n'
-    quoted += "".join(f"{toml_value(path)} = {toml_value(found.quote)}\n" for path, found in read.items())
+    head: dict[str, Any] = {"id": page.identity, "brand": page.brand, "name": page.name}
     # That it is a product its maker sells is what the page shows.
-    linked = f'\n[[sources]]\ngrade = "linked"\n{source}fields = ["form"]\n' if product else ""
-    rest = {path: found for path, found in read.items() if path not in top}
-    return head + "".join(tables(rest, units)) + quoted + linked
+    head |= {"form": "product"} if product else {}
+    kind = "manual" if _manual(page.url) else "wiki" if page.wiki else "store"
+    source: dict[str, Any] = {"grade": by, "kind": kind, "publisher": page.publisher, "url": page.url}
+    source |= {"sha256": hashlib.sha256(document).hexdigest()} if _manual(page.url) else {}
+    source |= {"read": day.isoformat(), "fields": [*read, *(["form"] if product else [])]}
+    return toml(head | nested(read) | {"sources": [source]})
 
 
 def drafts(reader: Reader, catalog: Catalog, day: datetime.date) -> tuple[dict[Path, str], list[str]]:
     """Each entry to add, by its path under the catalog, and what could not be read."""
-    units = {name: str(term.get("unit", "")) for name, term in catalog.terms("properties").items()}
     written: dict[Path, str] = {}
     failed: list[str] = []
     for page in pages(catalog.root):
@@ -102,7 +94,8 @@ def drafts(reader: Reader, catalog: Catalog, day: datetime.date) -> tuple[dict[P
             continue
         if len(read) >= FEWEST:
             path = Path("data") / page.kind / page.brand / f"{page.identity}.toml"
-            written[path] = entry(page, read, units=units, day=day, document=document)
+            by = grade(catalog, page.brand, page.publisher)
+            written[path] = entry(page, read, by=by, day=day, document=document)
     return written, failed
 
 

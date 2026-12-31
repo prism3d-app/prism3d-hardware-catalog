@@ -6,6 +6,7 @@ name = "Bambu Lab"
 
 [terms.biqu]
 name = "BIQU"
+published_by = ["bigtreetech"]
 
 [terms.bondtech]
 name = "Bondtech"

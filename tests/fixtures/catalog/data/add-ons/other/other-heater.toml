@@ -3,23 +3,23 @@ brand = "other"
 name = "Other Chamber Heater"
 category = "chamber-heater"
 revision = "V1.1"
-power_w = 300
+power = { value = 300, unit = "W" }
 requires = [{ kind = "add-ons", id = "other-enclosure" }]
 
 [provides.chamber-heater]
 availability = "stock"
 
 [limits]
-max_chamber_c = 60
+max_chamber = { value = 60, unit = "degC" }
 
 [fit.example-two]
 level = "drop-in"
 condition = "With the Other Enclosure."
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "other"
 url = "https://example.com/other/product"
 read = "2026-12-30"
-fields = ["category", "revision", "power_w", "requires", "provides", "limits", "fit"]
+fields = ["category", "revision", "power", "requires", "provides", "limits", "fit"]

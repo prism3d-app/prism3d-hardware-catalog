@@ -56,19 +56,16 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "max_chamber_c": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1000
+        "max_chamber": {
+          "$ref": "common.schema.json#/$defs/temperature"
         },
-        "min_ambient_c": {
-          "type": "number"
+        "min_ambient": {
+          "$ref": "common.schema.json#/$defs/temperature"
         }
       }
     },
-    "power_w": {
-      "type": "number",
-      "exclusiveMinimum": 0
+    "power": {
+      "$ref": "common.schema.json#/$defs/power"
     },
     "fit": {
       "$ref": "common.schema.json#/$defs/fit"

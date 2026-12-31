@@ -59,9 +59,17 @@
             },
             "uniqueItems": true
           },
-          "unit": {
-            "description": "properties: the unit its values are in.",
-            "type": "string"
+          "published_by": {
+            "description": "brands: others whose documents are its own, such as a parent company.",
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            "uniqueItems": true
+          },
+          "quantity": {
+            "description": "properties: what its values measure. Left out for a term or a count.",
+            "$ref": "common.schema.json#/$defs/quantity"
           },
           "chemistry": {
             "description": "surfaces: what the coating is, where its maker says.",
@@ -75,17 +83,14 @@
               "satin"
             ]
           },
-          "width_mm": {
-            "type": "number",
-            "exclusiveMinimum": 0
+          "width": {
+            "$ref": "common.schema.json#/$defs/length"
           },
-          "depth_mm": {
-            "type": "number",
-            "exclusiveMinimum": 0
+          "depth": {
+            "$ref": "common.schema.json#/$defs/length"
           },
-          "diameter_mm": {
-            "type": "number",
-            "exclusiveMinimum": 0
+          "diameter": {
+            "$ref": "common.schema.json#/$defs/length"
           },
           "attachment": {
             "description": "plate-formats: how the plate is held.",
@@ -104,13 +109,11 @@
             "description": "nozzle-interfaces: such as M6x1.",
             "type": "string"
           },
-          "thread_length_mm": {
-            "type": "number",
-            "exclusiveMinimum": 0
+          "thread_length": {
+            "$ref": "common.schema.json#/$defs/length"
           },
-          "length_mm": {
-            "type": "number",
-            "exclusiveMinimum": 0
+          "length": {
+            "$ref": "common.schema.json#/$defs/length"
           },
           "integrates": {
             "description": "nozzle-interfaces: what a nozzle of it has built in.",

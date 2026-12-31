@@ -75,7 +75,7 @@ def test_the_catalog_has_exactly_the_published_schema(catalog: Path, tmp_path: P
     )
 
 
-def test_every_entry_is_a_row_with_its_values_graded(catalog: Path, tmp_path: Path) -> None:
+def test_every_entry_is_a_row(catalog: Path, tmp_path: Path) -> None:
     out = tmp_path / "out"
     publish(catalog, out, VERSION, REVISION)
 
@@ -83,14 +83,86 @@ def test_every_entry_is_a_row_with_its_values_graded(catalog: Path, tmp_path: Pa
     assert ids == sorted(ids)
     assert len(ids) == 12
     assert rows(out, "select count(*) from hardware where kind = 'printer'") == [(3,)]
+    assert rows(out, "select kind, brand_id, discontinued from hardware where id = 'example-nozzle'") == [
+        ("nozzle", "example", 0)
+    ]
 
-    [(brand, name, discontinued, entry, grades)] = rows(
-        out, "select brand_id, name, discontinued, entry, grades from hardware where id = 'example-nozzle'"
+
+def values(out: Path, identity: str, field: str, variant: str = "") -> list[Any]:
+    return rows(
+        out,
+        "select item, number, number_max, unit, text from hardware_values"
+        f" where hardware_id = '{identity}' and variant = '{variant}' and field = '{field}' order by item",
     )
-    whole = json.loads(entry)
-    assert (brand, name, discontinued) == (whole["brand"], whole["name"], 0)
-    assert whole["sources"][0]["read"] == "2026-12-30"
-    assert json.loads(grades)["interface"] == "quoted"
+
+
+def test_every_value_is_a_row_in_one_unit_for_its_quantity(catalog: Path, tmp_path: Path) -> None:
+    path = catalog / "data/printers/example/example-two.toml"
+    text = path.read_text().replace('value = 12.5, unit = "kg"', 'value = 12500, unit = "g", conditions = "empty"')
+    path.write_text(text)
+    out = tmp_path / "out"
+    publish(catalog, out, VERSION, REVISION)
+
+    assert values(out, "example-two", "specs.weight") == [(0, 12500.0, None, "g", None)]
+    assert rows(out, "select conditions from hardware_values where field = 'specs.weight' and conditions > ''") == [
+        ("empty",)
+    ]
+    assert values(out, "example-two", "motion") == [(0, None, None, None, "corexy")]
+    assert values(out, "example-two", "tools.positions") == [(0, 2.0, None, None, None)]
+    assert values(out, "example-two", "volume.outline.polygon.x") == [
+        (item, x, None, "mm", None) for item, x in enumerate([0.0, 200.0, 200.0, 0.0])
+    ]
+    # Stated to have none.
+    assert values(out, "example-two", "volume.keep_outs") == [(0, None, None, "mm", None)]
+    assert values(out, "example-feeder", "spool.diameter") == [(0, None, 200.0, "mm", None)]
+    assert values(out, "other-hotend", "heater.voltages") == [(0, 12.0, None, "V", None), (1, 24.0, None, "V", None)]
+    assert values(out, "example-nozzle", "variants.diameter") == [
+        (0, 0.4, None, "mm", None),
+        (1, 0.8, None, "mm", None),
+    ]
+    assert values(out, "open-cube", "volume.height", "350") == [(0, 330.0, None, "mm", None)]
+    assert values(out, "example-two", "links.url") == [(0, None, None, None, "https://example.com/store/example-two")]
+    # A release says nothing of how an entry states a number.
+    assert {unit for (unit,) in rows(out, "select unit from hardware_values")} <= {
+        None,
+        "mm",
+        "degC",
+        "g",
+        "W",
+        "V",
+        "mm3/s",
+    }
+
+
+def test_several_polygons_are_numbered(catalog: Path, tmp_path: Path) -> None:
+    path = catalog / "data/printers/example/example-two.toml"
+    text = path.read_text().replace("keep_outs = { value = [],", "keep_outs = { value = [[[0, 0], [9, 0], [9, 9]]],")
+    path.write_text(text)
+    out = tmp_path / "out"
+    publish(catalog, out, VERSION, REVISION)
+
+    assert values(out, "example-two", "volume.keep_outs.0.y") == [
+        (item, y, None, "mm", None) for item, y in enumerate([0.0, 0.0, 9.0])
+    ]
+
+
+def test_every_value_names_its_sources_and_who_says_so(catalog: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    publish(catalog, out, VERSION, REVISION)
+
+    found = rows(
+        out,
+        "select grade, publisher, note from hardware_value_sources join hardware_sources using (source_id)"
+        " where hardware_id = 'example-two' and field = 'specs.weight'",
+    )
+    assert found == [("user-reported", None, "Weighed by an owner.")]
+    # Links, aliases and other names for a thing are not facts about it; the rest is sourced.
+    unsourced = rows(
+        out,
+        "select distinct field from hardware_values v where not exists (select 1 from hardware_value_sources s"
+        " where (s.hardware_id, s.variant, s.field, s.item) = (v.hardware_id, v.variant, v.field, v.item))",
+    )
+    assert all(field.startswith(("links.", "aliases.")) for (field,) in unsourced)
 
 
 def test_what_a_part_fits_is_a_row_for_each_printer_and_size(catalog: Path, tmp_path: Path) -> None:
@@ -160,7 +232,7 @@ def test_the_repository_publishes(tmp_path: Path) -> None:
     described = publish(ROOT, out, VERSION, REVISION)
 
     assert rows(out, "select count(*) from hardware") == [(sum(described["kinds"].values()),)]
-    assert all(json.loads(grades) for (grades,) in rows(out, "select grades from hardware"))
+    assert rows(out, "select distinct grade from hardware_value_sources") == [("official",)]
 
 
 def test_a_catalog_with_a_problem_is_not_published(catalog: Path, tmp_path: Path) -> None:

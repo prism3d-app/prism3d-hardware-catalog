@@ -4,24 +4,13 @@ name = "SV08 Max"
 form = "product"
 
 [limits]
-max_nozzle_c = 300
-max_bed_c = 100
+max_nozzle = { value = 300, unit = "degC" }
+max_bed = { value = 100, unit = "degC" }
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "sovol"
 url = "https://www.sovol3d.com/products/sovol-sv08-max-3d-printer"
 read = "2026-12-31"
-
-[sources.quotes]
-"limits.max_nozzle_c" = "Nozzle Temperature: ≤300℃ (572℉)"
-"limits.max_bed_c" = "Hot bed Temperature: ≤100℃ (212℉)"
-
-[[sources]]
-grade = "linked"
-kind = "store"
-publisher = "sovol"
-url = "https://www.sovol3d.com/products/sovol-sv08-max-3d-printer"
-read = "2026-12-31"
-fields = ["form"]
+fields = ["limits.max_nozzle", "limits.max_bed", "form"]

@@ -10,8 +10,7 @@ label = "GripTex"
 [sides.a.guidance.pla]
 suitability = "recommended"
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 65
+bed_temperature = { min = 45, max = 65, unit = "degC" }
 
 [sides.b]
 surface = "smooth-pei"
@@ -24,22 +23,16 @@ adhesive = "required"
 level = "not-compatible"
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "example"
 url = "https://example.com/example/specs.pdf"
 sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 read = "2026-12-30"
-
-[sources.quotes]
-format = "For 200 mm Example beds"
-"sides.a.surface" = "Textured PEI on one side"
-"sides.a.label" = "GripTex"
-"sides.b.surface" = "smooth PEI on the other"
-"fit.open-cube" = "Not for other printers"
+fields = ["format", "sides.a.surface", "sides.a.label", "sides.b.surface", "fit.open-cube"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "example"
 url = "https://example.com/example/product"

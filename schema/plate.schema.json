@@ -98,15 +98,8 @@
                     "required"
                   ]
                 },
-                "bed_min_c": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 1000
-                },
-                "bed_max_c": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 1000
+                "bed_temperature": {
+                  "$ref": "common.schema.json#/$defs/temperature_range"
                 }
               }
             }
@@ -144,9 +137,8 @@
           "discontinued": {
             "type": "boolean"
           },
-          "thickness_mm": {
-            "type": "number",
-            "exclusiveMinimum": 0
+          "thickness": {
+            "$ref": "common.schema.json#/$defs/length"
           },
           "fit": {
             "$ref": "common.schema.json#/$defs/fit"
@@ -157,18 +149,15 @@
         }
       }
     },
-    "thickness_mm": {
-      "type": "number",
-      "exclusiveMinimum": 0
+    "thickness": {
+      "$ref": "common.schema.json#/$defs/length"
     },
     "limits": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "max_bed_c": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1000
+        "max_bed": {
+          "$ref": "common.schema.json#/$defs/temperature"
         }
       }
     },

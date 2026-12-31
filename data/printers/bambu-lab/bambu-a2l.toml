@@ -4,45 +4,28 @@ name = "A2L"
 form = "product"
 
 [volume]
-height_mm = 325
+height = { value = 325, unit = "mm" }
 
 [volume.outline]
-polygon_mm = [[0, 0], [330, 0], [330, 320], [0, 320]]
+polygon = { value = [[0, 0], [330, 0], [330, 320], [0, 320]], unit = "mm" }
 
 [limits]
-max_acceleration_mm_s2 = 10000
-max_nozzle_c = 300
-max_bed_c = 80
-max_speed_mm_s = 500
-max_flow_mm3_s = 28
+max_acceleration = { value = 10, unit = "m/s2" }
+max_nozzle = { value = 300, unit = "degC" }
+max_bed = { value = 80, unit = "degC" }
+max_speed = { value = 500, unit = "mm/s" }
+max_flow = { value = 28, unit = "mm3/s" }
 
-[specs.dimensions]
-value = "544*529*505"
-unit = "mm"
-
-[specs.weight]
-value = 12.8
-unit = "kg"
-
-[specs.extruder-gear-material]
-value = "Hardened Steel"
-
-[specs.nozzle-material]
-value = "Stainless Steel"
-
-[specs.supported-nozzle-diameters]
-value = "0.2, 0.4, 0.6, 0.8"
-unit = "mm"
-
-[specs.filament-diameter]
-value = 1.75
-unit = "mm"
-
-[specs.included-build-plate]
-value = "Textured PEI Plate"
-
-[specs.supported-build-plates]
-value = "Textured PEI plate, Engineering Plate, Cool Plate SuperTack"
+[specs]
+dimensions = { value = [544, 529, 505], unit = "mm" }
+weight = { value = 12.8, unit = "kg" }
+extruder-gear-material = { value = "Hardened Steel" }
+nozzle-material = { value = "Stainless Steel" }
+supported-nozzle-diameters = { value = [0.2, 0.4, 0.6, 0.8], unit = "mm" }
+filament-diameter = { value = 1.75, unit = "mm" }
+included-build-plate = { value = "Textured PEI Plate" }
+supported-build-plates = { value = "Textured PEI plate, Engineering Plate, Cool Plate SuperTack" }
+max-power = { value = 1000, unit = "W", conditions = "at 220 V; 1000 W at 110 V" }
 
 [capabilities.part-cooling-fan]
 availability = "stock"
@@ -59,43 +42,38 @@ availability = "stock"
 [capabilities.filament-tangle-sensor]
 availability = "stock"
 
-[specs.max-power]
-value = 1000
-unit = "W"
-conditions = "at 220 V; 1000 W at 110 V"
-
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "bambu-lab"
 url = "https://store.bblcdn.com/s7/mqxkp/c59dc3c5d00e4c8284872e2304018c4f/npdf.pdf"
 sha256 = "abda03fbba296bf1d04a8833d9444b642531685b447845509c57a7f97e13394f"
 read = "2026-12-31"
-
-[sources.quotes]
-"limits.max_acceleration_mm_s2" = "Max Acceleration of Toolhead 10 m/s²"
-"capabilities.filament-tangle-sensor" = "Filament Tangle Sensor Supported"
-"specs.max-power" = "Max Power* High-voltage Version: 1000 W@220 V Low-voltage Version: 1000 W@110 V"
-"volume" = "Build Volume (W*D*H) 330*320*325 mm"
-"specs.dimensions" = "Physical Dimensions 544*529*505 mm"
-"specs.weight" = "Net Weight 12.8 kg"
-"specs.extruder-gear-material" = "Extruder Gear Hardened Steel"
-"specs.nozzle-material" = "Nozzle Stainless Steel"
-"limits.max_nozzle_c" = "Max Nozzle Temperature 300 ℃"
-"specs.supported-nozzle-diameters" = "Supported Nozzle Diameter 0.2 mm, 0.4 mm, 0.6 mm, 0.8 mm"
-"specs.filament-diameter" = "Filament Diameter 1.75 mm"
-"specs.included-build-plate" = "Included Build Plate Type Textured PEI Plate"
-"specs.supported-build-plates" = "Supported Build Plate Type Textured PEI plate, Engineering Plate, Cool Plate SuperTack"
-"limits.max_bed_c" = "Max Heatbed Temperature 80 ℃"
-"limits.max_speed_mm_s" = "Max Speed of Toolhead 500 mm/s"
-"limits.max_flow_mm3_s" = "Max Flow for Hotend 28 mm³/s (Test parameters: 150 mm round model with a single outer wall; Bambu Lab PLA Basic; 220 °C printing temperature)"
-"capabilities.part-cooling-fan" = "Part Cooling Fan Closed Loop Control"
-"capabilities.camera" = "Camera Low-frame-rate camera, up to 1080P, supports timelapse photography"
-"capabilities.filament-runout-sensor" = "Filament Run Out Sensor Supported"
-"capabilities.power-loss-recovery" = "Power Loss Recovery Supported"
+fields = [
+  "limits.max_acceleration",
+  "capabilities.filament-tangle-sensor",
+  "specs.max-power",
+  "volume",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.extruder-gear-material",
+  "specs.nozzle-material",
+  "limits.max_nozzle",
+  "specs.supported-nozzle-diameters",
+  "specs.filament-diameter",
+  "specs.included-build-plate",
+  "specs.supported-build-plates",
+  "limits.max_bed",
+  "limits.max_speed",
+  "limits.max_flow",
+  "capabilities.part-cooling-fan",
+  "capabilities.camera",
+  "capabilities.filament-runout-sensor",
+  "capabilities.power-loss-recovery",
+]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "bambu-lab"
 url = "https://us.store.bambulab.com/products/a2l"
