@@ -82,16 +82,19 @@ KNOWN: dict[str, list[tuple[str, Parse]]] = {
         (r"build volume", _volume),
         (r"print size \(w\*d\*h\)", _volume),
         (r"printer (size|dimensions)", _box),
-        (r"(max )?(printing )?speed|max printing speed|max speed of tool head", _SPEED),
-        (r"(max )?acceleration", _ACCELERATION),
-        (r"(print head |nozzle )temperature", _temperature("limits.max_nozzle_c")),
-        (r"hot ?bed temperature", _temperature("limits.max_bed_c")),
+        (r"(max )?(printing )?speed|max printing speed|max speed of tool head|max\.? travel speed", _SPEED),
+        (r"(max\.? )?acceleration", _ACCELERATION),
+        (r"(print head |nozzle )temperature|max\.? extruder temperature", _temperature("limits.max_nozzle_c")),
+        (r"hot ?bed temperature|max\.? platform temperature", _temperature("limits.max_bed_c")),
         (r"filament diameter", _only(rf"{_NUMBER}\s*mm", "specs.filament-diameter")),
         (r"default nozzle diameter", _only(rf"{_NUMBER}\s*mm\b.*", "specs.included-nozzle-diameter")),
-        # A diameter with the others sold beside it: the first is the one fitted.
+        # A diameter with the others sold beside it, or marked as the default: the one fitted.
         (
             r"nozzle diameter",
-            _only(rf"{_NUMBER}\s*mm\s*[(\uff08].*[Oo]ptional[)\uff09]", "specs.included-nozzle-diameter"),
+            _only(
+                rf"{_NUMBER}\s*mm\s*(?:\[?default\b.*|[(\uff08].*[Oo]ptional[)\uff09])",
+                "specs.included-nozzle-diameter",
+            ),
         ),
         (r"net weight", _only(rf"{_NUMBER}\s*kg", "specs.weight")),
         (r"rated power", _only(rf"{_NUMBER}\s*W", "specs.rated-power")),

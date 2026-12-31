@@ -1,0 +1,50 @@
+id = "flashforge-adventurer-5m"
+brand = "flashforge"
+name = "Adventurer 5M"
+form = "product"
+
+[volume]
+height_mm = 220
+
+[volume.outline]
+polygon_mm = [[0, 0], [220, 0], [220, 220], [0, 220]]
+
+[limits]
+max_acceleration_mm_s2 = 20000
+max_speed_mm_s = 600
+max_nozzle_c = 280
+max_bed_c = 110
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.weight]
+value = 10.8
+unit = "kg"
+
+[[sources]]
+grade = "quoted"
+kind = "manual"
+publisher = "flashforge"
+url = "https://wiki.flashforge.com/resource/adventurer_series_manual/260529-ad5m%E8%AF%B4%E6%98%8E%E4%B9%A6-%E4%B8%AD%E8%8B%B1-%E6%A0%87%E5%87%86%E7%89%88-fx.pdf"
+sha256 = "bd65537f02d1cd9eb500f666168ac54b2a7f5951da55c0e33c124a02fee4a65d"
+read = "2026-12-31"
+
+[sources.quotes]
+"volume" = "Build Volume: 220 x 220 x 220mm"
+"specs.included-nozzle-diameter" = "Nozzle Diameter: 0.4mm default [0.6/0.8/0.25mm optional]"
+"limits.max_acceleration_mm_s2" = "Max Acceleration: 20000mm/s²"
+"limits.max_speed_mm_s" = "Max Travel Speed: 600mm/s"
+"limits.max_nozzle_c" = "Max Extruder Temperature: 280℃"
+"specs.weight" = "Net Weight: 10.8kg"
+"limits.max_bed_c" = "Max Platform Temperature: 110℃"
+
+[[sources]]
+grade = "linked"
+kind = "manual"
+publisher = "flashforge"
+url = "https://wiki.flashforge.com/resource/adventurer_series_manual/260529-ad5m%E8%AF%B4%E6%98%8E%E4%B9%A6-%E4%B8%AD%E8%8B%B1-%E6%A0%87%E5%87%86%E7%89%88-fx.pdf"
+sha256 = "bd65537f02d1cd9eb500f666168ac54b2a7f5951da55c0e33c124a02fee4a65d"
+read = "2026-12-31"
+fields = ["form"]
