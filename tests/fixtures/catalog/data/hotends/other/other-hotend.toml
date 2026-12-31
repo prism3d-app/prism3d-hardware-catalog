@@ -1,18 +1,18 @@
 id = "other-hotend"
 brand = "other"
 name = "Other Hotend"
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 nozzle_interface = "v6"
 mount = "open-mount"
 sensor = "104NT"
 
 [heater]
-power_w = 50
-voltages_v = [12, 24]
+power = { value = 50, unit = "W" }
+voltages = { value = [12, 24], unit = "V" }
 
 [limits]
-max_nozzle_c = 500
-max_flow_mm3_s = 35
+max_nozzle = { value = 500, unit = "degC" }
+max_flow = { value = 35, unit = "mm3/s" }
 
 [fit.open-cube]
 level = "drop-in"
@@ -23,15 +23,23 @@ condition = "Needs a printed carriage; position 1 only."
 positions = [1]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "other"
 url = "https://example.com/other/product"
 read = "2026-12-30"
-fields = ["filament_diameters_um", "nozzle_interface", "mount", "sensor", "heater", "limits", "fit.open-cube"]
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "mount",
+  "sensor",
+  "heater",
+  "limits",
+  "fit.open-cube",
+]
 
 [[sources]]
-grade = "community"
+grade = "user-reported"
 kind = "measurement"
 read = "2026-12-30"
 note = "Reported by a builder."

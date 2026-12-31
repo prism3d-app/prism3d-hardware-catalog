@@ -81,32 +81,23 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "max_nozzle_c": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1000
+        "max_nozzle": {
+          "$ref": "common.schema.json#/$defs/temperature"
         },
-        "max_bed_c": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1000
+        "max_bed": {
+          "$ref": "common.schema.json#/$defs/temperature"
         },
-        "max_chamber_c": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1000
+        "max_chamber": {
+          "$ref": "common.schema.json#/$defs/temperature"
         },
-        "max_speed_mm_s": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "max_speed": {
+          "$ref": "common.schema.json#/$defs/speed"
         },
-        "max_acceleration_mm_s2": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "max_acceleration": {
+          "$ref": "common.schema.json#/$defs/acceleration"
         },
-        "max_flow_mm3_s": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "max_flow": {
+          "$ref": "common.schema.json#/$defs/flow"
         }
       }
     },
@@ -232,32 +223,23 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-              "max_nozzle_c": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1000
+              "max_nozzle": {
+                "$ref": "common.schema.json#/$defs/temperature"
               },
-              "max_bed_c": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1000
+              "max_bed": {
+                "$ref": "common.schema.json#/$defs/temperature"
               },
-              "max_chamber_c": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 1000
+              "max_chamber": {
+                "$ref": "common.schema.json#/$defs/temperature"
               },
-              "max_speed_mm_s": {
-                "type": "number",
-                "exclusiveMinimum": 0
+              "max_speed": {
+                "$ref": "common.schema.json#/$defs/speed"
               },
-              "max_acceleration_mm_s2": {
-                "type": "number",
-                "exclusiveMinimum": 0
+              "max_acceleration": {
+                "$ref": "common.schema.json#/$defs/acceleration"
               },
-              "max_flow_mm3_s": {
-                "type": "number",
-                "exclusiveMinimum": 0
+              "max_flow": {
+                "$ref": "common.schema.json#/$defs/flow"
               }
             }
           },

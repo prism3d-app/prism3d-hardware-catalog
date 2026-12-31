@@ -44,18 +44,28 @@ def test_an_empty_catalog_validates(tmp_path: Path) -> None:
     assert validate(tmp_path) == []
 
 
-def test_a_list_is_one_value() -> None:
-    assert list(leaves({"a": {"b": 1, "c": [1, 2]}, "d": {}})) == ["a.b", "a.c", "d"]
+def test_a_list_and_a_number_with_its_unit_are_one_value() -> None:
+    entry = {"a": {"b": 1, "c": [1, 2]}, "d": {}, "e": {"min": 1, "max": 2, "unit": "mm"}}
+    assert list(leaves(entry)) == ["a.b", "a.c", "d", "e"]
 
 
 def test_a_value_takes_its_best_sources_grade() -> None:
     entry = tomllib.loads((FIXTURE / PRINTER).read_text())
     found = grades(entry)
-    assert found["volume.height_mm"] == "quoted"
-    assert found["tools.reach.2.polygon_mm"] == "linked"
-    assert found["specs.weight.value"] == "community"
-    entry["sources"].append({"grade": "quoted", "quotes": {"specs.weight": "Weight 12.5 kg"}})
-    assert grades(entry)["specs.weight.value"] == "quoted"
+    assert found["volume.height"] == "official"
+    assert found["specs.weight"] == "user-reported"
+    entry["sources"].append({"grade": "third-party", "fields": ["specs"]})
+    assert grades(entry)["specs.weight"] == "third-party"
+    entry["sources"].append({"grade": "official", "fields": ["specs.weight"]})
+    assert grades(entry)["specs.weight"] == "official"
+
+
+@pytest.mark.parametrize(
+    ("file", "old", "new"),
+    [(PRINTER, 'weight = { value = 12.5, unit = "kg" }', 'weight = { value = 12500, unit = "g" }')],
+)
+def test_any_unit_of_the_quantity_will_do(catalog: Path, file: str, old: str, new: str) -> None:
+    assert change(catalog, file, old, new) == []
 
 
 @pytest.mark.parametrize(
@@ -74,15 +84,34 @@ def test_a_value_takes_its_best_sources_grade() -> None:
             PRINTER,
             'fields = ["specs.weight"]',
             'fields = ["specs.height"]',
-            "specs.weight.value: no source supports it",
+            "specs.weight: no source supports it",
         ),
         (PRINTER, 'fields = ["specs.weight"]', 'fields = ["specs.height"]', "a source supports specs.height, which"),
-        (PRINTER, 'unit = "kg"', 'unit = "lb"', "specs.weight: its unit is 'kg'"),
+        (PRINTER, 'unit = "kg"', 'unit = "lb"', "specs.weight.unit: 'lb' is not one of"),
+        (PRINTER, 'unit = "kg"', 'unit = "mm"', "specs.weight: its unit is 'g' or 'kg'"),
+        (PRINTER, "value = 12.5", 'value = "heavy"', "specs.weight: its value is a number"),
+        (
+            "data/vocabulary/properties.toml",
+            'name = "Weight"\nquantity = "mass"',
+            'name = "Weight"',
+            "specs.weight: it takes no unit",
+        ),
         (PRINTER, "[capabilities.auxiliary-fan]", "[capabilities.laser]", "'laser' is not in the capabilities"),
         (PRINTER, 'id = "example-two"', 'id = "example-2"', "id 'example-2' is not the file's name"),
         (PRINTER, 'brand = "example"', 'brand = "other"', "brand 'other' is not the file's directory"),
-        (PRINTER, "height_mm = 210", "height_mm = -1", "volume.height_mm: -1 is less than or equal to"),
-        (PRINTER, 'grade = "community"', 'grade = "rumour"', "sources.2: is not a quoted, linked or community source"),
+        (PRINTER, "value = 210", "value = -1", "volume.height.value: -1 is less than or equal to"),
+        (PRINTER, "value = 0.4", "value = 400", "nozzle_variant.diameter: a diameter is from 0.1 to 3 mm"),
+        (HOTEND, "value = [1.75]", "value = [1750]", "filament_diameters: a diameter is from 1 to 3.5 mm"),
+        (FEEDER, "max = 200", "min = 300, max = 200", "spool.diameter: its min is more than its max"),
+        (PRINTER, 'grade = "official"\nkind = "page"', 'grade = "third-party"\nkind = "page"', "so it is an official"),
+        (
+            PRINTER,
+            'kind = "page"\npublisher = "example"',
+            'kind = "page"\npublisher = "other"',
+            "'other' is not 'example', so it is a third-party source",
+        ),
+        (PRINTER, 'grade = "user-reported"', 'grade = "rumour"', "sources.2.grade: 'rumour' is not one of"),
+        (PRINTER, 'grade = "user-reported"', 'grade = "official"', "sources.2: 'publisher' is a required property"),
         (PRINTER, 'store = "example-store"', 'store = "corner-shop"', "'corner-shop' is not in the stores vocabulary"),
         (PRINTER, 'stock = ["example-feeder"]', 'stock = ["a-feeder"]', "no entry 'a-feeder' in material-systems"),
         (PRINTER, 'plate_format = "example-200"\n', 'plate_format = "flex-350"\n', "'example-textured' is of format"),
@@ -107,7 +136,7 @@ def test_a_value_takes_its_best_sources_grade() -> None:
             "or the variants it is sold in, and not",
         ),
         (SIZES, 'format = "flex-350"', 'format = "round"', "variants.350.format: 'round' is not in the plate-formats"),
-        (SIZES, 'unit = "kg"', 'unit = "lb"', "variants.350.specs.weight: its unit is 'kg'"),
+        (SIZES, 'unit = "kg"', 'unit = "W"', "variants.350.specs.weight: its unit is 'g' or 'kg'"),
         (
             SIZES,
             "[variants.200.fit.example-two]",

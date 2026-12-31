@@ -47,7 +47,7 @@ def test_the_repositorys_targets_name_pages() -> None:
     ("page", "said"),
     [
         (f'"{CITED}"', f"- cited: {CITED}"),
-        (f'"{NEW}"', f"- new: {NEW}: 1 values: limits.max_bed_c = 110.0"),
+        (f'"{NEW}"', f"- new: {NEW}: 1 values: limits.max_bed = " + "{'value': 110, 'unit': 'degC'}"),
         ("nothing", "- no sheet linked"),
     ],
 )

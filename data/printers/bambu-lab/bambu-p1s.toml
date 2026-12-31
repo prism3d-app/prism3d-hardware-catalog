@@ -4,18 +4,21 @@ name = "P1S"
 form = "product"
 
 [limits]
-max_nozzle_c = 300
-max_bed_c = 100
-max_acceleration_mm_s2 = 20000
-max_flow_mm3_s = 32
-max_speed_mm_s = 500
+max_nozzle = { value = 300, unit = "degC" }
+max_bed = { value = 100, unit = "degC" }
+max_acceleration = { value = 20, unit = "m/s2" }
+max_flow = { value = 32, unit = "mm3/s" }
+max_speed = { value = 500, unit = "mm/s" }
 
-[specs.nozzle-material]
-value = "Stainless Steel"
-
-[specs.filament-diameter]
-value = 1.75
-unit = "mm"
+[specs]
+nozzle-material = { value = "Stainless Steel" }
+filament-diameter = { value = 1.75, unit = "mm" }
+weight = { value = 12.95, unit = "kg" }
+max-power = { value = 1000, unit = "W" }
+extruder-gear-material = { value = "Steel" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+included-build-plate = { value = "Bambu Dual-Sided Textured PEI Plate" }
+dimensions = { value = [389, 389, 458], unit = "mm" }
 
 [capabilities.part-cooling-fan]
 availability = "stock"
@@ -26,24 +29,6 @@ availability = "stock"
 [capabilities.filament-runout-sensor]
 availability = "stock"
 
-[specs.weight]
-value = 12.95
-unit = "kg"
-
-[specs.max-power]
-value = 1000
-unit = "W"
-
-[specs.extruder-gear-material]
-value = "Steel"
-
-[specs.included-nozzle-diameter]
-value = 0.4
-unit = "mm"
-
-[specs.included-build-plate]
-value = "Bambu Dual-Sided Textured PEI Plate"
-
 [capabilities.air-filter]
 availability = "stock"
 
@@ -53,41 +38,37 @@ availability = "stock"
 [capabilities.power-loss-recovery]
 availability = "stock"
 
-[specs.dimensions]
-value = "389*389*458"
-unit = "mm"
-
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "bambu-lab"
 url = "https://store.bblcdn.com/0ee32e36b56d4c6fa57380ced46fb212.pdf"
 sha256 = "95b14783bd5bb4cdbd12899ad7ba483360c3fe1cbf5043154b72e7d5c82ea6c1"
 read = "2026-12-31"
-
-[sources.quotes]
-"specs.dimensions" = "Dimensions (WxDxH) 389*389*458 mm³"
-"specs.extruder-gear-material" = "Extruder Gears Steel"
-"limits.max_nozzle_c" = "Max Hot End Temperature 300"
-"specs.included-nozzle-diameter" = "Nozzle Diameter (Included) 0.4 mm"
-"specs.included-build-plate" = "Build Plate (Included) Bambu Dual-Sided Textured PEI Plate"
-"limits.max_bed_c" = "Max Build Plate Temperature 100"
-"limits.max_acceleration_mm_s2" = "Max Acceleration of Toolhead 20 m/s2"
-"limits.max_flow_mm3_s" = "Max Hot End Flow 32 mm³/s @ABS(Model: 150*150mm single wall; Material: Bambu ABS; Temperature: 280 )"
-"capabilities.air-filter" = "Air Filter Activated Carbon Filter"
-"capabilities.camera" = "Chamber Monitoring Camera Low Rate Camera 1280 x 720/0.5fps Timelapse Supported"
-"capabilities.power-loss-recovery" = "Power Loss Recover Yes"
-"specs.nozzle-material" = "Nozzle Stainless Steel"
-"specs.filament-diameter" = "Filament Diameter 1.75 mm"
-"limits.max_speed_mm_s" = "Max Speed of Toolhead 500 mm/s"
-"capabilities.part-cooling-fan" = "Part Cooling Fan Closed Loop Control"
-"capabilities.auxiliary-fan" = "Auxiliary Part Cooling Fan Closed Loop Control"
-"capabilities.filament-runout-sensor" = "Filament Run Out Sensor Yes"
-"specs.weight" = "Net Weight 12.95 kg"
-"specs.max-power" = "Max Power 1000 W @220 V, 350W@110V"
+fields = [
+  "specs.dimensions",
+  "specs.extruder-gear-material",
+  "limits.max_nozzle",
+  "specs.included-nozzle-diameter",
+  "specs.included-build-plate",
+  "limits.max_bed",
+  "limits.max_acceleration",
+  "limits.max_flow",
+  "capabilities.air-filter",
+  "capabilities.camera",
+  "capabilities.power-loss-recovery",
+  "specs.nozzle-material",
+  "specs.filament-diameter",
+  "limits.max_speed",
+  "capabilities.part-cooling-fan",
+  "capabilities.auxiliary-fan",
+  "capabilities.filament-runout-sensor",
+  "specs.weight",
+  "specs.max-power",
+]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "bambu-lab"
 url = "https://us.store.bambulab.com/products/p1s"

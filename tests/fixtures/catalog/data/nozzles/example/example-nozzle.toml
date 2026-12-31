@@ -5,24 +5,20 @@ interface = "example-quick"
 abrasive_rated = true
 
 [[variants]]
-diameter_um = 400
+diameter = { value = 0.4, unit = "mm" }
 material = "stainless-steel"
 flow = "standard"
 
 [[variants]]
-diameter_um = 800
+diameter = { value = 0.8, unit = "mm" }
 material = "hardened-steel"
 flow = "standard"
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "example"
 url = "https://example.com/example/specs.pdf"
 sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 read = "2026-12-30"
-
-[sources.quotes]
-interface = "Example quick-change"
-variants = "0.4 mm stainless steel, 0.8 mm hardened steel"
-abrasive_rated = "Suitable for filled filaments"
+fields = ["interface", "variants", "abrasive_rated"]

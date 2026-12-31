@@ -1,23 +1,16 @@
 id = "biqu-nebula"
 brand = "biqu"
 name = "Nebula"
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 
-[specs.weight]
-value = 0.143
-unit = "kg"
-
-[specs.gear-ratio]
-value = "11.25:1"
+[specs]
+weight = { value = 143, unit = "g" }
+gear-ratio = { value = "11.25:1" }
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "wiki"
 publisher = "bigtreetech"
 url = "https://neo.bttwiki.com/en/docs/accessories-docs/extruder/nebula/"
 read = "2026-12-31"
-
-[sources.quotes]
-"specs.weight" = "Weight: 143g"
-"specs.gear-ratio" = "Gear Ratio: 11.25:1"
-"filament_diameters_um" = "Filament diameter and tolerance: 1.75mm±0.05mm"
+fields = ["specs.weight", "specs.gear-ratio", "filament_diameters"]

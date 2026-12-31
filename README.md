@@ -45,20 +45,57 @@ other data point goes in `specs`, under a name and unit from the
 [properties vocabulary](data/vocabulary/properties.toml). `links` say where a part is sold, never its
 price. [Shared definitions](schema/common.schema.json) hold what the schemas have in common.
 
+### Numbers and units
+
+A number is stated once, with its unit, in the unit its source uses:
+
+```toml
+[limits]
+max_nozzle = { value = 350, unit = "degC" }
+max_acceleration = { value = 20, unit = "m/s2" }
+
+[spool]
+width = { min = 50, max = 68, unit = "mm" }
+```
+
+The units are `mm`, `um`, `degC`, `mm/s`, `mm/s2`, `m/s2`, `mm3/s`, `g`, `kg`, `N`, `W` and `V`; each
+field takes those of its quantity. A term is stated the same way without a unit, such as
+`{ value = "ABS/PC" }`, and a count, such as `positions = 2`, is a bare number. `conditions` says
+briefly what a value holds under. A release holds each quantity in one unit, whatever an entry states.
+
 ### What each value rests on
 
-An entry's `sources` say what its values rest on, and each has a grade:
+An entry's `sources` name the fields they support. Nothing of the document's wording is copied:
 
-| Grade | The source | Who adds it |
-|---|---|---|
-| `quoted` | a maker's document, with its own words for each field; a check finds the words in the document | collection, or a careful contributor |
-| `linked` | a maker's page that states the fields, without the words | a contributor |
-| `community` | what an owner or builder reports, with no maker's document | a contributor, as for a self-sourced build |
+```toml
+[[sources]]
+grade = "official"
+kind = "sheet"
+publisher = "bambu-lab"
+url = "https://store.bblcdn.com/..."
+read = "2026-12-30"
+fields = ["limits.max_nozzle", "spool"]
+```
+
+Each source has a grade, by who says so:
+
+| Grade | The source |
+|---|---|
+| `official` | the maker's own document states it, whether a script or a person read it |
+| `third-party` | another publisher's document states it, a shop that is not the maker included |
+| `user-reported` | an owner or builder measured or built it; there is no document another person can check |
+
+`official` and `third-party` name a document that another person can open and find the value in. A
+value that cannot be checked that way is `user-reported`. A value from a third party is a place to
+start: it is replaced once the maker or a contributor confirms it, and the maker's document wins a
+disagreement. A maker whose documents are published by another, such as a parent company, says so in
+`published_by` in the [brands vocabulary](data/vocabulary/brands.toml).
 
 A value has the best grade of the sources that support it, so a reader can take only the grades it
 trusts. `hardware-validate` refuses a value no source supports, a source for a value the entry lacks,
-and a name that is not an entry or a vocabulary term. Collection, which is not written yet, will hold
-back a value its sources disagree on and publish the conflict, not merge it.
+and a name that is not an entry or a vocabulary term. It does not look in the documents: where a
+script cannot read one, a maintainer checks its values against it before the change is merged.
+Collection will hold back a value its sources disagree on and publish the conflict, not merge it.
 
 ```sh
 uv sync
@@ -75,7 +112,7 @@ The tests use a [made-up catalog](tests/fixtures/catalog/data) with an entry of 
 
 Each week, [recheck.yml](.github/workflows/recheck.yml) fetches every document the entries cite and
 says whether each is still what was read, comparing digests where a source records one. It changes
-nothing; the table is in the run's summary. It does not yet look for the quoted words.
+nothing; the table is in the run's summary. It does not yet look for the values in them.
 
 ### Collection
 
@@ -85,7 +122,7 @@ the Bambu Lab specification sheets the catalog cites with a
 entries differ. It then looks at the product pages
 [targets](targets) lists, and reports each sheet they link that no entry cites, with what the reader
 gets from it. `uv run python -m scripts.draft` writes an entry for each
-new printer or material system from that reading, holding only what was read; the run's
+new printer or material system from that reading, holding only what was read and naming the sheet; the run's
 summary shows them.
 
 Makers that state specifications on their product pages are read by
@@ -110,17 +147,28 @@ fetches and checks both the same way:
 
 - `catalog.sqlite.gz`: a plain SQLite file with exactly the schema in
   [catalog.sqlite.sql](src/hardware_catalog/catalog.sqlite.sql). A reader takes that schema exactly, so
-  a change to it goes with a change to its readers and a new artifact type.
+  a change to it goes with a change to its readers and a new artifact type. While the catalog is in
+  alpha and nothing is released, the type stays `v1`.
 - `manifest.json`: the version, the revision, the license, each maker's credit, how many entries of
   each kind, and each file's SHA-256.
 
 | Table | Holds |
 | --- | --- |
-| `hardware` | every entry: its id, kind, brand and name, the whole entry as JSON in `entry`, following its kind's schema, and the grade of each value in `grades` |
+| `hardware` | every entry: its id, kind, brand and name, and whether it is discontinued |
+| `hardware_values` | what each entry states, a row for each item of a value: the variant, the field, a number or a term, and the unit |
+| `hardware_sources` | each document or measurement: its address, publisher, kind, day read and digest |
+| `hardware_value_sources` | the sources of each value, and the grade of each |
 | `hardware_aliases` | each id an entry had before, and the entry it now finds |
 | `hardware_fit` | each printer a part's maker says it fits, for the part or for one size of it |
 | `hardware_guidance` | a maker's advice per material, for a plate's side or a material system; `type_id` is a type of the Filament catalog |
 | `hardware_terms` | the vocabularies' terms |
+
+A number in `hardware_values` is in one unit for its quantity: `mm`, `degC`, `mm/s`, `mm/s2`,
+`mm3/s`, `g`, `N`, `W` or `V`. So the printers whose nozzle reaches 300 °C are:
+
+```sql
+select hardware_id from hardware_values where field = 'limits.max_nozzle' and number >= 300;
+```
 
 Every table's name starts with `hardware`, so one connection can open this file beside the Filament
 catalog's. An id names one entry in the whole catalog, whatever its kind.
@@ -167,7 +215,7 @@ entry's `path` names the store's.
 | `allowed` | nothing in the terms forbids automated reading | reads |
 | `permission` | the maker gave permission; `recorded` says where that is kept | reads |
 | `unconsidered` | wording against it that the maker did not write for the purpose: a store platform's stock clause, a limit to personal use, or a host with no terms of its own; `clause` quotes it | reads slowly, facts only, and stops when the maker asks: the entry then becomes `refused` |
-| `refused` | the maker wrote its own words against automated reading; `clause` quotes where | never reads; ask the maker, and take its entries from contributors meanwhile |
+| `refused` | the maker wrote its own words against automated reading; `clause` quotes where | never reads; ask the maker, and take its facts meanwhile from contributors, typed by hand |
 
 What tells `unconsidered` from `refused` is whose words they are. When in doubt, it is `refused`.
 An entry covers its host and every host under it. `uv run hardware-terms` checks the file and lists
@@ -175,6 +223,6 @@ it. The record's rules are the [filament catalog's](https://github.com/prism3d-a
 copied until the two share one.
 
 Code and data are [MIT](LICENSE) licensed. Only facts are published: dimensions, compatibility and
-identifiers, each with its source.
+identifiers, each with its source and none of its wording.
 
 [Contribute](CONTRIBUTING.md)
