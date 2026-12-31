@@ -1,0 +1,151 @@
+id = "bambu-h3c"
+brand = "bambu-lab"
+name = "H3C"
+form = "product"
+
+[tools]
+positions = 9
+
+[material_systems]
+stock = ["bambu-ams-3h"]
+
+[volume]
+height_mm = 325
+
+[volume.outline]
+polygon_mm = [[0, 0], [330, 0], [330, 320], [0, 320]]
+
+[limits]
+max_nozzle_c = 350
+max_bed_c = 120
+max_chamber_c = 65
+max_speed_mm_s = 1400
+max_acceleration_mm_s2 = 25000
+max_flow_mm3_s = 40
+
+[capabilities.chamber-heater]
+availability = "stock"
+
+[capabilities.enclosure]
+availability = "stock"
+
+[capabilities.air-filter]
+availability = "stock"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.auxiliary-fan]
+availability = "stock"
+
+[capabilities.chamber-fan]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.filament-drying]
+availability = "stock"
+
+[capabilities.door-sensor]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[specs.supported-nozzle-diameters]
+value = "0.2, 0.4, 0.6, 0.8"
+unit = "mm"
+
+[specs.extruder-gear-material]
+value = "Hardened Steel"
+
+[specs.nozzle-material]
+value = "Hardened Steel"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.supported-filament-diameters]
+value = "1.75, 2.85"
+unit = "mm"
+conditions = "2.85 mm on bypass feed only"
+
+[specs.included-build-plate]
+value = "Textured PEI Plate"
+
+[specs.supported-build-plates]
+value = "Textured PEI Plate, Cool Plate SuperTack, Engineering Plate"
+
+[specs.hepa-filter-grade]
+value = "H11"
+
+[specs.dimensions]
+value = "493*571*587"
+unit = "mm"
+
+[specs.weight]
+value = 36.28
+unit = "kg"
+conditions = "including the AMS 3H"
+
+[specs.max-power]
+value = 2250
+unit = "W"
+conditions = "high-voltage version at 220 V; 1850 W for the low-voltage version at 110 V"
+
+[specs.operating-temperature-min]
+value = 10
+unit = "°C"
+
+[specs.operating-temperature-max]
+value = 30
+unit = "°C"
+
+[[sources]]
+grade = "quoted"
+kind = "sheet"
+publisher = "bambu-lab"
+url = "https://store.bblcdn.com/s7/qmpte/a236ce1320084bc1921ab2b66a0942c4/H3CC_Spec.pdf"
+sha256 = "f4d81df15c0290e5f5623cb0865ebe3cf54bc40e24fbb50e523ebf717c133cfa"
+read = "2026-12-30"
+
+[sources.quotes]
+form = "H3C Printer Specifications"
+tools = "Hotend Switching System Bambu Lab SwapTek™ 9-Tool Switching"
+material_systems = "Net Weight 36.28 kg (including the AMS 3H)"
+volume = "Build Volume (L * W * H) 330*320*325 mm"
+"limits.max_nozzle_c" = "Max Nozzle Temperature 350 °C"
+"limits.max_bed_c" = "Max Heatbed Temperature 120 °C"
+"limits.max_chamber_c" = "Max Temperature 65 °C"
+"limits.max_speed_mm_s" = "Max Speed of Toolhead 1,400 mm/s"
+"limits.max_acceleration_mm_s2" = "Max Acceleration of Toolhead 25,000 mm/s²"
+"limits.max_flow_mm3_s" = "Max Flow for Hotend 40 mm³/s"
+"capabilities.chamber-heater" = "Active Chamber Heating Supported"
+"capabilities.enclosure" = "Enclosure Type Enclosed"
+"capabilities.air-filter" = "HEPA Filter Grade H11"
+"capabilities.part-cooling-fan" = "Part Cooling Fan Closed Loop Control"
+"capabilities.auxiliary-fan" = "Auxiliary Part Cooling Fan Closed Loop Control"
+"capabilities.chamber-fan" = "Exhaust Fan Closed Loop Control"
+"capabilities.camera" = "Live View Camera Built-in; 1920*1080"
+"capabilities.filament-drying" = "Filament Drying Supported"
+"capabilities.door-sensor" = "Door Sensor Supported"
+"capabilities.filament-runout-sensor" = "Filament Run Out Sensor Supported"
+"capabilities.power-loss-recovery" = "Power Loss Recovery Supported"
+"specs.supported-nozzle-diameters" = "Supported Nozzle Diameter 0.2 mm, 0.4 mm, 0.6 mm, 0.8 mm"
+"specs.extruder-gear-material" = "Extruder Gear Hardened Steel"
+"specs.nozzle-material" = "Included Nozzle Material Hardened Steel"
+"specs.included-nozzle-diameter" = "Included Nozzle Diameter 0.4 mm"
+"specs.supported-filament-diameters" = "Supported Filament Diameter 1.75 mm, 2.85 mm (Bypass feed only)"
+"specs.included-build-plate" = "Included Build Plate Type Textured PEI Plate"
+"specs.supported-build-plates" = "Supported Build Plate Type Textured PEI Plate, Cool Plate SuperTack, Engineering Plate"
+"specs.hepa-filter-grade" = "HEPA Filter Grade H11"
+"specs.dimensions" = "Product Dimensions 493*571*587 mm³"
+"specs.weight" = "Net Weight 36.28 kg (including the AMS 3H)"
+"specs.max-power" = "Max Power High-voltage version: 2250 W @ 220 V Low-voltage version: 1850 W @ 110 V"
+"specs.operating-temperature-min" = "Operating Temperature 10 °C - 30 °C"
+"specs.operating-temperature-max" = "Operating Temperature 10 °C - 30 °C"
