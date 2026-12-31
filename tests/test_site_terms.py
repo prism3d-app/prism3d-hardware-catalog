@@ -139,6 +139,10 @@ def test_the_repositorys_own_file_quotes_a_clause_for_each_verdict_that_rests_on
     assert all(each.clause and '"' in each.clause for each in entries if each.verdict in (REFUSED, UNCONSIDERED))
     assert refusal("https://wiki.elegoo.com/en/home", entries) == site_terms.REFUSAL
     assert refusal("https://wiki.qidi3d.com/en/home", entries) is None
+    # A wiki that refuses in its own words, on a site whose terms do not.
+    assert refusal("https://wiki.bambulab.com/en/home", entries) == site_terms.REFUSAL
+    assert refusal("https://bambulab.com/en/x1", entries) is None
+    assert refusal("https://us.store.bambulab.com/products/x1-carbon", entries) is None
 
 
 def test_the_command_lists_the_working_directorys_file(
