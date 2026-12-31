@@ -8,14 +8,14 @@ plate_format = "prusa-xl"
 stock_plate = "prusa-satin-pei-sheet"
 
 [volume]
-height_mm = 360
+height = { value = 360, unit = "mm" }
 
 [volume.outline]
-polygon_mm = [[0, 0], [360, 0], [360, 360], [0, 360]]
+polygon = { value = [[0, 0], [360, 0], [360, 360], [0, 360]], unit = "mm" }
 
 [limits]
-max_nozzle_c = 290
-max_bed_c = 115
+max_nozzle = { value = 290, unit = "degC" }
+max_bed = { value = 115, unit = "degC" }
 
 [tools]
 positions = 5
@@ -40,22 +40,11 @@ availability = "stock"
 [capabilities.power-loss-recovery]
 availability = "stock"
 
-[specs.filament-diameter]
-value = 1.75
-unit = "mm"
-
-[specs.dimensions]
-value = "700*900*720"
-unit = "mm"
-conditions = "Approximate outer dimensions (~700 x 900 x 720 mm)"
-
-[specs.weight]
-value = 30
-unit = "kg"
-conditions = "Approximate weight (~30 kg)"
-
-[specs.connectivity]
-value = "Ethernet, optional Wi-Fi, USB drive; Prusa Connect optional (fully offline capable)"
+[specs]
+filament-diameter = { value = 1.75, unit = "mm" }
+dimensions = { value = [700, 900, 720], unit = "mm", conditions = "Approximate outer dimensions (~700 x 900 x 720 mm)" }
+weight = { value = 30, unit = "kg", conditions = "Approximate weight (~30 kg)" }
+connectivity = { value = "Ethernet, optional Wi-Fi, USB drive; Prusa Connect optional (fully offline capable)" }
 
 [variants.single-tool]
 name = "Single-Tool"
@@ -68,12 +57,7 @@ hotend_mount = "prusa-nextruder"
 extruder = "prusa-nextruder"
 hotend = "prusa-xl-nextruder-hotend"
 nozzle = "prusa-nozzle-brass-cht"
-
-[variants.single-tool.tools.stock.1.nozzle_variant]
-diameter_um = 400
-material = "brass"
-flow = "high-flow"
-filament_diameter_um = 1750
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, material = "brass", flow = "high-flow", filament_diameter = { value = 1.75, unit = "mm" } }
 
 [variants.dual-tool]
 name = "Dual-Head (2-Tool)"
@@ -94,19 +78,39 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
 read = "2026-12-31"
-
-fields = ["form", "motion", "plate_format", "stock_plate", "volume", "limits.max_nozzle_c", "limits.max_bed_c", "tools", "capabilities.enclosure", "capabilities.chamber-heater", "capabilities.part-cooling-fan", "capabilities.filament-runout-sensor", "capabilities.automatic-bed-leveling", "capabilities.power-loss-recovery", "specs.filament-diameter", "specs.dimensions", "specs.weight", "specs.connectivity", "variants.single-tool", "variants.dual-tool", "variants.five-tool"]
+fields = [
+  "form",
+  "motion",
+  "plate_format",
+  "stock_plate",
+  "volume",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "tools",
+  "capabilities.enclosure",
+  "capabilities.chamber-heater",
+  "capabilities.part-cooling-fan",
+  "capabilities.filament-runout-sensor",
+  "capabilities.automatic-bed-leveling",
+  "capabilities.power-loss-recovery",
+  "specs.filament-diameter",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.connectivity",
+  "variants.single-tool",
+  "variants.dual-tool",
+  "variants.five-tool",
+]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "prusa"
 url = "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
 read = "2026-12-31"
-
 fields = ["released"]

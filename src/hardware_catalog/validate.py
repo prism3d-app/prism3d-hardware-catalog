@@ -15,14 +15,18 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 from hardware_catalog.load import KINDS, Catalog, Entry, Problem, load
+from hardware_catalog.measure import UNITS, is_measurement, published
 
 SCHEMAS = Path(__file__).resolve().parents[2] / "schema"
 
 # What an entry is, where it is sold and what others call it: these state nothing a source must support.
 UNSOURCED = {"id", "brand", "name", "moved_from", "aliases", "links", "sources"}
 
-# A value's grade is the best of the sources that support it.
-GRADES = ("quoted", "linked", "community")
+# Who says so. A value's grade is the best of the sources that support it.
+GRADES = ("official", "third-party", "user-reported")
+
+# The narrowest and widest a diameter can be, in mm: enough to catch a number stated in the wrong unit.
+DIAMETERS = {"filament_diameters": (1.0, 3.5), "filament_diameter": (1.0, 3.5), "diameter": (0.1, 3.0)}
 
 
 @cache
@@ -46,14 +50,13 @@ def _schema_problems(name: str, contents: Entry) -> Iterator[str]:
         validator(name).iter_errors(contents), key=lambda error: [str(part) for part in error.absolute_path]
     ):
         where = ".".join(str(part) for part in error.absolute_path) or "the file"
-        # A source matches none of the three grades: say which, not all three's complaints.
-        message = "is not a quoted, linked or community source" if error.validator == "oneOf" else error.message
-        yield f"{where}: {message}"
+        yield f"{where}: {error.message}"
 
 
 def leaves(value: object, path: str = "") -> Iterator[str]:
-    """The path of every value in an entry. A list is one value: its source supports it whole."""
-    if isinstance(value, dict) and value:
+    """The path of every value in an entry. A list, and a number with its unit, is one value: its source
+    supports it whole."""
+    if isinstance(value, dict) and value and not is_measurement(value):
         for key, inner in value.items():
             yield from leaves(inner, f"{path}.{key}" if path else str(key))
     else:
@@ -64,35 +67,75 @@ def _within(path: str, field: str) -> bool:
     return path == field or path.startswith(f"{field}.")
 
 
-def _supports(source: Entry) -> list[str]:
-    """The fields a source supports: those it quotes, or those it lists."""
-    return list(source.get("quotes", {})) if source.get("grade") == "quoted" else list(source.get("fields", []))
+def supports(source: Entry, path: str) -> bool:
+    """Whether a source supports the value at ``path``."""
+    return any(_within(path, field) for field in source.get("fields", []))
+
+
+def stated(entry: Entry) -> list[str]:
+    """The path of every value an entry states that a source must support."""
+    return [path for key, value in entry.items() if key not in UNSOURCED for path in leaves(value, key)]
 
 
 def grades(entry: Entry) -> dict[str, str]:
     """The grade of each value an entry states, by its path. A value no source supports has none."""
     found: dict[str, str] = {}
-    stated = [path for key, value in entry.items() if key not in UNSOURCED for path in leaves(value, key)]
+    paths = stated(entry)
     for grade in GRADES:
-        fields = [
-            field for source in entry.get("sources", []) if source.get("grade") == grade for field in _supports(source)
-        ]
-        for path in stated:
-            if path not in found and any(_within(path, field) for field in fields):
+        sources = [source for source in entry.get("sources", []) if source.get("grade") == grade]
+        for path in paths:
+            if path not in found and any(supports(source, path) for source in sources):
                 found[path] = grade
     return found
 
 
 def _source_problems(entry: Entry) -> Iterator[str]:
     """Every value has a source, and every source is of a value the entry has."""
-    stated = [path for key, value in entry.items() if key not in UNSOURCED for path in leaves(value, key)]
+    paths = stated(entry)
     graded = grades(entry)
-    for path in stated:
+    for path in paths:
         if path not in graded:
             yield f"{path}: no source supports it"
-    for field in (field for source in entry.get("sources", []) for field in _supports(source)):
-        if not any(_within(path, field) for path in stated):
+    for field in (field for source in entry.get("sources", []) for field in source["fields"]):
+        if not any(_within(path, field) for path in paths):
             yield f"a source supports {field}, which the entry does not state"
+
+
+def _grade_problems(entry: Entry, catalog: Catalog) -> Iterator[str]:
+    """An official source is the maker's own; a third-party one is anyone else's."""
+    brand = entry["brand"]
+    own = {brand, *catalog.terms("brands").get(brand, {}).get("published_by", [])}
+    for index, source in enumerate(entry["sources"]):
+        if source["grade"] == "official" and source["publisher"] not in own:
+            yield f"sources.{index}: {source['publisher']!r} is not {brand!r}, so it is a third-party source"
+        if source["grade"] == "third-party" and source["publisher"] in own:
+            yield f"sources.{index}: {source['publisher']!r} is the maker, so it is an official source"
+
+
+def _measurements(value: object, path: str = "") -> Iterator[tuple[str, str, dict[str, Any]]]:
+    """Every number with its unit, wherever it sits: its path, its field's name and itself."""
+    if isinstance(value, dict) and is_measurement(value):
+        yield path, path.rpartition(".")[2], value
+        return
+    inner: list[tuple[object, object]] = []
+    if isinstance(value, dict):
+        inner = list(value.items())
+    elif isinstance(value, list):
+        inner = list(enumerate(value))
+    for key, each in inner:
+        yield from _measurements(each, f"{path}.{key}" if path else str(key))
+
+
+def _measurement_problems(entry: Entry) -> Iterator[str]:
+    for path, name, measurement in _measurements(entry):
+        converted = published(measurement)
+        if "min" in converted and "max" in converted and converted["min"] > converted["max"]:
+            yield f"{path}: its min is more than its max"
+        if name in DIAMETERS and not path.startswith("specs.") and "value" in converted:
+            low, high = DIAMETERS[name]
+            values = converted["value"] if isinstance(converted["value"], list) else [converted["value"]]
+            if not all(low <= each <= high for each in values):
+                yield f"{path}: a diameter is from {low:g} to {high:g} mm"
 
 
 def _table(value: object) -> dict[str, Any]:
@@ -134,9 +177,15 @@ class _References:
         properties = self.catalog.terms("properties")
         for name, spec in _table(value).items():
             self.term("properties", name, f"{where}.{name}")
-            unit = properties.get(name, {}).get("unit")
-            if unit is not None and _table(spec).get("unit") != unit:
-                self.found.append(f"{where}.{name}: its unit is {unit!r}")
+            quantity = properties.get(name, {}).get("quantity")
+            unit = _table(spec).get("unit")
+            if quantity is None and unit is not None:
+                self.found.append(f"{where}.{name}: it takes no unit")
+            elif quantity is not None and UNITS.get(str(unit), ("", 0))[0] != quantity:
+                units = " or ".join(repr(each) for each, (of, _) in UNITS.items() if of == quantity)
+                self.found.append(f"{where}.{name}: its unit is {units}")
+            elif quantity is not None and isinstance(_table(spec).get("value"), str):
+                self.found.append(f"{where}.{name}: its value is a number")
 
     def fit(self, value: object, where: str = "fit") -> None:
         """A part's fit names printers, and only variants and positions those printers have."""
@@ -302,6 +351,8 @@ def _entry_problems(kind: str, path: Path, entry: Entry, catalog: Catalog) -> It
     if entry["brand"] != path.parent.name:
         yield f"brand {entry['brand']!r} is not the file's directory"
     yield from _reference_problems(kind, entry, catalog)
+    yield from _measurement_problems(entry)
+    yield from _grade_problems(entry, catalog)
     yield from _source_problems(entry)
 
 

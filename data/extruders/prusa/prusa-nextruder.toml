@@ -1,20 +1,19 @@
 id = "prusa-nextruder"
 brand = "prusa"
 name = "Nextruder"
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 
-[specs.gear-ratio]
-value = "10:1"
+[specs]
+gear-ratio = { value = "10:1" }
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/prusa-core-one/"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one/"
 read = "2026-12-31"
-
-fields = ["filament_diameters_um", "specs.gear-ratio"]
+fields = ["filament_diameters", "specs.gear-ratio"]

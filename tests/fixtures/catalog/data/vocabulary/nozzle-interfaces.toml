@@ -8,4 +8,4 @@ integrates = ["heatbreak"]
 name = "V6"
 also_called = ["RepRap M6"]
 thread = "M6x1"
-length_mm = 12.5
+length = { value = 12.5, unit = "mm" }

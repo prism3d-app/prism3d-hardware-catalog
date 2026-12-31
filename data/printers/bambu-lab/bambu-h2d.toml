@@ -7,18 +7,18 @@ form = "product"
 positions = 2
 
 [volume]
-height_mm = 325
+height = { value = 325, unit = "mm" }
 
 [volume.outline]
-polygon_mm = [[0, 0], [350, 0], [350, 320], [0, 320]]
+polygon = { value = [[0, 0], [350, 0], [350, 320], [0, 320]], unit = "mm" }
 
 [limits]
-max_nozzle_c = 350
-max_bed_c = 120
-max_chamber_c = 65
-max_speed_mm_s = 1000
-max_acceleration_mm_s2 = 20000
-max_flow_mm3_s = 40
+max_nozzle = { value = 350, unit = "degC" }
+max_bed = { value = 120, unit = "degC" }
+max_chamber = { value = 65, unit = "degC" }
+max_speed = { value = 1000, unit = "mm/s" }
+max_acceleration = { value = 20000, unit = "mm/s2" }
+max_flow = { value = 40, unit = "mm3/s" }
 
 [capabilities.chamber-heater]
 availability = "stock"
@@ -47,101 +47,64 @@ availability = "stock"
 [capabilities.power-loss-recovery]
 availability = "stock"
 
-[specs.supported-nozzle-diameters]
-value = "0.2, 0.4, 0.6, 0.8"
-unit = "mm"
-
-[specs.nozzle-material]
-value = "Hardened Steel"
-
-[specs.extruder-gear-material]
-value = "Hardened Steel"
-
-[specs.included-nozzle-diameter]
-value = 0.4
-unit = "mm"
-
-[specs.filament-diameter]
-value = 1.75
-unit = "mm"
-
-[specs.max-flow-high-flow-hotend]
-value = 65
-unit = "mm³/s"
-conditions = "250 mm round model with a single outer wall; Bambu Lab ABS; 280 °C printing temperature"
-
-[specs.single-nozzle-print-width]
-value = 325
-unit = "mm"
-
-[specs.dual-nozzle-print-width]
-value = 300
-unit = "mm"
-
-[specs.supported-build-plates]
-value = "Textured PEI plate, Smooth PEI Plate"
-
-[specs.pre-filter-grade]
-value = "G3"
-
-[specs.hepa-filter-grade]
-value = "H12"
-
-[specs.dimensions]
-value = "492*514*626"
-unit = "mm"
-
-[specs.weight]
-value = 31
-unit = "kg"
-
-[specs.max-power]
-value = 2200
-unit = "W"
-conditions = "at 220 V; 1320 W at 110 V"
-
 [capabilities.filament-tangle-sensor]
 availability = "stock"
 
+[specs]
+supported-nozzle-diameters = { value = [0.2, 0.4, 0.6, 0.8], unit = "mm" }
+nozzle-material = { value = "Hardened Steel" }
+extruder-gear-material = { value = "Hardened Steel" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+filament-diameter = { value = 1.75, unit = "mm" }
+max-flow-high-flow-hotend = { value = 65, unit = "mm3/s", conditions = "250 mm round model with a single outer wall; Bambu Lab ABS; 280 °C printing temperature" }
+single-nozzle-print-width = { value = 325, unit = "mm" }
+dual-nozzle-print-width = { value = 300, unit = "mm" }
+supported-build-plates = { value = "Textured PEI plate, Smooth PEI Plate" }
+pre-filter-grade = { value = "G3" }
+hepa-filter-grade = { value = "H12" }
+dimensions = { value = [492, 514, 626], unit = "mm" }
+weight = { value = 31, unit = "kg" }
+max-power = { value = 2200, unit = "W", conditions = "at 220 V; 1320 W at 110 V" }
+
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "bambu-lab"
 url = "https://store.bblcdn.com/4731f4c55a/e8f62a86f5f24c42a764d3d528303526/TDS.pdf"
 sha256 = "645b020fe5ebc7e4fa4e45429b4aa252103594da8c53f8c4561baa728a72faa2"
 read = "2026-12-30"
-
-[sources.quotes]
-"capabilities.filament-tangle-sensor" = "Filament Tangle Sensor Supported"
-form = "H2D Spec Sheet"
-tools = "Dual Nozzle Printing: 300*320*325 mm³"
-volume = "Total Volume for Two Nozzles: 350*320*325 mm³"
-"limits.max_nozzle_c" = "Max Nozzle Temperature 350 °C"
-"limits.max_bed_c" = "Max Heatbed Temperature 120 ℃"
-"limits.max_chamber_c" = "Max Temperature 65 °C"
-"limits.max_speed_mm_s" = "Max Speed of Toolhead 1000 mm/s"
-"limits.max_acceleration_mm_s2" = "Max Acceleration of Toolhead 20,000 mm/s²"
-"limits.max_flow_mm3_s" = "Max Flow for Hotend (Standard Flow Hotend) 40 mm³/s"
-"capabilities.chamber-heater" = "Active Chamber Heating Supported"
-"capabilities.air-filter" = "HEPA Filter Grade H12"
-"capabilities.part-cooling-fan" = "Part Cooling Fan Closed Loop Control"
-"capabilities.auxiliary-fan" = "Auxiliary Part Cooling Fan Closed Loop Control"
-"capabilities.chamber-fan" = "Chamber Exhaust Fan Closed Loop Control"
-"capabilities.camera" = "Live View Camera Built-in; 1920*1080"
-"capabilities.door-sensor" = "Door Sensor Supported"
-"capabilities.filament-runout-sensor" = "Filament Run Out Sensor Supported"
-"capabilities.power-loss-recovery" = "Power Loss Recovery Supported"
-"specs.supported-nozzle-diameters" = "Supported Nozzle Diameter 0.2 mm, 0.4 mm, 0.6 mm, 0.8 mm"
-"specs.nozzle-material" = "Nozzle Hardened Steel"
-"specs.extruder-gear-material" = "Extruder Gear Hardened Steel"
-"specs.included-nozzle-diameter" = "Included Nozzle Diameter 0.4 mm"
-"specs.filament-diameter" = "Filament Diameter 1.75 mm"
-"specs.max-flow-high-flow-hotend" = "Max Flow for Hotend (Optional High Flow Hotend) 65 mm³/s"
-"specs.single-nozzle-print-width" = "Single Nozzle Printing: 325*320*325 mm³"
-"specs.dual-nozzle-print-width" = "Dual Nozzle Printing: 300*320*325 mm³"
-"specs.supported-build-plates" = "Supported Build Plate Type Textured PEI plate, Smooth PEI Plate"
-"specs.pre-filter-grade" = "Pre-filter Grade G3"
-"specs.hepa-filter-grade" = "HEPA Filter Grade H12"
-"specs.dimensions" = "Physical Dimensions 492*514*626 mm³"
-"specs.weight" = "Net Weight 31 kg"
-"specs.max-power" = "Max Power 2200 W@220 V / 1320 W@110 V"
+fields = [
+  "capabilities.filament-tangle-sensor",
+  "form",
+  "tools",
+  "volume",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "limits.max_chamber",
+  "limits.max_speed",
+  "limits.max_acceleration",
+  "limits.max_flow",
+  "capabilities.chamber-heater",
+  "capabilities.air-filter",
+  "capabilities.part-cooling-fan",
+  "capabilities.auxiliary-fan",
+  "capabilities.chamber-fan",
+  "capabilities.camera",
+  "capabilities.door-sensor",
+  "capabilities.filament-runout-sensor",
+  "capabilities.power-loss-recovery",
+  "specs.supported-nozzle-diameters",
+  "specs.nozzle-material",
+  "specs.extruder-gear-material",
+  "specs.included-nozzle-diameter",
+  "specs.filament-diameter",
+  "specs.max-flow-high-flow-hotend",
+  "specs.single-nozzle-print-width",
+  "specs.dual-nozzle-print-width",
+  "specs.supported-build-plates",
+  "specs.pre-filter-grade",
+  "specs.hepa-filter-grade",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.max-power",
+]

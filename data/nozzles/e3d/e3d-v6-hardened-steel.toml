@@ -5,10 +5,10 @@ interface = "v6"
 abrasive_rated = true
 
 [[variants]]
-diameter_um = 400
+diameter = { value = 0.4, unit = "mm" }
 material = "hardened-steel"
 flow = "standard"
-filament_diameter_um = 1750
+filament_diameter = { value = 1.75, unit = "mm" }
 
 [fit.prusa-mini-plus]
 level = "drop-in"
@@ -34,28 +34,30 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/hardened-steel-nozzle-e3d-v6-0-4-mm/"
 
 [[sources]]
-grade = "linked"
+grade = "third-party"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/hardened-steel-nozzle-e3d-v6-0-4-mm/"
 read = "2026-12-31"
-
 fields = ["interface", "abrasive_rated", "variants"]
 
 [[sources]]
-grade = "linked"
+grade = "third-party"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/different-nozzle-types_2193"
 read = "2026-12-31"
-
 fields = ["fit.prusa-mini-plus"]
 
 [[sources]]
-grade = "linked"
+grade = "third-party"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/installing-or-changing-the-nextruder-v6-nozzle-adapter_823792"
 read = "2026-12-31"
-
-fields = ["fit.prusa-core-one-plus-gen2", "fit.prusa-core-one-l-plus", "fit.prusa-xl-plus", "fit.prusa-mk4s"]
+fields = [
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-xl-plus",
+  "fit.prusa-mk4s",
+]

@@ -6,14 +6,14 @@ plate_format = "prusa-mini"
 stock_plate = "prusa-smooth-pei-sheet"
 
 [volume]
-height_mm = 180
+height = { value = 180, unit = "mm" }
 
 [volume.outline]
-polygon_mm = [[0, 0], [180, 0], [180, 180], [0, 180]]
+polygon = { value = [[0, 0], [180, 0], [180, 180], [0, 180]], unit = "mm" }
 
 [limits]
-max_nozzle_c = 280
-max_bed_c = 100
+max_nozzle = { value = 280, unit = "degC" }
+max_bed = { value = 100, unit = "degC" }
 
 [tools]
 positions = 1
@@ -21,10 +21,7 @@ positions = 1
 [tools.stock.1]
 hotend = "prusa-mini-hotend"
 nozzle = "prusa-nozzle-v6-brass"
-
-[tools.stock.1.nozzle_variant]
-diameter_um = 400
-filament_diameter_um = 1750
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, filament_diameter = { value = 1.75, unit = "mm" } }
 
 [capabilities.filament-runout-sensor]
 availability = "optional"
@@ -35,48 +32,45 @@ availability = "stock"
 [capabilities.power-loss-recovery]
 availability = "none"
 
-[specs.filament-diameter]
-value = 1.75
-unit = "mm"
-
-[specs.layer-height-range]
-value = "0.05-0.25"
-unit = "mm"
-
-[specs.dimensions]
-value = "380*330*380"
-unit = "mm"
-conditions = "Without spool holder & external PSU"
-
-[specs.weight]
-value = 4.5
-unit = "kg"
-
-[specs.gear-ratio]
-value = "3:1"
-conditions = "Bowden extruder"
-
-[specs.mainboard]
-value = "Custom 32-bit Buddy electronics with STM32"
-
-[specs.stepper-drivers]
-value = "Trinamic 2209"
-
-[specs.display]
-value = "2.8-inch graphic 65k color screen with G-Code preview"
-
-[specs.connectivity]
-value = "USB port, RJ-45, optional Wi-Fi module; Prusa Connect"
+[specs]
+filament-diameter = { value = 1.75, unit = "mm" }
+layer-height-range = { min = 0.05, max = 0.25, unit = "mm" }
+dimensions = { value = [380, 330, 380], unit = "mm", conditions = "Without spool holder & external PSU" }
+weight = { value = 4.5, unit = "kg" }
+gear-ratio = { value = "3:1", conditions = "Bowden extruder" }
+mainboard = { value = "Custom 32-bit Buddy electronics with STM32" }
+stepper-drivers = { value = "Trinamic 2209" }
+display = { value = "2.8-inch graphic 65k color screen with G-Code preview" }
+connectivity = { value = "USB port, RJ-45, optional Wi-Fi module; Prusa Connect" }
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
 read = "2026-12-31"
-
-fields = ["form", "plate_format", "stock_plate", "volume", "limits.max_nozzle_c", "limits.max_bed_c", "tools", "capabilities.filament-runout-sensor", "capabilities.automatic-bed-leveling", "capabilities.power-loss-recovery", "specs.filament-diameter", "specs.layer-height-range", "specs.dimensions", "specs.weight", "specs.gear-ratio", "specs.mainboard", "specs.stepper-drivers", "specs.display", "specs.connectivity"]
+fields = [
+  "form",
+  "plate_format",
+  "stock_plate",
+  "volume",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "tools",
+  "capabilities.filament-runout-sensor",
+  "capabilities.automatic-bed-leveling",
+  "capabilities.power-loss-recovery",
+  "specs.filament-diameter",
+  "specs.layer-height-range",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.gear-ratio",
+  "specs.mainboard",
+  "specs.stepper-drivers",
+  "specs.display",
+  "specs.connectivity",
+]

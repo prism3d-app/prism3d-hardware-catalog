@@ -24,46 +24,47 @@ level = "not-compatible"
 [capabilities.filament-runout-sensor]
 availability = "stock"
 
-[specs.swap-time]
-value = 42
-unit = "s"
+[specs]
+swap-time = { value = 42, unit = "s" }
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-mmu3-assembled-unit-for-mk4s-mk3-9s/"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-mmu3-lite-for-core-one-full-kit/"
 read = "2026-12-31"
-
-fields = ["form", "slots", "fit.prusa-core-one-plus-gen2", "capabilities.filament-runout-sensor", "specs.swap-time"]
+fields = [
+  "form",
+  "slots",
+  "fit.prusa-core-one-plus-gen2",
+  "capabilities.filament-runout-sensor",
+  "specs.swap-time",
+]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-mmu3-assembled-unit-for-mk4s-mk3-9s/"
 read = "2026-12-31"
-
 fields = ["fit.prusa-mk4s"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/mmu3-compatibility_470808"
 read = "2026-12-31"
-
 fields = ["fit.prusa-core-one-l-plus"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
 read = "2026-12-31"
-
 fields = ["fit.prusa-mini-plus"]

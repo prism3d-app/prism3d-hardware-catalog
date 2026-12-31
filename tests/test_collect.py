@@ -27,40 +27,55 @@ def catalog(*printers: dict[str, Any], systems: tuple[dict[str, Any], ...] = ())
     )
 
 
+def said(value: object, unit: str) -> dict[str, object]:
+    return {"value": value, "unit": unit}
+
+
+OUTLINE = [[0, 0], [330, 0], [330, 320], [0, 320]]
 PRINTER = entry(
     "a",
-    volume={"outline": {"polygon_mm": [[0, 0], [330, 0], [330, 320], [0, 320]]}, "height_mm": 325},
-    limits={"max_bed_c": 120},
+    volume={"outline": {"polygon": said(OUTLINE, "mm")}, "height": said(325, "mm")},
+    limits={"max_bed": said(120, "degC"), "max_acceleration": said(20, "m/s2")},
     capabilities={"camera": {"availability": "stock"}},
-    specs={"weight": {"value": 14.9, "unit": "kg"}},
+    specs={"weight": said(14900, "g"), "max-power": said(200, "W") | {"conditions": "at 220 V"}},
 )
 
 
 def test_an_entrys_values_are_given_by_the_paths_a_reader_gives() -> None:
     assert stated(PRINTER) == {
-        "volume": (330.0, 320.0, 325.0),
-        "limits.max_bed_c": 120.0,
-        "capabilities.camera": "stock",
-        "specs.weight": 14.9,
+        "volume.outline.polygon": said(OUTLINE, "mm"),
+        "volume.height": said(325, "mm"),
+        "limits.max_bed": said(120, "degC"),
+        # In the published unit, whatever the entry states, and without what it holds under.
+        "limits.max_acceleration": said(20000, "mm/s2"),
+        "capabilities.camera.availability": "stock",
+        "specs.weight": said(14900, "g"),
+        "specs.max-power": said(200, "W"),
     }
 
 
 def test_values_agree_differ_or_are_on_one_side() -> None:
     read = {
-        "limits.max_bed_c": Read(110.0, ""),
-        "specs.weight": Read(14.9, ""),
-        "specs.nozzle-material": Read("Steel", ""),
+        "limits.max_bed": Read(said(110, "degC"), ""),
+        "specs.weight": Read(said(14.9, "kg"), ""),
+        "specs.nozzle-material": Read({"value": "Steel"}, ""),
     }
 
     agree, differ, new, unread = compare(PRINTER, read)
 
     assert agree == 1
-    assert differ == ["limits.max_bed_c: entry 120.0, sheet 110.0"]
-    assert new == ["specs.nozzle-material = 'Steel'"]
-    assert unread == ["capabilities.camera", "volume"]
+    assert differ == ["limits.max_bed: entry {'value': 120, 'unit': 'degC'}, sheet {'value': 110, 'unit': 'degC'}"]
+    assert new == ["specs.nozzle-material = {'value': 'Steel'}"]
+    assert unread == [
+        "capabilities.camera.availability",
+        "limits.max_acceleration",
+        "specs.max-power",
+        "volume.height",
+        "volume.outline.polygon",
+    ]
 
 
-def test_a_material_system_quoted_from_a_printers_sheet_is_not_read_as_one() -> None:
+def test_a_material_system_cited_from_a_printers_sheet_is_not_read_as_one() -> None:
     other = "https://example.com/b.pdf"
     found = sheets(catalog(entry("p"), systems=(entry("shared"), entry("own", other))))
 
@@ -94,4 +109,4 @@ def test_the_command_reads_the_catalog_it_is_given(monkeypatch: pytest.MonkeyPat
 
 
 def test_an_entrys_tool_positions_are_compared() -> None:
-    assert stated({"tools": {"positions": 2}}) == {"tools.positions": 2.0}
+    assert stated({"tools": {"positions": 2}}) == {"tools.positions": 2}

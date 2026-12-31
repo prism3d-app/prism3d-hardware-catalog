@@ -1,12 +1,12 @@
 id = "prusa-xl-nextruder-hotend"
 brand = "prusa"
 name = "Prusa XL+ Nextruder Hotend"
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 nozzle_interface = "prusa-nextruder"
 mount = "prusa-nextruder"
 
 [limits]
-max_nozzle_c = 290
+max_nozzle = { value = 290, unit = "degC" }
 
 [fit.prusa-xl-plus]
 level = "drop-in"
@@ -16,10 +16,15 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
 read = "2026-12-31"
-
-fields = ["filament_diameters_um", "nozzle_interface", "mount", "limits.max_nozzle_c", "fit.prusa-xl-plus"]
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "mount",
+  "limits.max_nozzle",
+  "fit.prusa-xl-plus",
+]

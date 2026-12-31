@@ -5,7 +5,7 @@ nozzle_interface = "prusa-nextruder"
 mount = "prusa-nextruder"
 
 [limits]
-max_nozzle_c = 400
+max_nozzle = { value = 400, unit = "degC" }
 
 [fit.prusa-core-one-plus-gen2]
 level = "drop-in"
@@ -28,10 +28,17 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/ht-hotend-upgrade-for-core-one-and-core-one-l/"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/ht-hotend-upgrade-for-core-one-and-core-one-l/"
 read = "2026-12-31"
-
-fields = ["nozzle_interface", "mount", "limits.max_nozzle_c", "fit.prusa-core-one-plus-gen2", "fit.prusa-core-one-l-plus", "fit.prusa-mk4s", "fit.prusa-xl-plus"]
+fields = [
+  "nozzle_interface",
+  "mount",
+  "limits.max_nozzle",
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-mk4s",
+  "fit.prusa-xl-plus",
+]

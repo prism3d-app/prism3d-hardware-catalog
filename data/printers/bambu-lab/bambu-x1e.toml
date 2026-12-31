@@ -1,0 +1,106 @@
+id = "bambu-x1e"
+brand = "bambu-lab"
+name = "X1E"
+form = "product"
+discontinued = true
+
+[limits]
+max_nozzle = { value = 320, unit = "degC" }
+max_bed = { value = 120, unit = "degC", conditions = "at 110 V; 110 at 220 V" }
+max_speed = { value = 500, unit = "mm/s" }
+max_acceleration = { value = 20, unit = "m/s2" }
+max_flow = { value = 32, unit = "mm3/s" }
+max_chamber = { value = 60, unit = "degC" }
+
+[specs]
+dimensions = { value = [389, 389, 457], unit = "mm" }
+weight = { value = 16, unit = "kg" }
+extruder-gear-material = { value = "Hardened Steel" }
+nozzle-material = { value = "Hardened Steel" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+supported-nozzle-diameters = { value = [0.2, 0.4, 0.6, 0.8], unit = "mm" }
+filament-diameter = { value = 1.75, unit = "mm" }
+included-build-plate = { value = "Bambu Smooth PEI Plate" }
+supported-build-plates = { value = "Bambu Smooth PEI Plate, Bambu High Temperature Plate, Bambu Textured PEI Plate, Bambu Cool Plate" }
+pre-filter-grade = { value = "G3" }
+hepa-filter-grade = { value = "H12" }
+max-power = { value = 1400, unit = "W", conditions = "at 220 V; 750 W at 110 V" }
+
+[capabilities.chamber-heater]
+availability = "stock"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.auxiliary-fan]
+availability = "stock"
+
+[capabilities.chamber-fan]
+availability = "stock"
+
+[capabilities.air-filter]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.door-sensor]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[volume]
+height = { value = 256, unit = "mm" }
+
+[volume.outline]
+polygon = { value = [[0, 0], [256, 0], [256, 256], [0, 256]], unit = "mm" }
+
+[[sources]]
+grade = "official"
+kind = "sheet"
+publisher = "bambu-lab"
+url = "https://cdn1.bambulab.com/x1e/spec/X1E%20Spec(EN).pdf"
+sha256 = "1aea62b7feb987b0bb42fb40e8fec530338a812196f3551a2f736b0ddb9d2e40"
+read = "2026-12-31"
+fields = [
+  "volume",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "limits.max_speed",
+  "limits.max_acceleration",
+  "limits.max_flow",
+  "limits.max_chamber",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.extruder-gear-material",
+  "specs.nozzle-material",
+  "specs.included-nozzle-diameter",
+  "specs.supported-nozzle-diameters",
+  "specs.filament-diameter",
+  "specs.included-build-plate",
+  "specs.supported-build-plates",
+  "specs.pre-filter-grade",
+  "specs.hepa-filter-grade",
+  "specs.max-power",
+  "capabilities.chamber-heater",
+  "capabilities.part-cooling-fan",
+  "capabilities.auxiliary-fan",
+  "capabilities.chamber-fan",
+  "capabilities.air-filter",
+  "capabilities.camera",
+  "capabilities.door-sensor",
+  "capabilities.filament-runout-sensor",
+  "capabilities.power-loss-recovery",
+]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "bambu-lab"
+url = "https://blog.bambulab.com/the-x1-series-is-eol-the-standard-it-set-will-remain-forever/"
+read = "2026-12-31"
+fields = ["form", "discontinued"]

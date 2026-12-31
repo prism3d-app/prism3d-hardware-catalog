@@ -49,25 +49,56 @@
       }
     },
     "spec": {
+      "description": "A data point with no field of its own: a number or several with their unit, a range, or a term of its maker's.",
       "type": "object",
       "additionalProperties": false,
-      "description": "A data point with no field of its own.",
-      "required": [
-        "value"
+      "anyOf": [
+        {
+          "required": [
+            "value"
+          ]
+        },
+        {
+          "required": [
+            "min"
+          ]
+        },
+        {
+          "required": [
+            "max"
+          ]
+        }
       ],
       "properties": {
         "value": {
-          "type": [
-            "number",
-            "string",
-            "boolean"
+          "oneOf": [
+            {
+              "type": [
+                "number",
+                "string",
+                "boolean"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1
+            }
           ]
         },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
         "unit": {
-          "type": "string"
+          "$ref": "common.schema.json#/$defs/unit"
         },
         "conditions": {
-          "description": "How it was measured, as its source says.",
+          "description": "What the value holds under, briefly.",
           "type": "string"
         }
       }
@@ -109,11 +140,31 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "polygon_mm"
+            "polygon"
           ],
           "properties": {
-            "polygon_mm": {
-              "$ref": "common.schema.json#/$defs/polygon"
+            "polygon": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "unit"
+              ],
+              "properties": {
+                "value": {
+                  "$ref": "common.schema.json#/$defs/polygon"
+                },
+                "unit": {
+                  "enum": [
+                    "mm",
+                    "um"
+                  ]
+                },
+                "conditions": {
+                  "description": "What the value holds under, briefly.",
+                  "type": "string"
+                }
+              }
             }
           }
         },
@@ -121,12 +172,11 @@
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "circle_diameter_mm"
+            "circle_diameter"
           ],
           "properties": {
-            "circle_diameter_mm": {
-              "type": "number",
-              "exclusiveMinimum": 0
+            "circle_diameter": {
+              "$ref": "common.schema.json#/$defs/length"
             }
           }
         }
@@ -146,41 +196,77 @@
         "outline": {
           "$ref": "common.schema.json#/$defs/outline"
         },
-        "height_mm": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "height": {
+          "$ref": "common.schema.json#/$defs/length"
         },
-        "keep_outs_mm": {
+        "keep_outs": {
           "description": "Fixed areas inside the outline that cannot be printed on. Empty when a source states there are none.",
-          "type": "array",
-          "items": {
-            "$ref": "common.schema.json#/$defs/polygon"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/polygon"
+              }
+            },
+            "unit": {
+              "enum": [
+                "mm",
+                "um"
+              ]
+            },
+            "conditions": {
+              "description": "What the value holds under, briefly.",
+              "type": "string"
+            }
           }
         }
       }
     },
     "filament_diameters": {
-      "description": "Micrometres, such as 1750 and 2850.",
-      "type": "array",
-      "items": {
-        "type": "integer",
-        "minimum": 1000,
-        "maximum": 3500
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "unit": {
+          "enum": [
+            "mm",
+            "um"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
       },
-      "minItems": 1,
-      "uniqueItems": true
+      "description": "Such as 1.75 mm and 2.85 mm."
     },
     "nozzle_variant": {
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "diameter_um"
+        "diameter"
       ],
       "properties": {
-        "diameter_um": {
-          "type": "integer",
-          "minimum": 100,
-          "maximum": 3000
+        "diameter": {
+          "$ref": "common.schema.json#/$defs/length"
         },
         "material": {
           "description": "A term of the nozzle-materials vocabulary.",
@@ -190,10 +276,8 @@
           "description": "A term of the flow-classes vocabulary.",
           "$ref": "common.schema.json#/$defs/slug"
         },
-        "filament_diameter_um": {
-          "type": "integer",
-          "minimum": 1000,
-          "maximum": 3500
+        "filament_diameter": {
+          "$ref": "common.schema.json#/$defs/length"
         },
         "part": {
           "description": "The maker's number for this size.",
@@ -375,188 +459,87 @@
       }
     },
     "source": {
-      "description": "What a value rests on. quoted: the maker's own words, which a check finds in the document. linked: a maker's page that states it, without the words. community: what an owner or builder reports, with no maker's document.",
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "grade",
-            "kind",
-            "publisher",
-            "url",
-            "read",
-            "quotes"
-          ],
-          "properties": {
-            "grade": {
-              "const": "quoted"
-            },
-            "kind": {
-              "description": "What was read.",
-              "enum": [
-                "sheet",
-                "manual",
-                "page",
-                "store",
-                "wiki",
-                "repository",
-                "measurement"
-              ]
-            },
-            "publisher": {
-              "description": "The brand that published it.",
-              "$ref": "common.schema.json#/$defs/slug"
-            },
-            "url": {
-              "type": "string",
-              "format": "uri",
-              "pattern": "^https://"
-            },
-            "sha256": {
-              "description": "Of the bytes read, for a document that does not change.",
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            "read": {
-              "description": "The day it was read or measured.",
-              "type": "string",
-              "format": "date"
-            },
-            "note": {
-              "type": "string"
-            },
-            "quotes": {
-              "description": "Field path to the document's words that state it.",
-              "type": "object",
-              "minProperties": 1,
-              "additionalProperties": {
-                "type": "string",
-                "minLength": 1
-              }
-            }
-          }
+      "description": "A document, or a measurement, and the values that rest on it. official: the maker's own document states them. third-party: another publisher's does, a shop that is not the maker included. user-reported: an owner or builder measured or built it, and there is no document another person can check.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grade",
+        "read",
+        "fields"
+      ],
+      "properties": {
+        "grade": {
+          "enum": [
+            "official",
+            "third-party",
+            "user-reported"
+          ]
         },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "grade",
-            "kind",
-            "publisher",
-            "url",
-            "read",
-            "fields"
-          ],
-          "properties": {
-            "grade": {
-              "const": "linked"
-            },
-            "kind": {
-              "description": "What was read.",
-              "enum": [
-                "sheet",
-                "manual",
-                "page",
-                "store",
-                "wiki",
-                "repository",
-                "measurement"
-              ]
-            },
-            "publisher": {
-              "description": "The brand that published it.",
-              "$ref": "common.schema.json#/$defs/slug"
-            },
-            "url": {
-              "type": "string",
-              "format": "uri",
-              "pattern": "^https://"
-            },
-            "sha256": {
-              "description": "Of the bytes read, for a document that does not change.",
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            "read": {
-              "description": "The day it was read or measured.",
-              "type": "string",
-              "format": "date"
-            },
-            "note": {
-              "type": "string"
-            },
-            "fields": {
-              "description": "The field paths it supports, such as volume.height_mm.",
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              },
-              "minItems": 1,
-              "uniqueItems": true
-            }
-          }
+        "kind": {
+          "description": "What was read.",
+          "enum": [
+            "sheet",
+            "manual",
+            "page",
+            "store",
+            "wiki",
+            "repository",
+            "measurement"
+          ]
         },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "grade",
-            "read",
-            "fields"
-          ],
-          "properties": {
-            "grade": {
-              "const": "community"
-            },
-            "kind": {
-              "description": "What was read.",
-              "enum": [
-                "sheet",
-                "manual",
-                "page",
-                "store",
-                "wiki",
-                "repository",
-                "measurement"
-              ]
-            },
-            "publisher": {
-              "description": "The brand that published it.",
-              "$ref": "common.schema.json#/$defs/slug"
-            },
-            "url": {
-              "type": "string",
-              "format": "uri",
-              "pattern": "^https://"
-            },
-            "sha256": {
-              "description": "Of the bytes read, for a document that does not change.",
-              "type": "string",
-              "pattern": "^[0-9a-f]{64}$"
-            },
-            "read": {
-              "description": "The day it was read or measured.",
-              "type": "string",
-              "format": "date"
-            },
-            "note": {
-              "type": "string"
-            },
-            "fields": {
-              "description": "The field paths it supports, such as volume.height_mm.",
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1
-              },
-              "minItems": 1,
-              "uniqueItems": true
-            }
-          }
+        "publisher": {
+          "description": "Who published it.",
+          "$ref": "common.schema.json#/$defs/slug"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "sha256": {
+          "description": "Of the bytes read, for a document that does not change.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "read": {
+          "description": "The day it was read or measured.",
+          "type": "string",
+          "format": "date"
+        },
+        "note": {
+          "type": "string"
+        },
+        "fields": {
+          "description": "The field paths it supports, such as volume.height.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
-      ]
+      },
+      "if": {
+        "properties": {
+          "grade": {
+            "enum": [
+              "official",
+              "third-party"
+            ]
+          }
+        },
+        "required": [
+          "grade"
+        ]
+      },
+      "then": {
+        "required": [
+          "kind",
+          "publisher",
+          "url"
+        ]
+      }
     },
     "sources": {
       "type": "array",
@@ -564,6 +547,362 @@
         "$ref": "common.schema.json#/$defs/source"
       },
       "minItems": 1
+    },
+    "quantity": {
+      "enum": [
+        "length",
+        "temperature",
+        "speed",
+        "acceleration",
+        "flow",
+        "mass",
+        "force",
+        "power",
+        "voltage",
+        "time"
+      ]
+    },
+    "unit": {
+      "description": "um is µm, degC °C, mm/s2 mm/s², mm3/s mm³/s.",
+      "enum": [
+        "mm",
+        "um",
+        "degC",
+        "mm/s",
+        "mm/s2",
+        "m/s2",
+        "mm3/s",
+        "g",
+        "kg",
+        "N",
+        "W",
+        "V",
+        "s"
+      ]
+    },
+    "length": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "mm",
+            "um"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "speed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "mm/s"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "acceleration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "mm/s2",
+            "m/s2"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "mm3/s"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "mass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "g",
+            "kg"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "force": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "N"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "power": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "W"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "temperature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "unit": {
+          "enum": [
+            "degC"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "length_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "min"
+          ]
+        },
+        {
+          "required": [
+            "max"
+          ]
+        }
+      ],
+      "properties": {
+        "min": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "enum": [
+            "mm",
+            "um"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "temperature_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "min"
+          ]
+        },
+        {
+          "required": [
+            "max"
+          ]
+        }
+      ],
+      "properties": {
+        "min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "unit": {
+          "enum": [
+            "degC"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "lengths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "unit": {
+          "enum": [
+            "mm",
+            "um"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "voltages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "unit": {
+          "enum": [
+            "V"
+          ]
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
     }
   }
 }

@@ -59,9 +59,11 @@ def test_a_new_sheet_becomes_an_entry_the_catalog_takes(root: Path) -> None:
     (root / path).write_text(text)
     assert validate(root) == []
     entry = tomllib.loads(text)
-    assert entry["volume"]["height_mm"] == 325
+    assert entry["volume"]["height"] == {"value": 325, "unit": "mm"}
     assert entry["specs"]["weight"] == {"value": 12.8, "unit": "kg"}
-    assert entry["sources"][0]["quotes"]["limits.max_bed_c"] == "Max Heatbed Temperature 80 °C"
+    assert entry["sources"][0]["grade"] == "official"
+    assert "limits.max_bed" in entry["sources"][0]["fields"]
+    assert "Max Heatbed Temperature" not in text  # the value is stated, not the sheet's words
     assert entry["sources"][1]["fields"] == ["form"]
 
 

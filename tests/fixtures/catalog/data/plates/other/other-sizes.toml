@@ -17,16 +17,15 @@ level = "drop-in"
 name = "For 350 mm beds"
 format = "flex-350"
 
-[variants.350.specs.weight]
-value = 0.4
-unit = "kg"
+[variants.350.specs]
+weight = { value = 0.4, unit = "kg" }
 
 [variants.350.fit.open-cube]
 level = "drop-in"
 variants = ["350"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "other"
 url = "https://example.com/other/plate"

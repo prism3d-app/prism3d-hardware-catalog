@@ -3,27 +3,26 @@ brand = "slice-engineering"
 name = "Mosquito"
 
 [limits]
-max_nozzle_c = 500
-max_flow_mm3_s = 35
+max_nozzle = { value = 500, unit = "degC" }
+max_flow = { value = 35, unit = "mm3/s" }
 
 [heater]
-power_w = 50
-voltages_v = [12, 24]
+power = { value = 50, unit = "W" }
+voltages = { value = [12, 24], unit = "V" }
 
-[specs.dimensions]
-value = "27*18*41"
-unit = "mm"
+[specs]
+dimensions = { value = [27, 18, 41], unit = "mm" }
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "slice-engineering"
 url = "https://www.sliceengineering.com/products/the-mosquito-hotend"
 read = "2026-12-31"
-
-[sources.quotes]
-"specs.dimensions" = "Dimensions: 27 x 18 x 41 mm"
-"limits.max_nozzle_c" = "Temperature Rating: 500°C"
-"limits.max_flow_mm3_s" = "Maximum Flow Rate Capacity: 35 mm3/s"
-"heater.power_w" = "Maximum Heating Power: 50 W (12 or 24 V)"
-"heater.voltages_v" = "Maximum Heating Power: 50 W (12 or 24 V)"
+fields = [
+  "specs.dimensions",
+  "limits.max_nozzle",
+  "limits.max_flow",
+  "heater.power",
+  "heater.voltages",
+]

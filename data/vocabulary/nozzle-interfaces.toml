@@ -10,7 +10,7 @@ description = "All-metal quick-swap nozzle with integrated heatbreak for Nextrud
 name = "E3D V6"
 also_called = ["RepRap M6"]
 thread = "M6x1"
-length_mm = 12.5
+length = { value = 12.5, unit = "mm" }
 
 [terms.bondtech-indx]
 name = "Bondtech INDX"

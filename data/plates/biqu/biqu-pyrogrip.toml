@@ -2,134 +2,110 @@ id = "biqu-pyrogrip"
 brand = "biqu"
 name = "PyroGrip"
 
-[specs.cleaning]
-value = "Mild neutral detergent and warm water, not acetone"
+[specs]
+cleaning = { value = "Mild neutral detergent and warm water, not acetone" }
 
 [sides.a]
 surface = "textured-pei"
 
 [sides.a.guidance.abs]
 adhesive = "none"
-bed_min_c = 90
-bed_max_c = 100
+bed_temperature = { min = 90, max = 100, unit = "degC" }
 
 [sides.a.guidance.petg]
 adhesive = "none"
-bed_min_c = 60
-bed_max_c = 80
+bed_temperature = { min = 60, max = 80, unit = "degC" }
 
 [sides.a.guidance.tpu]
 adhesive = "none"
-bed_min_c = 35
-bed_max_c = 45
+bed_temperature = { min = 35, max = 45, unit = "degC" }
 
 [sides.a.guidance.asa]
 adhesive = "none"
-bed_min_c = 90
-bed_max_c = 100
+bed_temperature = { min = 90, max = 100, unit = "degC" }
 
 [sides.a.guidance.pva]
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 60
+bed_temperature = { min = 45, max = 60, unit = "degC" }
 
 [sides.a.guidance.pla]
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 60
+bed_temperature = { min = 45, max = 60, unit = "degC" }
 
 [sides.a.guidance.pla-cf]
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 60
+bed_temperature = { min = 45, max = 60, unit = "degC" }
 
 [sides.a.guidance.pla-gf]
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 60
+bed_temperature = { min = 45, max = 60, unit = "degC" }
 
 [sides.a.guidance.pc]
 adhesive = "required"
-bed_min_c = 90
-bed_max_c = 110
+bed_temperature = { min = 90, max = 110, unit = "degC" }
 
 [sides.a.guidance.pc-cf]
 adhesive = "required"
-bed_min_c = 90
-bed_max_c = 110
+bed_temperature = { min = 90, max = 110, unit = "degC" }
 
 [sides.a.guidance.pa]
 adhesive = "required"
-bed_min_c = 90
-bed_max_c = 110
+bed_temperature = { min = 90, max = 110, unit = "degC" }
 
 [sides.a.guidance.pa-cf]
 adhesive = "required"
-bed_min_c = 90
-bed_max_c = 110
+bed_temperature = { min = 90, max = 110, unit = "degC" }
 
 [sides.b]
 surface = "textured-pei"
 
 [sides.b.guidance.abs]
 adhesive = "none"
-bed_min_c = 90
-bed_max_c = 100
+bed_temperature = { min = 90, max = 100, unit = "degC" }
 
 [sides.b.guidance.petg]
 adhesive = "none"
-bed_min_c = 60
-bed_max_c = 80
+bed_temperature = { min = 60, max = 80, unit = "degC" }
 
 [sides.b.guidance.tpu]
 adhesive = "none"
-bed_min_c = 35
-bed_max_c = 45
+bed_temperature = { min = 35, max = 45, unit = "degC" }
 
 [sides.b.guidance.asa]
 adhesive = "none"
-bed_min_c = 90
-bed_max_c = 100
+bed_temperature = { min = 90, max = 100, unit = "degC" }
 
 [sides.b.guidance.pva]
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 60
+bed_temperature = { min = 45, max = 60, unit = "degC" }
 
 [sides.b.guidance.pla]
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 60
+bed_temperature = { min = 45, max = 60, unit = "degC" }
 
 [sides.b.guidance.pla-cf]
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 60
+bed_temperature = { min = 45, max = 60, unit = "degC" }
 
 [sides.b.guidance.pla-gf]
 adhesive = "none"
-bed_min_c = 45
-bed_max_c = 60
+bed_temperature = { min = 45, max = 60, unit = "degC" }
 
 [sides.b.guidance.pc]
 adhesive = "required"
-bed_min_c = 90
-bed_max_c = 110
+bed_temperature = { min = 90, max = 110, unit = "degC" }
 
 [sides.b.guidance.pc-cf]
 adhesive = "required"
-bed_min_c = 90
-bed_max_c = 110
+bed_temperature = { min = 90, max = 110, unit = "degC" }
 
 [sides.b.guidance.pa]
 adhesive = "required"
-bed_min_c = 90
-bed_max_c = 110
+bed_temperature = { min = 90, max = 110, unit = "degC" }
 
 [sides.b.guidance.pa-cf]
 adhesive = "required"
-bed_min_c = 90
-bed_max_c = 110
+bed_temperature = { min = 90, max = 110, unit = "degC" }
 
 [variants.180]
 name = "A1 mini"
@@ -179,97 +155,77 @@ level = "drop-in"
 [fit.bambu-a2l]
 level = "drop-in"
 
-# The wiki gives the H2D and H2S as 350 x 320 mm; the store's chart, 350 x 325 mm, is followed.
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "wiki"
 publisher = "bigtreetech"
 url = "https://neo.bttwiki.com/en/docs/accessories-docs/build-plate/pyrogrip/"
 read = "2026-12-31"
+fields = ["sides.a.surface", "variants.180", "variants.256", "variants.h2c", "variants.h3c"]
 
-[sources.quotes]
-"sides.a.surface" = "The PyroGrip Build Plate is a premium PEI-coated spring steel plate"
-"variants.180" = "180 mm × 180 mm Bambu Lab A1 mini"
-"variants.256" = "256 mm × 256 mm Bambu Lab A1 Bambu Lab P1P Bambu Lab P1S Bambu Lab X1C Bambu Lab X1E Bambu Lab X2D"
-"variants.h2c" = "330 mm × 320 mm Bambu Lab H2C"
-"variants.h3c" = "330 mm × 320 mm Bambu Lab H3C (dedicated H3C plate)"
-
-# The listing's title.
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "biqu"
 url = "https://biqu.equipment/products/biqu-pyrogrip-build-plate"
 read = "2026-12-31"
 note = "It names one surface for both sides."
+fields = ["sides.a.surface", "sides.b.surface", "fit.bambu-a2l"]
 
-[sources.quotes]
-"sides.a.surface" = "BIQU Pyrogrip Build Plate 346MM x 355MM Spring Steel Sheet Double-Sided Textured PEI Grid for Bambu Lab H3C/H2D/H2S/H2C/A2L Printers"
-"sides.b.surface" = "BIQU Pyrogrip Build Plate 346MM x 355MM Spring Steel Sheet Double-Sided Textured PEI Grid for Bambu Lab H3C/H2D/H2S/H2C/A2L Printers"
-"fit.bambu-a2l" = "BIQU Pyrogrip Build Plate 346MM x 355MM Spring Steel Sheet Double-Sided Textured PEI Grid for Bambu Lab H3C/H2D/H2S/H2C/A2L Printers"
-
-# The specification chart: the table of sizes and the printing guide.
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "biqu"
 url = "https://cdn.shopify.com/s/files/1/1619/4791/files/3010200073-PyroGrip_Build_Plate_EN_11__20261218.jpg?v=1798092358"
 sha256 = "764e401ad8e8379232cd7697aa96d8263a8a447f60bdbbadbf9878a281863af1"
 read = "2026-12-31"
 note = "An image. The guide's glass cover column is not held."
+fields = [
+  "variants.h2d",
+  "variants.h2c",
+  "variants.h3c",
+  "variants.creator-5",
+  "sides.a.guidance.abs",
+  "sides.a.guidance.petg",
+  "sides.a.guidance.tpu",
+  "sides.a.guidance.asa",
+  "sides.a.guidance.pva",
+  "sides.a.guidance.pla",
+  "sides.a.guidance.pla-cf",
+  "sides.a.guidance.pla-gf",
+  "sides.a.guidance.pc",
+  "sides.a.guidance.pc-cf",
+  "sides.a.guidance.pa",
+  "sides.a.guidance.pa-cf",
+  "sides.b.guidance.abs",
+  "sides.b.guidance.petg",
+  "sides.b.guidance.tpu",
+  "sides.b.guidance.asa",
+  "sides.b.guidance.pva",
+  "sides.b.guidance.pla",
+  "sides.b.guidance.pla-cf",
+  "sides.b.guidance.pla-gf",
+  "sides.b.guidance.pc",
+  "sides.b.guidance.pc-cf",
+  "sides.b.guidance.pa",
+  "sides.b.guidance.pa-cf",
+]
 
-[sources.quotes]
-"variants.h2d" = "For Bambu Lab H2D, H2S 350 x 325 mm"
-"variants.h2c" = "For Bambu Lab H2C, H3C 330 x 320 mm"
-"variants.h3c" = "For Bambu Lab H2C, H3C 330 x 320 mm"
-"variants.creator-5" = "For Flashforge Creator5, Creator5 Pro 256 x 256 mm"
-"sides.a.guidance.abs" = "ABS 90–100℃ No"
-"sides.a.guidance.petg" = "PETG 60–80℃ No"
-"sides.a.guidance.tpu" = "TPU 35–45℃ No"
-"sides.a.guidance.asa" = "ASA 90–100℃ No"
-"sides.a.guidance.pva" = "PVA 45–60℃ No"
-"sides.a.guidance.pla" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
-"sides.a.guidance.pla-cf" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
-"sides.a.guidance.pla-gf" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
-"sides.a.guidance.pc" = "PC / PC-CF 90–110℃ Yes"
-"sides.a.guidance.pc-cf" = "PC / PC-CF 90–110℃ Yes"
-"sides.a.guidance.pa" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
-"sides.a.guidance.pa-cf" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
-"sides.b.guidance.abs" = "ABS 90–100℃ No"
-"sides.b.guidance.petg" = "PETG 60–80℃ No"
-"sides.b.guidance.tpu" = "TPU 35–45℃ No"
-"sides.b.guidance.asa" = "ASA 90–100℃ No"
-"sides.b.guidance.pva" = "PVA 45–60℃ No"
-"sides.b.guidance.pla" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
-"sides.b.guidance.pla-cf" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
-"sides.b.guidance.pla-gf" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
-"sides.b.guidance.pc" = "PC / PC-CF 90–110℃ Yes"
-"sides.b.guidance.pc-cf" = "PC / PC-CF 90–110℃ Yes"
-"sides.b.guidance.pa" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
-"sides.b.guidance.pa-cf" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
-
-# The banner's feature list.
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "biqu"
 url = "https://cdn.shopify.com/s/files/1/1619/4791/files/1-BIQU_PyroGrip_heat-activated_adhesion_warp-free_build_plate.jpg?v=1774920601"
-sha256 = "aa1f4da965fecc41d180eb38b9750b6580d980288d244b6c42cfb9a58e724a6c"
 read = "2026-12-31"
-note = "An image."
+note = "An image. Its host serves different bytes to different readers, so no digest."
+fields = ["sides.b"]
 
-[sources.quotes]
-"sides.b" = "Double-Sided Printing"
-
-# The notes under what is in the box.
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "store"
 publisher = "biqu"
 url = "https://cdn.shopify.com/s/files/1/1619/4791/files/3010200073-PyroGrip-Build-Plate-_EN-_12.jpg?v=1798092370"
 sha256 = "ea84814456ae673255c1626acf5eacd1d6a63cc93412ca61eedc6f3e31d5677a"
 read = "2026-12-31"
 note = "An image."
-
-[sources.quotes]
-"specs.cleaning" = "mild neutral detergent and warm water. Do not use acetone"
+fields = ["specs.cleaning"]

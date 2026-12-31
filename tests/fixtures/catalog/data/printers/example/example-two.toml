@@ -9,15 +9,15 @@ stock_plate = "example-textured"
 
 [volume]
 origin = "front-left"
-height_mm = 210
-keep_outs_mm = []
+height = { value = 210, unit = "mm" }
+keep_outs = { value = [], unit = "mm" }
 
 [volume.outline]
-polygon_mm = [[0, 0], [200, 0], [200, 200], [0, 200]]
+polygon = { value = [[0, 0], [200, 0], [200, 200], [0, 200]], unit = "mm" }
 
 [limits]
-max_nozzle_c = 300
-max_bed_c = 110
+max_nozzle = { value = 300, unit = "degC" }
+max_bed = { value = 110, unit = "degC" }
 
 [tools]
 positions = 2
@@ -26,15 +26,15 @@ accepts = ["example-head"]
 [tools.stock.1]
 toolhead = "example-head"
 nozzle = "example-nozzle"
-nozzle_variant = { diameter_um = 400, material = "stainless-steel", flow = "standard" }
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, material = "stainless-steel", flow = "standard" }
 
 [tools.stock.2]
 toolhead = "example-head"
 nozzle = "example-nozzle"
-nozzle_variant = { diameter_um = 800, material = "hardened-steel", flow = "standard" }
+nozzle_variant = { diameter = { value = 0.8, unit = "mm" }, material = "hardened-steel", flow = "standard" }
 
 [tools.reach.2]
-polygon_mm = [[20, 0], [200, 0], [200, 200], [20, 200]]
+polygon = { value = [[20, 0], [200, 0], [200, 200], [20, 200]], unit = "mm" }
 
 [material_systems]
 stock = ["example-feeder"]
@@ -45,9 +45,8 @@ availability = "optional"
 [capabilities.chamber-heater]
 availability = "none"
 
-[specs.weight]
-value = 12.5
-unit = "kg"
+[specs]
+weight = { value = 12.5, unit = "kg" }
 
 [[links]]
 store = "example-store"
@@ -59,29 +58,29 @@ model = "Example Two"
 variants = ["0.4", "0.8"]
 
 [[sources]]
-grade = "quoted"
+grade = "official"
 kind = "sheet"
 publisher = "example"
 url = "https://example.com/example/specs.pdf"
 sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
 read = "2026-12-30"
-
-[sources.quotes]
-form = "Ready to print"
-motion = "CoreXY"
-volume = "Build volume 200 × 200 × 210 mm, the whole plate printable"
-limits = "Nozzle up to 300 °C, bed up to 110 °C"
-plate_format = "200 mm flexible plate"
-stock_plate = "Includes: textured PEI plate"
-"tools.positions" = "Two toolheads"
-"tools.accepts" = "Example Head"
-"tools.stock" = "Includes one 0.4 mm stainless and one 0.8 mm hardened nozzle"
-material_systems = "Ships with one Example Feeder"
-"capabilities.auxiliary-fan" = "Auxiliary fan: optional"
-"capabilities.chamber-heater" = "No active chamber heating"
+fields = [
+  "form",
+  "motion",
+  "volume",
+  "limits",
+  "plate_format",
+  "stock_plate",
+  "tools.positions",
+  "tools.accepts",
+  "tools.stock",
+  "material_systems",
+  "capabilities.auxiliary-fan",
+  "capabilities.chamber-heater",
+]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "example"
 url = "https://example.com/example/product"
@@ -89,7 +88,7 @@ read = "2026-12-30"
 fields = ["tools.reach"]
 
 [[sources]]
-grade = "community"
+grade = "user-reported"
 kind = "measurement"
 read = "2026-12-30"
 note = "Weighed by an owner."

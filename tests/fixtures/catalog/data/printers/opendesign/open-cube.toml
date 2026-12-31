@@ -18,10 +18,10 @@ name = "Open Cube 250"
 
 [variants.250.volume]
 origin = "front-left"
-height_mm = 220
+height = { value = 220, unit = "mm" }
 
 [variants.250.volume.outline]
-polygon_mm = [[0, 0], [250, 0], [250, 250], [0, 250]]
+polygon = { value = [[0, 0], [250, 0], [250, 250], [0, 250]], unit = "mm" }
 
 [variants.350]
 name = "Open Cube 350"
@@ -29,13 +29,13 @@ plate_format = "flex-350"
 
 [variants.350.volume]
 origin = "front-left"
-height_mm = 330
+height = { value = 330, unit = "mm" }
 
 [variants.350.volume.outline]
-polygon_mm = [[0, 0], [350, 0], [350, 350], [0, 350]]
+polygon = { value = [[0, 0], [350, 0], [350, 350], [0, 350]], unit = "mm" }
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "repository"
 publisher = "opendesign"
 url = "https://example.com/opendesign/open-cube"

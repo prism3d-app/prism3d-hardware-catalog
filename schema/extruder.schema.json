@@ -40,7 +40,7 @@
     "discontinued": {
       "type": "boolean"
     },
-    "filament_diameters_um": {
+    "filament_diameters": {
       "$ref": "common.schema.json#/$defs/filament_diameters"
     },
     "integrates": {
@@ -75,14 +75,11 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "max_force_n": {
-          "type": "number",
-          "exclusiveMinimum": 0
+        "max_force": {
+          "$ref": "common.schema.json#/$defs/force"
         },
-        "max_ambient_c": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1000
+        "max_ambient": {
+          "$ref": "common.schema.json#/$defs/temperature"
         }
       }
     },
