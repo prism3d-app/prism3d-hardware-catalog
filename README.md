@@ -130,6 +130,10 @@ obey each site's robots.txt, and [site-terms.toml](site-terms.toml) records what
 of use were found to say. No code reads the terms: each `[[site]]` entry is a person's reading, with
 the address of the terms, the day, a note and a verdict.
 
+A site's files are often served from a host of another name, such as a CDN or a storage bucket.
+Each such host has an entry too, with the site's terms and verdict. On a host many stores share, the
+entry's `path` names the store's.
+
 | `verdict` | Means | Collection |
 |---|---|---|
 | `allowed` | nothing in the terms forbids automated reading | reads |
