@@ -27,9 +27,5 @@ How the values were gathered (tick all that apply):
 
 ## Terms and accuracy
 
-- [ ] From a `refused` site I typed facts in by hand, or the maker gave permission (say where that is recorded)
-- [ ] Nothing was read by a script or tool from a `refused` site, or from a path its robots.txt disallows
-- [ ] Each document a source names states the values it is given for, and the grade says who publishes it
-- [ ] No value is inferred, worked out or taken from a similar model
-- [ ] I added no presets, profiles, textures, bed models, images or makers' wording
+- [ ] I followed [CONTRIBUTING](../blob/main/CONTRIBUTING.md): no script or tool read a site that forbids it, nothing is inferred and no wording or images are copied
 - [ ] I may contribute this under the [MIT License](../blob/main/LICENSE)
