@@ -88,5 +88,6 @@ def test_the_command_reads_the_catalog_it_is_given(monkeypatch: pytest.MonkeyPat
     monkeypatch.setattr(sys, "argv", ["collect", str(tmp_path)])
     assert main() == 0
     monkeypatch.setattr(sys, "argv", ["collect"])
-    monkeypatch.setattr(collecting, "load", lambda root: catalog())
+    # A catalog with no targets, so that nothing is asked of a real store.
+    monkeypatch.setattr(collecting, "load", lambda root: Catalog(tmp_path, {}))
     assert main() == 0

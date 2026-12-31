@@ -1,0 +1,6 @@
+# Bambu Lab's store pages that are looked at for specification sheets: one for each printer and material
+# system it sells. Add a page when a new one goes on sale; the store's sitemap lists them.
+publisher = "bambu-lab"
+store = "https://us.store.bambulab.com/products/"
+printers = ["a1", "a1-mini", "p1s", "p2s", "h2d", "h2d-pro", "h2s", "h2c", "h3c", "a2l", "x2d"]
+material-systems = ["ams-lite", "ams-2-pro", "ams-ht"]

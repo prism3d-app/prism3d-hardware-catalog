@@ -2,7 +2,8 @@
 
 ``python -m scripts.collect [catalog root]`` fetches each sheet, reads it, and prints in Markdown,
 for each entry, how many values agree, which differ, which only the sheet's reader found and which
-only the entry states. It writes nothing: proposing a change is not built yet. The exit status is 1
+only the entry states. Then it looks for new sheets on the product pages the targets list
+(scripts.discover). It writes nothing: proposing a change is not built yet. The exit status is 1
 when a value differs or a sheet could not be read.
 """
 
@@ -17,6 +18,7 @@ from hardware_catalog import bambu_sheet, site_terms
 from hardware_catalog.bambu_sheet import Read, Value
 from hardware_catalog.load import Catalog, Entry, load
 from scripts.check_access import NotAsked, Reader
+from scripts.discover import discover
 
 READERS: dict[str, Callable[[list[bambu_sheet.Row]], dict[str, Read]]] = {
     "printers": bambu_sheet.printer,
@@ -108,8 +110,12 @@ def collect(reader: Reader, catalog: Catalog, rows: Callable[[bytes], list[bambu
 
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
+    reader, catalog = Reader(site_terms.load()), load(root)
     print("## Collection dry run")
-    return 0 if collect(Reader(site_terms.load()), load(root), bambu_sheet.rows) else 1
+    compared = collect(reader, catalog, bambu_sheet.rows)
+    print("\n## Sheets on product pages")
+    found = discover(reader, catalog, bambu_sheet.rows)
+    return 0 if compared and found else 1
 
 
 if __name__ == "__main__":  # pragma: no cover

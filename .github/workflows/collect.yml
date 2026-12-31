@@ -7,7 +7,7 @@ on:
     - cron: "47 7 * * *"
   workflow_dispatch:
   pull_request:
-    paths: [.github/workflows/collect.yml, scripts/collect.py, src/hardware_catalog/bambu_sheet.py]
+    paths: [.github/workflows/collect.yml, scripts/collect.py, scripts/discover.py, targets/**, src/hardware_catalog/bambu_sheet.py]
 permissions:
   contents: read
 concurrency: collect
