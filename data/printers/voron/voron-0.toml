@@ -1,0 +1,40 @@
+id = "voron-0"
+brand = "voron"
+name = "Voron 0"
+form = "design"
+license = "GPL-3.0-only"
+motion = "corexy"
+plate_format = "voron-0"
+
+[volume]
+height = { value = 120, unit = "mm" }
+
+[volume.outline]
+polygon = { value = [[0, 0], [120, 0], [120, 120], [0, 120]], unit = "mm" }
+
+[capabilities.enclosure]
+availability = "stock"
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "voron"
+url = "https://docs.vorondesign.com/hardware.html"
+read = "2026-12-31"
+fields = [
+  "motion",
+  "plate_format",
+  "volume",
+  "capabilities.enclosure",
+]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "voron"
+url = "https://github.com/VoronDesign/Voron-0"
+read = "2026-12-31"
+fields = [
+  "form",
+  "license",
+]

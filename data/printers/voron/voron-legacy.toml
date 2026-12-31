@@ -1,0 +1,36 @@
+id = "voron-legacy"
+brand = "voron"
+name = "Voron Legacy"
+form = "design"
+license = "GPL-3.0-only"
+
+[volume]
+height = { value = 230, unit = "mm" }
+
+[volume.outline]
+polygon = { value = [[0, 0], [230, 0], [230, 230], [0, 230]], unit = "mm" }
+
+[capabilities.enclosure]
+availability = "none"
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "voron"
+url = "https://docs.vorondesign.com/hardware.html"
+read = "2026-12-31"
+fields = [
+  "volume",
+  "capabilities.enclosure",
+]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "voron"
+url = "https://github.com/VoronDesign/Voron-Legacy"
+read = "2026-12-31"
+fields = [
+  "form",
+  "license",
+]

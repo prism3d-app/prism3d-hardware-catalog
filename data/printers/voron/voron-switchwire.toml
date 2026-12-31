@@ -1,0 +1,27 @@
+id = "voron-switchwire"
+brand = "voron"
+name = "Voron Switchwire"
+form = "design"
+license = "GPL-3.0-only"
+motion = "corexz"
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "voron"
+url = "https://docs.vorondesign.com/hardware.html"
+read = "2026-12-31"
+fields = [
+  "motion",
+]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "voron"
+url = "https://github.com/VoronDesign/Voron-Switchwire"
+read = "2026-12-31"
+fields = [
+  "form",
+  "license",
+]

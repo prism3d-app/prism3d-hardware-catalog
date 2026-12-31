@@ -3,7 +3,7 @@ vocabulary = "motion-systems"
 
 [terms.corexy]
 name = "CoreXY"
-description = "The toolhead moves in X and Y; the bed moves in Z."
+description = "Belts worked together move the toolhead in X and Y; the bed or the gantry takes Z."
 
 [terms.bed-y]
 name = "Moving bed"
@@ -12,3 +12,7 @@ description = "The bed moves in Y; the toolhead moves in X and Z."
 [terms.delta]
 name = "Delta"
 description = "Three arms move the toolhead over a fixed round bed."
+
+[terms.corexz]
+name = "CoreXZ"
+description = "Belts worked together move the toolhead in X and Z; the bed moves in Y."

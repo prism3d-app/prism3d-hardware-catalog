@@ -43,3 +43,7 @@ name = "DarkMoon"
 
 [terms.wham-bam]
 name = "Wham Bam"
+
+[terms.voron]
+name = "Voron Design"
+url = "https://vorondesign.com/"
