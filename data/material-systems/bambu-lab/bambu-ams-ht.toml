@@ -1,0 +1,52 @@
+id = "bambu-ams-ht"
+brand = "bambu-lab"
+name = "AMS HT"
+form = "product"
+filament_diameters_um = [1750]
+
+[spool]
+min_diameter_mm = 197
+max_diameter_mm = 202
+min_width_mm = 50
+max_width_mm = 68
+
+[drying]
+max_c = 85
+power_w = 150
+
+[capabilities.filament-drying]
+availability = "stock"
+
+[specs.dimensions]
+value = "114*280*245"
+unit = "mm"
+
+[specs.weight]
+value = 1.21
+unit = "kg"
+
+[specs.housing-material]
+value = "PC/PA"
+
+[specs.flame-retardant-grade]
+value = "UL 94 V-0"
+
+[[sources]]
+grade = "quoted"
+kind = "sheet"
+publisher = "bambu-lab"
+url = "https://store.bblcdn.com/s3/default/90d5df1b83c54e848dec0db1bf597027/HT_EN.pdf"
+sha256 = "e988b1a5ff0be500fda0f457a6c76324284928896221c1f2d55db3f37fc618b6"
+read = "2026-12-30"
+
+[sources.quotes]
+form = "AMS HT Spec Sheet"
+filament_diameters_um = "Filament Diameter 1.75 mm"
+spool = "Spool Dimension Width: 50 mm-68 mm Diameter: 197 mm-202 mm"
+"drying.max_c" = "Drying Highest Temperature 85 °C"
+"drying.power_w" = "Average Power 150 W"
+"capabilities.filament-drying" = "Drying Highest Temperature 85 °C"
+"specs.dimensions" = "Dimensions 114*280*245 mm³"
+"specs.weight" = "Net Weight 1.21 kg"
+"specs.housing-material" = "Housing Material PC/PA"
+"specs.flame-retardant-grade" = "Flame Retardant Grade UL 94 V-0"

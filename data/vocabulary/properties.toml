@@ -86,3 +86,12 @@ unit = "°C"
 [terms.drying-capacity]
 name = "Spools dried at once"
 unit = "spools"
+
+[terms.housing-material]
+name = "Housing material"
+
+[terms.power-input]
+name = "Power input"
+
+[terms.flame-retardant-grade]
+name = "Flame retardant grade"
