@@ -11,6 +11,13 @@ names a printer or part and links the maker's own documentation for it.
   (`quoted`), or what you measured or built yourself (`community`). A maker's document outranks a
   slicer profile. Do not copy presets, textures, bed models, images or a maker's prose.
 - Leave out what you cannot source. A missing value is unknown, not a guess from a similar model.
+- A quote is the source's own words, unbroken, and states the value it is given for.
+- Read a site's terms before you gather from it, by hand too.
+  [site-terms.toml](site-terms.toml) records what we have read. A `refused` site is never read by a
+  script or tool. Some terms forbid copying by hand as well, as Prusa's and Snapmaker's do, and
+  Elegoo's forbid systematic collection: do not contribute from those until the maker gives permission.
+- Say in the pull request how you gathered each value. The
+  [template](.github/PULL_REQUEST_TEMPLATE.md) asks.
 - A change to the published schema, artifact identity or provenance contract follows the
   [shared architecture review](https://github.com/prism3d-app/prism3d-architecture/blob/main/CONTRIBUTING.md#architecture-review).
 
