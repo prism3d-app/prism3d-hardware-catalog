@@ -4,7 +4,9 @@ The catalog is starting. Add an entry as a TOML file that follows its kind's [sc
 [README](README.md#what-it-holds) describes, and run `uv run hardware-validate`. Or open an issue that
 names a printer or part and links the maker's own documentation for it.
 
-- `main` is protected. Land changes by pull request from a branch off `origin/main`.
+- `main` is protected. Land changes by pull request from a branch off `origin/main`. The `check` and
+  attribution checks must pass, and review threads be resolved.
+- Do not credit an agent in a commit message or pull request description.
 - Give a source for every value, and its grade: a maker's page (`linked`), the maker's own words
   (`quoted`), or what you measured or built yourself (`community`). A maker's document outranks a
   slicer profile. Do not copy presets, textures, bed models, images or a maker's prose.

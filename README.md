@@ -79,14 +79,19 @@ nothing; the table is in the run's summary. It does not yet look for the quoted 
 
 ### Collection
 
-The collector is started, and runs dry: each day [collect.yml](.github/workflows/collect.yml) reads
+The collector is started. Each day [collect.yml](.github/workflows/collect.yml) reads
 the Bambu Lab specification sheets the catalog cites with a
 [written reader](src/hardware_catalog/bambu_sheet.py), and says in the run's summary where it and the
 entries differ. It then looks at the product pages
 [targets](targets) lists, and reports each sheet they link that no entry cites, with what the reader
 gets from it. `uv run python -m scripts.draft` writes an entry for each
-new printer or material system from that reading, for a person to check against its sheet; the run's
-summary shows them. It opens no pull request yet.
+new printer or material system from that reading, holding only what was read; the run's
+summary shows them.
+
+A scheduled run, or a manual one with `dry-run` off, opens a pull request with the drafts, as the
+collect GitHub App, and it merges itself once the required checks pass. No new one is opened while
+one is open. The App's client id is the `COLLECT_APP_CLIENT_ID` variable and its key the
+`COLLECT_APP_PRIVATE_KEY` secret.
 
 ## Releases
 

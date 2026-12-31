@@ -1,11 +1,24 @@
 name: collect
-run-name: collect (dry run)
-# Reads the specification sheets the catalog cites and says where the reader and the entries differ.
-# Read-only: it proposes and changes nothing yet. The report is in the run's summary.
+run-name: ${{ github.event_name == 'pull_request' && 'collect (dry run)' || inputs.dry-run && 'collect (dry run)' || 'collect' }}
+# Reads the specification sheets the catalog cites, reports where the reader and the entries differ,
+# drafts entries for sheets no entry cites, and opens a pull request with them. The pull request
+# merges itself once the required checks pass. A dry run only reports: every pull request's run is
+# one.
+#
+# The branch and the pull request are the collect GitHub App's, not github-actions[bot]'s: a pull
+# request the bot opens starts its workflows only once a person approves them, and an App's starts
+# ci by itself. The App's client id is the COLLECT_APP_CLIENT_ID variable and its key the
+# COLLECT_APP_PRIVATE_KEY secret; it needs Contents and Pull requests, read and write, on this
+# repository. Its token is made only after everything from a maker's site has been read.
 on:
   schedule:
     - cron: "47 7 * * *"
   workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Collect and check on this run without publishing a branch or pull request
+        type: boolean
+        default: true
   pull_request:
     paths: [.github/workflows/collect.yml, scripts/collect.py, scripts/discover.py, scripts/draft.py, targets/**, src/hardware_catalog/bambu_sheet.py]
 permissions:
@@ -13,8 +26,11 @@ permissions:
 concurrency: collect
 jobs:
   collect:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || inputs.dry-run
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ github.event_name == 'pull_request' || inputs.dry-run == true }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,16 +43,64 @@ jobs:
       - shell: bash
         run: uv run python -m scripts.collect | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Draft entries for sheets no entry cites, and check them
+        id: draft
         if: ${{ !cancelled() }}
         shell: bash
         run: |
-          uv run python -m scripts.draft | tee drafted.txt
+          status=0
+          uv run python -m scripts.draft | tee "$RUNNER_TEMP/drafted.txt" || status=$?
           uv run hardware-validate
+          echo 'checked=true' >> "$GITHUB_OUTPUT"
           {
             echo "## Drafted entries"
-            for file in $(sed -n 's/^drafted //p' drafted.txt); do
+            for file in $(sed -n 's/^drafted //p' "$RUNNER_TEMP/drafted.txt"); do
               printf '\n### %s\n\n```toml\n' "$file"
               cat "$file"
               echo '```'
             done
           } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      # One sheet that cannot be read fails the run but does not hold back the others' drafts.
+      - id: app
+        if: ${{ !cancelled() && env.DRY_RUN != 'true' && steps.draft.outputs.checked == 'true' }}
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.COLLECT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.COLLECT_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      # A second collect pull request would draft the same entries again. Wait for the open one
+      # instead, and finish its handoff: a run stopped after opening it may not have turned on
+      # auto-merge. Only the App's own pull requests count.
+      - name: Open a pull request
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP: ${{ steps.app.outputs.app-slug }}
+        shell: bash
+        run: |
+          open=$(gh pr list --state open --author "app/$APP" --json headRefName,isCrossRepository \
+            -q '.[] | select(.isCrossRepository | not) | select(.headRefName | startswith("collect/")) | .headRefName')
+          if [[ -n "$open" ]]; then
+            for branch in $open; do
+              echo "collect pull request $branch is still open" >> "$GITHUB_STEP_SUMMARY"
+              gh pr merge "$branch" --auto --merge
+            done
+            exit 0
+          fi
+          if [[ -z "$(git status --porcelain -- data)" ]]; then
+            echo "nothing new" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="collect/$(date -u +%Y-%m-%d)-${{ github.run_id }}"
+          id=$(gh api "/users/$APP%5Bbot%5D" -q .id)
+          git config user.name "${APP}[bot]"
+          git config user.email "${id}+${APP}[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data
+          git commit -qm "Collect sources on $(date -u +%Y-%m-%d)"
+          gh auth setup-git
+          git push -q origin "$branch"
+          gh pr create --head "$branch" --title "Collect sources on $(date -u +%Y-%m-%d)" \
+            --body "Drafted by run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}, whose summary shows each entry and any sheet not read."
+          gh pr merge "$branch" --auto --merge
