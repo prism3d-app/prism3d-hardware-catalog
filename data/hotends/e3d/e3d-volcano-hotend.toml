@@ -1,0 +1,26 @@
+id = "e3d-volcano-hotend"
+brand = "e3d"
+name = "Volcano HotEnd"
+filament_diameters = { value = [1.75, 2.85], unit = "mm" }
+nozzle_interface = "volcano"
+
+[heater]
+power = { value = 30, unit = "W" }
+voltages = { value = [12, 24], unit = "V" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "e3d"
+url = "https://e3d-online.com/pages/e3d-classics-support-volcano-hotend"
+read = "2026-12-31"
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "heater.power",
+  "heater.voltages",
+  "limits.max_nozzle",
+]

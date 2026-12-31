@@ -57,3 +57,6 @@ name = "Bambu Lab A1 hot end"
 
 [terms.bambu-h2-p2]
 name = "Bambu Lab H2/P2 hot end"
+
+[terms.revo-htx]
+name = "E3D Revo HTX"
