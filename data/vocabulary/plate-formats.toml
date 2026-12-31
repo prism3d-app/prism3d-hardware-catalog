@@ -25,3 +25,8 @@ description = "A plate maker gives its print area as 320 x 330 mm; Bambu Lab giv
 name = "Bambu Lab A1 mini"
 width_mm = 180
 depth_mm = 180
+
+[terms.flashforge-creator-5]
+name = "Flashforge Creator 5"
+width_mm = 256
+depth_mm = 256

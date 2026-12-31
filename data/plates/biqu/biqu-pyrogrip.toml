@@ -2,9 +2,131 @@ id = "biqu-pyrogrip"
 brand = "biqu"
 name = "PyroGrip"
 
-# The page names one surface and does not say whether the back is coated too.
 [sides.a]
 surface = "textured-pei"
+
+[sides.a.guidance.abs]
+adhesive = "none"
+bed_min_c = 90
+bed_max_c = 100
+
+[sides.a.guidance.petg]
+adhesive = "none"
+bed_min_c = 60
+bed_max_c = 80
+
+[sides.a.guidance.tpu]
+adhesive = "none"
+bed_min_c = 35
+bed_max_c = 45
+
+[sides.a.guidance.asa]
+adhesive = "none"
+bed_min_c = 90
+bed_max_c = 100
+
+[sides.a.guidance.pva]
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 60
+
+[sides.a.guidance.pla]
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 60
+
+[sides.a.guidance.pla-cf]
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 60
+
+[sides.a.guidance.pla-gf]
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 60
+
+[sides.a.guidance.pc]
+adhesive = "required"
+bed_min_c = 90
+bed_max_c = 110
+
+[sides.a.guidance.pc-cf]
+adhesive = "required"
+bed_min_c = 90
+bed_max_c = 110
+
+[sides.a.guidance.pa]
+adhesive = "required"
+bed_min_c = 90
+bed_max_c = 110
+
+[sides.a.guidance.pa-cf]
+adhesive = "required"
+bed_min_c = 90
+bed_max_c = 110
+
+[sides.b]
+surface = "textured-pei"
+
+[sides.b.guidance.abs]
+adhesive = "none"
+bed_min_c = 90
+bed_max_c = 100
+
+[sides.b.guidance.petg]
+adhesive = "none"
+bed_min_c = 60
+bed_max_c = 80
+
+[sides.b.guidance.tpu]
+adhesive = "none"
+bed_min_c = 35
+bed_max_c = 45
+
+[sides.b.guidance.asa]
+adhesive = "none"
+bed_min_c = 90
+bed_max_c = 100
+
+[sides.b.guidance.pva]
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 60
+
+[sides.b.guidance.pla]
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 60
+
+[sides.b.guidance.pla-cf]
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 60
+
+[sides.b.guidance.pla-gf]
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 60
+
+[sides.b.guidance.pc]
+adhesive = "required"
+bed_min_c = 90
+bed_max_c = 110
+
+[sides.b.guidance.pc-cf]
+adhesive = "required"
+bed_min_c = 90
+bed_max_c = 110
+
+[sides.b.guidance.pa]
+adhesive = "required"
+bed_min_c = 90
+bed_max_c = 110
+
+[sides.b.guidance.pa-cf]
+adhesive = "required"
+bed_min_c = 90
+bed_max_c = 110
 
 [variants.180]
 name = "A1 mini"
@@ -34,8 +156,27 @@ format = "bambu-h2c"
 [variants.h3c.fit.bambu-h3c]
 level = "drop-in"
 
-# The wiki also lists 350 x 320 mm for the H2D, H2D Pro and H2S. It is left out until the plate's
-# size there is settled: another of BIQU's charts gives the H2D's as 325 x 350 mm.
+[variants.h2d]
+name = "H2D/H2S"
+format = "bambu-h2d"
+
+[variants.h2d.fit.bambu-h2d]
+level = "drop-in"
+
+[variants.h2d.fit.bambu-h2s]
+level = "drop-in"
+
+[variants.creator-5]
+name = "Creator 5/Creator 5 Pro"
+format = "flashforge-creator-5"
+
+[variants.creator-5.fit.flashforge-creator-5]
+level = "drop-in"
+
+[fit.bambu-a2l]
+level = "drop-in"
+
+# The wiki gives the H2D and H2S as 350 x 320 mm; the store's chart, 350 x 325 mm, is followed.
 [[sources]]
 grade = "quoted"
 kind = "wiki"
@@ -49,3 +190,56 @@ read = "2026-12-31"
 "variants.256" = "256 mm × 256 mm Bambu Lab A1 Bambu Lab P1P Bambu Lab P1S Bambu Lab X1C Bambu Lab X1E Bambu Lab X2D"
 "variants.h2c" = "330 mm × 320 mm Bambu Lab H2C"
 "variants.h3c" = "330 mm × 320 mm Bambu Lab H3C (dedicated H3C plate)"
+
+# The listing's title.
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "biqu"
+url = "https://biqu.equipment/products/biqu-pyrogrip-build-plate"
+read = "2026-12-31"
+note = "It names one surface for both sides."
+
+[sources.quotes]
+"sides.a.surface" = "BIQU Pyrogrip Build Plate 346MM x 355MM Spring Steel Sheet Double-Sided Textured PEI Grid for Bambu Lab H3C/H2D/H2S/H2C/A2L Printers"
+"sides.b.surface" = "BIQU Pyrogrip Build Plate 346MM x 355MM Spring Steel Sheet Double-Sided Textured PEI Grid for Bambu Lab H3C/H2D/H2S/H2C/A2L Printers"
+"fit.bambu-a2l" = "BIQU Pyrogrip Build Plate 346MM x 355MM Spring Steel Sheet Double-Sided Textured PEI Grid for Bambu Lab H3C/H2D/H2S/H2C/A2L Printers"
+
+# The page's specification chart, an image: its table of sizes and its printing guide.
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "biqu"
+url = "https://biqu.equipment/products/biqu-pyrogrip-build-plate"
+read = "2026-12-31"
+note = "Read from a chart image a person supplied. The guide's glass cover column is not held."
+
+[sources.quotes]
+"variants.h2d" = "For Bambu Lab H2D, H2S 350 x 325 mm"
+"variants.h2c" = "For Bambu Lab H2C, H3C 330 x 320 mm"
+"variants.h3c" = "For Bambu Lab H2C, H3C 330 x 320 mm"
+"variants.creator-5" = "For Flashforge Creator5, Creator5 Pro 256 x 256 mm"
+"sides.a.guidance.abs" = "ABS 90–100℃ No"
+"sides.a.guidance.petg" = "PETG 60–80℃ No"
+"sides.a.guidance.tpu" = "TPU 35–45℃ No"
+"sides.a.guidance.asa" = "ASA 90–100℃ No"
+"sides.a.guidance.pva" = "PVA 45–60℃ No"
+"sides.a.guidance.pla" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
+"sides.a.guidance.pla-cf" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
+"sides.a.guidance.pla-gf" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
+"sides.a.guidance.pc" = "PC / PC-CF 90–110℃ Yes"
+"sides.a.guidance.pc-cf" = "PC / PC-CF 90–110℃ Yes"
+"sides.a.guidance.pa" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
+"sides.a.guidance.pa-cf" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
+"sides.b.guidance.abs" = "ABS 90–100℃ No"
+"sides.b.guidance.petg" = "PETG 60–80℃ No"
+"sides.b.guidance.tpu" = "TPU 35–45℃ No"
+"sides.b.guidance.asa" = "ASA 90–100℃ No"
+"sides.b.guidance.pva" = "PVA 45–60℃ No"
+"sides.b.guidance.pla" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
+"sides.b.guidance.pla-cf" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
+"sides.b.guidance.pla-gf" = "PLA / PLA-CF / PLA-GF 45–60℃ No"
+"sides.b.guidance.pc" = "PC / PC-CF 90–110℃ Yes"
+"sides.b.guidance.pc-cf" = "PC / PC-CF 90–110℃ Yes"
+"sides.b.guidance.pa" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
+"sides.b.guidance.pa-cf" = "PA / PA-CF / PAHT-CF 90–110℃ Yes"
