@@ -26,6 +26,7 @@ def said(value: object, unit: str) -> dict[str, object]:
         # A number with a word between it and the next one does not take that one's unit.
         ("Model 3 with a 5 mm lip", {"length": {5}}),
         ("2 grams", {}),
+        ("1.75±0.05 mm", {"length": {1.75, 0.05}}),
     ],
 )
 def test_numbers_are_read_with_their_units(text: str, found: dict[str, set[float]]) -> None:
@@ -39,6 +40,8 @@ ROWS = [
     ("Spool Dimension", "Width: 50 mm-68 mm Diameter: 197 mm-202 mm"),
     ("Included Nozzle Material", "Hardened Steel"),
     ("Gear Ratio", "7:1"),
+    ("Extruder Gear", "Hardened Steel"),
+    ("Supported Build Plate Type", "Textured PEI plate, Smooth PEI Plate"),
     ("Max Speed of Toolhead", "fast"),
 ]
 
@@ -58,6 +61,8 @@ ROWS = [
         ("specs.nozzle-material", {"value": "hardened  steel"}, MATCHES),
         ("specs.nozzle-material", {"value": "Brass"}, NOT_FOUND),
         ("specs.gear-ratio", {"value": "7:1"}, MATCHES),
+        ("specs.extruder-gear-material", {"value": "Hardened Steel"}, MATCHES),
+        ("specs.supported-build-plates", {"value": "Textured PEI plate, Smooth PEI Plate"}, MATCHES),
         # What is not a number under a label, or a term of the maker's, is a person's.
         ("tools.positions", 2, PERSON),
         ("fit.a-printer.level", "drop-in", PERSON),

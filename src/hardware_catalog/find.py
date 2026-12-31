@@ -42,6 +42,11 @@ LABELS = {
     "specs.supported-filament-diameters": r"filament.*diameter|diameter.*filament",
     "specs.included-nozzle-diameter": r"nozzle",
     "specs.supported-nozzle-diameters": r"nozzle",
+    "specs.nozzle-material": r"nozzle",
+    "specs.extruder-gear-material": r"extruder.?gear|drive.?(wheel|gear)",
+    "specs.included-build-plate": r"build.?plate",
+    "specs.supported-build-plates": r"build.?plate",
+    "specs.power-input": r"voltage|input|power",
     "specs.max-flow-high-flow-hotend": r"flow",
     "specs.operating-temperature": r"(working|operating).*temp",
     "specs.single-nozzle-print-width": r"(build|print)",
@@ -74,7 +79,7 @@ _NUMBER = re.compile(
     rf"(\d{{1,3}}(?:,\d{{3}})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s*({_UNIT})(?![a-z0-9/^²³]))?", re.IGNORECASE
 )
 #: What may stand between numbers that share the unit after the last of them.
-_SHARED = re.compile(r"\s*(?:[*\u00d7x,/~\u2013-]|or|and|to)\s*", re.IGNORECASE)
+_SHARED = re.compile(r"\s*(?:[*\u00d7x,/~\u00b1\u2013-]|or|and|to)\s*", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
