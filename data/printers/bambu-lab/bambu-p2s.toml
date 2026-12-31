@@ -74,6 +74,9 @@ value = 1200
 unit = "W"
 conditions = "at 220 V; 1000 W at 110 V"
 
+[capabilities.filament-tangle-sensor]
+availability = "stock"
+
 [[sources]]
 grade = "quoted"
 kind = "sheet"
@@ -83,6 +86,7 @@ sha256 = "b29050f072b00599dc7ca75d530983ba9c692fdf60c898d40854fd1781fe977d"
 read = "2026-12-30"
 
 [sources.quotes]
+"capabilities.filament-tangle-sensor" = "Filament Tangle Sensor Supported"
 form = "P2S Spec Sheet"
 volume = "Build Volume (W*D*H) 256*256*256 mm³"
 "limits.max_nozzle_c" = "Max Nozzle Temperature 300 °C"

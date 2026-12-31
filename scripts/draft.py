@@ -16,7 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from hardware_catalog import bambu_sheet, site_terms
-from hardware_catalog.bambu_sheet import Read, Value
+from hardware_catalog.bambu_sheet import Read
 from hardware_catalog.load import Catalog, load
 from scripts.check_access import NotAsked, Reader
 from scripts.discover import KINDS, Rows, body, links
@@ -62,13 +62,14 @@ def _volume(volume: tuple[float, ...]) -> list[str]:
     return [f"\n[volume]\nheight_mm = {high}\n", f"\n[volume.outline]\npolygon_mm = {outline}\n"]
 
 
-def _capability(name: str, value: Value, units: dict[str, str]) -> str:
-    return f"\n[capabilities.{name}]\navailability = {toml_value(value)}\n"
+def _capability(name: str, found: Read, units: dict[str, str]) -> str:
+    return f"\n[capabilities.{name}]\navailability = {toml_value(found.value)}\n"
 
 
-def _spec(name: str, value: Value, units: dict[str, str]) -> str:
+def _spec(name: str, found: Read, units: dict[str, str]) -> str:
     unit = f"unit = {toml_value(units[name])}\n" if units.get(name) else ""
-    return f"\n[specs.{name}]\nvalue = {toml_value(value)}\n{unit}"
+    under = f"conditions = {toml_value(found.conditions)}\n" if found.conditions else ""
+    return f"\n[specs.{name}]\nvalue = {toml_value(found.value)}\n{unit}{under}"
 
 
 _ONE_EACH = {"capabilities": _capability, "specs": _spec}
@@ -76,15 +77,14 @@ _ONE_EACH = {"capabilities": _capability, "specs": _spec}
 
 def tables(read: dict[str, Read], units: dict[str, str]) -> list[str]:
     """The entry's tables, from the values read, by their paths."""
-    values = {path.partition(".")[::2]: found.value for path, found in read.items()}
+    each = {path.partition(".")[::2]: found for path, found in read.items()}
+    values = {key: found.value for key, found in each.items()}
     volume = values.pop(("volume", ""), None)
     said = _volume(volume) if isinstance(volume, tuple) else []
-    for table in ("limits", "drying", "heater", "steps_per_mm"):
+    for table in ("tools", "limits", "drying", "heater", "steps_per_mm"):
         rows = [f"{name} = {toml_value(value)}" for (group, name), value in values.items() if group == table]
         said += [f"\n[{table}]\n" + "\n".join(rows) + "\n"] if rows else []
-    return said + [
-        _ONE_EACH[group](name, value, units) for (group, name), value in values.items() if group in _ONE_EACH
-    ]
+    return said + [_ONE_EACH[group](name, found, units) for (group, name), found in each.items() if group in _ONE_EACH]
 
 
 def entry(page: Page, found: tuple[str, bytes, dict[str, Read]], *, units: dict[str, str], day: datetime.date) -> str:

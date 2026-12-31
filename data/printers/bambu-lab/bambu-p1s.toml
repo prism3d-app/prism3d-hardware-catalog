@@ -4,6 +4,10 @@ name = "P1S"
 form = "product"
 
 [limits]
+max_nozzle_c = 300
+max_bed_c = 100
+max_acceleration_mm_s2 = 20000
+max_flow_mm3_s = 32
 max_speed_mm_s = 500
 
 [specs.nozzle-material]
@@ -30,6 +34,25 @@ unit = "kg"
 value = 1000
 unit = "W"
 
+[specs.extruder-gear-material]
+value = "Steel"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.included-build-plate]
+value = "Bambu Dual-Sided Textured PEI Plate"
+
+[capabilities.air-filter]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
 [[sources]]
 grade = "quoted"
 kind = "sheet"
@@ -39,6 +62,16 @@ sha256 = "95b14783bd5bb4cdbd12899ad7ba483360c3fe1cbf5043154b72e7d5c82ea6c1"
 read = "2026-12-31"
 
 [sources.quotes]
+"specs.extruder-gear-material" = "Extruder Gears Steel"
+"limits.max_nozzle_c" = "Max Hot End Temperature 300"
+"specs.included-nozzle-diameter" = "Nozzle Diameter (Included) 0.4 mm"
+"specs.included-build-plate" = "Build Plate (Included) Bambu Dual-Sided Textured PEI Plate"
+"limits.max_bed_c" = "Max Build Plate Temperature 100"
+"limits.max_acceleration_mm_s2" = "Max Acceleration of Toolhead 20 m/s2"
+"limits.max_flow_mm3_s" = "Max Hot End Flow 32 mm³/s @ABS(Model: 150*150mm single wall; Material: Bambu ABS; Temperature: 280 )"
+"capabilities.air-filter" = "Air Filter Activated Carbon Filter"
+"capabilities.camera" = "Chamber Monitoring Camera Low Rate Camera 1280 x 720/0.5fps Timelapse Supported"
+"capabilities.power-loss-recovery" = "Power Loss Recover Yes"
 "specs.nozzle-material" = "Nozzle Stainless Steel"
 "specs.filament-diameter" = "Filament Diameter 1.75 mm"
 "limits.max_speed_mm_s" = "Max Speed of Toolhead 500 mm/s"

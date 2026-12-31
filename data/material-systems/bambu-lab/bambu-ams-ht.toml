@@ -31,6 +31,9 @@ value = "PC/PA"
 [specs.flame-retardant-grade]
 value = "UL 94 V-0"
 
+[specs.power-input]
+value = "DC: 24 V AC: 100 V–240 V~, 50 Hz/60 Hz"
+
 [[sources]]
 grade = "quoted"
 kind = "sheet"
@@ -40,6 +43,7 @@ sha256 = "e988b1a5ff0be500fda0f457a6c76324284928896221c1f2d55db3f37fc618b6"
 read = "2026-12-30"
 
 [sources.quotes]
+"specs.power-input" = "Voltage DC: 24 V AC: 100 V–240 V~, 50 Hz/60 Hz"
 form = "AMS HT Spec Sheet"
 filament_diameters_um = "Filament Diameter 1.75 mm"
 spool = "Spool Dimension Width: 50 mm-68 mm Diameter: 197 mm-202 mm"

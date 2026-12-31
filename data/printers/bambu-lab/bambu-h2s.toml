@@ -97,6 +97,9 @@ unit = "°C"
 value = 30
 unit = "°C"
 
+[capabilities.filament-tangle-sensor]
+availability = "stock"
+
 [[sources]]
 grade = "quoted"
 kind = "sheet"
@@ -106,6 +109,7 @@ sha256 = "7c0aeef677273024bc407024ffdc10c1b439e0864fb66d41504a65db69fe746e"
 read = "2026-12-30"
 
 [sources.quotes]
+"capabilities.filament-tangle-sensor" = "Filament Tangle Sensor Supported"
 form = "H2S & H2S Laser Edition Spec Sheet"
 volume = "Build Volume (W*D*H) 340*320*340 mm³"
 "limits.max_nozzle_c" = "Max Nozzle Temperature 350 ℃"

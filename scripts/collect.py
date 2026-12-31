@@ -41,6 +41,8 @@ def stated(entry: Entry) -> dict[str, Value]:
     found: dict[str, Value] = {}
     if "outline" in entry.get("volume", {}):
         found["volume"] = _volume(entry["volume"])
+    if "positions" in entry.get("tools", {}):
+        found["tools.positions"] = float(entry["tools"]["positions"])
     for table in ("limits", "drying"):
         found |= {f"{table}.{name}": _plain(value) for name, value in entry.get(table, {}).items()}
     found |= {f"capabilities.{name}": str(it["availability"]) for name, it in entry.get("capabilities", {}).items()}

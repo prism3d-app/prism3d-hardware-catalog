@@ -95,3 +95,66 @@ def test_a_material_systems_rows() -> None:
         "specs.housing-material": "PC/PA",
     }
     assert bambu_sheet.material_system([]) == {}
+
+
+def read(*rows: tuple[str, str]) -> dict[str, object]:
+    return {path: found.value for path, found in bambu_sheet.printer(list(rows)).items()}
+
+
+def test_a_volume_for_two_nozzles_states_the_whole_and_each_width() -> None:
+    value = (
+        "Single Nozzle Printing: 325*320*325 mm\u00b3 Dual Nozzle Printing: 300*320*325 mm\u00b3 "
+        "Total Volume for Two Nozzles: 350*320*325 mm\u00b3"
+    )
+    assert read(("Build Volume (W*D*H)", value)) == {
+        "volume": (350.0, 320.0, 325.0),
+        "tools.positions": 2.0,
+        "specs.dual-nozzle-print-width": 300.0,
+        "specs.single-nozzle-print-width": 325.0,
+    }
+    # Nozzles that differ give no one width for a single nozzle; an incomplete statement gives nothing.
+    main = "Main Nozzle Printing: 256*256*260 Dual Nozzle Printing: 235.5*256*256"
+    differing = f"{main} Total Volume for Two Nozzles: 256*256*260"
+    assert "specs.single-nozzle-print-width" not in read(("Build Volume (W*D*H)", differing))
+    assert read(("Build Volume (W*D*H)", "Single Nozzle Printing: 1*1*1")) == {}
+
+
+def test_older_labels_and_units() -> None:
+    assert read(
+        ("Build Volume(W \u00d7 D \u00d7 H)", "256 x 256 x 256 mm\u00b3"),
+        ("Max Hot End Temperature", "300"),
+        ("Max Acceleration of Toolhead", "20 m/s2"),
+        ("Working Temperature", "10 \u2103-30 \u2103"),
+        ("Enclosure Type", "Enclosed"),
+    ) == {
+        "limits.max_nozzle_c": 300.0,
+        "limits.max_acceleration_mm_s2": 20000.0,
+        "specs.operating-temperature-min": 10.0,
+        "specs.operating-temperature-max": 30.0,
+        "capabilities.enclosure": "stock",
+    }
+    assert read(("Operating Temperature", "warm"), ("Enclosure Type", "Open")) == {}
+
+
+def test_a_figure_with_conditions_keeps_them() -> None:
+    found = bambu_sheet.printer(
+        [
+            ("Max Flow for Hotend (Optional High Flow Hotend)", "65 mm\u00b3/s (Test parameters: a wall)"),
+            ("Max Power\u00b3)", "High-voltage version: 1600 W@220 V Low-voltage version: 1100 W@110 V"),
+        ]
+    )
+    assert found["specs.max-flow-high-flow-hotend"].conditions == "a wall"
+    assert (found["specs.max-power"].value, found["specs.max-power"].conditions) == (
+        1600.0,
+        "at 220 V; 1100 W at 110 V",
+    )
+    assert bambu_sheet.printer([("Max Power", "200 W")])["specs.max-power"].conditions == ""
+
+
+def test_rows_after_the_machine_are_not_its_own() -> None:
+    laser = [("Laser Type", "Semiconductor"), ("Working Temperature", "0 \u2103-35 \u2103")]
+    assert read(*laser) == {}
+    packaged = [("Package Dimensions", "1"), ("Package Dimensions", "2"), ("Net Weight", "9 kg")]
+    assert read(*packaged) == {}
+    # A first row that is not understood is not replaced by a later one.
+    assert read(("Net Weight", "heavy"), ("Net Weight", "9 kg")) == {}
