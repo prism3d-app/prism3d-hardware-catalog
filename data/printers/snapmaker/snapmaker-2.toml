@@ -5,75 +5,68 @@ form = "product"
 discontinued = true
 
 [limits]
-max_nozzle_c = 275
-max_bed_c = 80
+max_nozzle = { value = 275, unit = "degC" }
+max_bed = { value = 80, unit = "degC" }
 
 [tools]
 positions = 1
 
 [specs]
-
-[specs.layer-height-range]
-value = "0.05-0.30"
-unit = "mm"
-
-[specs.included-nozzle-diameter]
-value = 0.4
-unit = "mm"
-
-[specs.connectivity]
-value = "Wi-Fi, USB cable, USB flash drive"
-
-[specs.rated-power]
-value = 320
-unit = "W"
-
-[variants]
+layer-height-range = { min = 0.05, max = 0.3, unit = "mm" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+connectivity = { value = "Wi-Fi, USB cable, USB flash drive" }
+rated-power = { value = 320, unit = "W" }
 
 [variants.a350t]
 name = "A350T (Quick Swap)"
 
 [variants.a350t.volume]
-height_mm = 310
+height = { value = 310, unit = "mm" }
 
 [variants.a350t.volume.outline]
-polygon_mm = [[0, 0], [320, 0], [320, 335], [0, 335]]
+polygon = { value = [[0, 0], [320, 0], [320, 335], [0, 335]], unit = "mm" }
 
 [variants.a350t.specs]
-
-[variants.a350t.specs.dimensions]
-value = "495*506*580"
-unit = "mm"
+dimensions = { value = [495, 506, 580], unit = "mm" }
 
 [variants.f350]
 name = "F350"
 
 [variants.f350.volume]
-height_mm = 325
+height = { value = 325, unit = "mm" }
 
 [variants.f350.volume.outline]
-polygon_mm = [[0, 0], [320, 0], [320, 350], [0, 350]]
+polygon = { value = [[0, 0], [320, 0], [320, 350], [0, 350]], unit = "mm" }
 
 [variants.f350.specs]
-
-[variants.f350.specs.dimensions]
-value = "495*506*580"
-unit = "mm"
+dimensions = { value = [495, 506, 580], unit = "mm" }
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "snapmaker"
 url = "https://www.snapmaker.com/snapmaker-2"
 read = "2026-12-31"
-
 fields = ["form", "discontinued"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "snapmaker"
 url = "https://www.snapmaker.com/snapmaker-2/specs-at"
 read = "2026-12-31"
-
-fields = ["limits.max_nozzle_c", "limits.max_bed_c", "tools", "specs.layer-height-range", "specs.included-nozzle-diameter", "specs.connectivity", "specs.rated-power", "variants.a350t", "variants.a350t.volume", "variants.a350t.specs.dimensions", "variants.f350", "variants.f350.volume", "variants.f350.specs.dimensions"]
+fields = [
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "tools",
+  "specs.layer-height-range",
+  "specs.included-nozzle-diameter",
+  "specs.connectivity",
+  "specs.rated-power",
+  "variants.a350t",
+  "variants.a350t.volume",
+  "variants.a350t.specs.dimensions",
+  "variants.f350",
+  "variants.f350.volume",
+  "variants.f350.specs.dimensions",
+]

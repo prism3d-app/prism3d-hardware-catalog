@@ -5,33 +5,28 @@ interface = "snapmaker-u1"
 abrasive_rated = true
 
 [limits]
-max_nozzle_c = 300
-
-[fit]
+max_nozzle = { value = 300, unit = "degC" }
 
 [fit.snapmaker-u1]
 level = "drop-in"
 
 [specs]
-
-[specs.weight]
-value = 0.028
-unit = "kg"
+weight = { value = 0.028, unit = "kg" }
 
 [[variants]]
-diameter_um = 200
+diameter = { value = 0.2, unit = "mm" }
 material = "hardened-steel"
 
 [[variants]]
-diameter_um = 400
+diameter = { value = 0.4, unit = "mm" }
 material = "hardened-steel"
 
 [[variants]]
-diameter_um = 600
+diameter = { value = 0.6, unit = "mm" }
 material = "hardened-steel"
 
 [[variants]]
-diameter_um = 800
+diameter = { value = 0.8, unit = "mm" }
 material = "hardened-steel"
 
 [[links]]
@@ -39,19 +34,17 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 read = "2026-12-31"
-
 fields = ["variants", "interface", "fit.snapmaker-u1", "specs.weight"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/snapmaker_u1/hot_end_guide"
 read = "2026-12-31"
-
-fields = ["abrasive_rated", "limits.max_nozzle_c"]
+fields = ["abrasive_rated", "limits.max_nozzle"]

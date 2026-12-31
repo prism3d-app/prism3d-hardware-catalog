@@ -5,16 +5,14 @@ interface = "snapmaker-u1"
 abrasive_rated = false
 
 [limits]
-max_nozzle_c = 300
-max_flow_mm3_s = 32
-
-[fit]
+max_nozzle = { value = 300, unit = "degC" }
+max_flow = { value = 32, unit = "mm3/s" }
 
 [fit.snapmaker-u1]
 level = "drop-in"
 
 [[variants]]
-diameter_um = 400
+diameter = { value = 0.4, unit = "mm" }
 material = "stainless-steel"
 
 [[links]]
@@ -22,28 +20,25 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 read = "2026-12-31"
-
-fields = ["variants", "interface", "limits.max_nozzle_c", "fit.snapmaker-u1"]
+fields = ["variants", "interface", "limits.max_nozzle", "fit.snapmaker-u1"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/snapmaker_u1/hot_end_guide"
 read = "2026-12-31"
-
 fields = ["abrasive_rated"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "snapmaker"
 url = "https://www.snapmaker.com/snapmaker-u1/specs"
 read = "2026-12-31"
-
-fields = ["limits.max_flow_mm3_s"]
+fields = ["limits.max_flow"]

@@ -2,34 +2,33 @@ id = "snapmaker-u1-textured-pei-plate"
 brand = "snapmaker"
 name = "PEI Steel Plate (Textured, for Snapmaker U1)"
 format = "snapmaker-u1"
-thickness_mm = 0.5
-
-[sides]
+thickness = { value = 0.5, unit = "mm" }
 
 [sides.a]
 surface = "textured-pei"
 label = "Textured PEI Steel Plate"
 
-[fit]
-
 [fit.snapmaker-u1]
 level = "drop-in"
 
 [specs]
-
-[specs.weight]
-value = 0.32
-unit = "kg"
+weight = { value = 0.32, unit = "kg" }
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/pei-steel-plate-textured-for-snapmaker-u1"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/pei-steel-plate-textured-for-snapmaker-u1"
 read = "2026-12-31"
-
-fields = ["sides.a.surface", "sides.a.label", "thickness_mm", "fit.snapmaker-u1", "specs.weight", "format"]
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "thickness",
+  "fit.snapmaker-u1",
+  "specs.weight",
+  "format",
+]

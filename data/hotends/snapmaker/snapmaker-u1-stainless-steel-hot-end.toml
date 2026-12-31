@@ -1,41 +1,37 @@
 id = "snapmaker-u1-stainless-steel-hot-end"
 brand = "snapmaker"
 name = "Hot End for Snapmaker U1 (Stainless Steel)"
-filament_diameters_um = [1750]
+filament_diameters = { value = [1.75], unit = "mm" }
 mount = "snapmaker-u1"
 
 [limits]
-max_nozzle_c = 300
-max_flow_mm3_s = 32
-
-[fit]
+max_nozzle = { value = 300, unit = "degC" }
+max_flow = { value = 32, unit = "mm3/s" }
 
 [fit.snapmaker-u1]
 level = "drop-in"
 
 [[nozzles]]
-diameter_um = 400
+diameter = { value = 0.4, unit = "mm" }
 material = "stainless-steel"
-filament_diameter_um = 1750
+filament_diameter = { value = 1.75, unit = "mm" }
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
 read = "2026-12-31"
-
-fields = ["nozzles", "limits.max_nozzle_c", "fit.snapmaker-u1", "mount"]
+fields = ["nozzles", "limits.max_nozzle", "fit.snapmaker-u1", "mount"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "page"
 publisher = "snapmaker"
 url = "https://www.snapmaker.com/snapmaker-u1/specs"
 read = "2026-12-31"
-
-fields = ["limits.max_flow_mm3_s", "filament_diameters_um"]
+fields = ["limits.max_flow", "filament_diameters"]

@@ -4,13 +4,11 @@ name = "Snapmaker × Phaetus Liber™ High Flow Hotend for U1"
 interface = "snapmaker-u1"
 coating = "DLC"
 
-[fit]
-
 [fit.snapmaker-u1]
 level = "drop-in"
 
 [[variants]]
-diameter_um = 400
+diameter = { value = 0.4, unit = "mm" }
 material = "hardened-steel"
 flow = "high-flow"
 
@@ -19,10 +17,9 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/liber-high-flow-hotend"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/liber-high-flow-hotend"
 read = "2026-12-31"
-
 fields = ["variants", "coating", "interface", "fit.snapmaker-u1"]

@@ -4,15 +4,13 @@ name = "Extruder Hot End Kit for Snapmaker 2.0"
 interface = "snapmaker-2-single-extrusion"
 
 [limits]
-max_nozzle_c = 275
-
-[fit]
+max_nozzle = { value = 275, unit = "degC" }
 
 [fit.snapmaker-2]
 level = "drop-in"
 
 [[variants]]
-diameter_um = 400
+diameter = { value = 0.4, unit = "mm" }
 material = "brass"
 
 [[links]]
@@ -20,19 +18,17 @@ store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/extruder-hot-end-kit-for-snapmaker-2-0"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/extruder-hot-end-kit-for-snapmaker-2-0"
 read = "2026-12-31"
-
 fields = ["variants", "fit.snapmaker-2"]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/3d-printing-module-for-snapmaker-2-0"
 read = "2026-12-31"
-
-fields = ["limits.max_nozzle_c", "interface"]
+fields = ["limits.max_nozzle", "interface"]

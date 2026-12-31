@@ -60,8 +60,8 @@ description = "Flexible steel sheet format of the Snapmaker U1 (270 x 270 mm bui
 
 [terms.snapmaker-artisan]
 name = "Snapmaker Artisan"
-width_mm = 400
-depth_mm = 400
+width = { value = 400, unit = "mm" }
+depth = { value = 400, unit = "mm" }
 attachment = "magnetic"
 description = "PEI steel sheet format for Snapmaker Artisan, held by a soft magnetic sticker; usable print size 400 x 400 mm."
 
@@ -71,18 +71,18 @@ description = "Double-sided PEI glass plate format of the Snapmaker J1/J1s, held
 
 [terms.snapmaker-2-a150]
 name = "Snapmaker 2.0 A150"
-width_mm = 174
-depth_mm = 174
+width = { value = 174, unit = "mm" }
+depth = { value = 174, unit = "mm" }
 description = "Print sheet format for the Snapmaker 2.0 A150 (174 x 174 x 1.5 mm sheet)."
 
 [terms.snapmaker-2-a250]
 name = "Snapmaker 2.0 A250"
-width_mm = 244
-depth_mm = 264
+width = { value = 244, unit = "mm" }
+depth = { value = 264, unit = "mm" }
 description = "Print sheet format for the Snapmaker 2.0 A250T/F250/A250 (244 x 264 x 1.5 mm sheet)."
 
 [terms.snapmaker-2-a350]
 name = "Snapmaker 2.0 A350"
-width_mm = 334
-depth_mm = 364
+width = { value = 334, unit = "mm" }
+depth = { value = 364, unit = "mm" }
 description = "Print sheet format for the Snapmaker 2.0 A350T/F350/A350 (334 x 364 x 1.5 mm sheet)."

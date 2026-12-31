@@ -3,8 +3,6 @@ brand = "snapmaker"
 name = "Top Cover for Snapmaker U1"
 category = "enclosure"
 
-[provides]
-
 [provides.enclosure]
 availability = "stock"
 
@@ -12,32 +10,31 @@ availability = "stock"
 availability = "stock"
 
 [limits]
-max_chamber_c = 50
-
-[fit]
+max_chamber = { value = 50, unit = "degC" }
 
 [fit.snapmaker-u1]
 level = "drop-in"
 
 [specs]
-
-[specs.dimensions]
-value = "424*510*307"
-unit = "mm"
-
-[specs.weight]
-value = 3.6
-unit = "kg"
+dimensions = { value = [424, 510, 307], unit = "mm" }
+weight = { value = 3.6, unit = "kg" }
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/top-cover-for-snapmaker-u1"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/top-cover-for-snapmaker-u1"
 read = "2026-12-31"
-
-fields = ["category", "provides.enclosure", "provides.air-filter", "limits.max_chamber_c", "fit.snapmaker-u1", "specs.dimensions", "specs.weight"]
+fields = [
+  "category",
+  "provides.enclosure",
+  "provides.air-filter",
+  "limits.max_chamber",
+  "fit.snapmaker-u1",
+  "specs.dimensions",
+  "specs.weight",
+]

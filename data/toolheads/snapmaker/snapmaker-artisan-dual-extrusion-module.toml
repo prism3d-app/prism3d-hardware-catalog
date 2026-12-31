@@ -4,41 +4,36 @@ name = "Dual Extrusion 3D Printing Module for Snapmaker Artisan"
 hotend_mount = "snapmaker-dual-extrusion"
 
 [limits]
-max_nozzle_c = 300
-
-[fit]
+max_nozzle = { value = 300, unit = "degC" }
 
 [fit.snapmaker-artisan]
 level = "drop-in"
 
 [specs]
-
-[specs.dimensions]
-value = "108*70*133"
-unit = "mm"
-
-[specs.included-nozzle-diameter]
-value = 0.4
-unit = "mm"
+dimensions = { value = [108, 70, 133], unit = "mm" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/dual-extrusion-3d-printing-module-for-snapmaker-artisan"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/dual-extrusion-3d-printing-module-for-snapmaker-artisan"
 read = "2026-12-31"
-
-fields = ["fit.snapmaker-artisan", "limits.max_nozzle_c", "specs.dimensions", "specs.included-nozzle-diameter"]
+fields = [
+  "fit.snapmaker-artisan",
+  "limits.max_nozzle",
+  "specs.dimensions",
+  "specs.included-nozzle-diameter",
+]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/hot-end"
 read = "2026-12-31"
-
 fields = ["hotend_mount"]

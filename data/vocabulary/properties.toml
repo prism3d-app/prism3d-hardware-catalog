@@ -134,8 +134,8 @@ name = "Internal melt-zone channels"
 
 [terms.recommended-printing-speed]
 name = "Maximum recommended printing speed"
-unit = "mm/s"
+quantity = "speed"
 
 [terms.max-acceleration]
 name = "Maximum acceleration"
-unit = "mm/s²"
+quantity = "acceleration"

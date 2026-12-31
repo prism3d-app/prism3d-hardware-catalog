@@ -2,46 +2,44 @@ id = "snapmaker-u1-graphic-effect-plate"
 brand = "snapmaker"
 name = "Graphic Effect Steel Plate for Snapmaker U1"
 format = "snapmaker-u1"
-thickness_mm = 1
+thickness = { value = 1, unit = "mm" }
 
 [limits]
-max_bed_c = 80
-
-[sides]
+max_bed = { value = 80, unit = "degC" }
 
 [sides.a]
 surface = "carbon-fiber-textured"
 label = "Carbon-Fiber Textured Steel Plate"
 
-[fit]
-
 [fit.snapmaker-u1]
 level = "drop-in"
 
 [specs]
-
-[specs.weight]
-value = 0.32
-unit = "kg"
+weight = { value = 0.32, unit = "kg" }
 
 [[links]]
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/graphic-effect-steel-plate-for-snapmaker-u1"
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "store"
 publisher = "snapmaker"
 url = "https://shop.snapmaker.com/products/graphic-effect-steel-plate-for-snapmaker-u1"
 read = "2026-12-31"
-
-fields = ["sides.a.surface", "sides.a.label", "thickness_mm", "fit.snapmaker-u1", "specs.weight", "format"]
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "thickness",
+  "fit.snapmaker-u1",
+  "specs.weight",
+  "format",
+]
 
 [[sources]]
-grade = "linked"
+grade = "official"
 kind = "wiki"
 publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/snapmaker_u1/plates"
 read = "2026-12-31"
-
-fields = ["limits.max_bed_c"]
+fields = ["limits.max_bed"]
