@@ -1,0 +1,47 @@
+id = "example-textured"
+brand = "example"
+name = "Example Dual Plate"
+format = "example-200"
+
+[sides.a]
+surface = "textured-pei"
+label = "GripTex"
+
+[sides.a.guidance.pla]
+suitability = "recommended"
+adhesive = "none"
+bed_min_c = 45
+bed_max_c = 65
+
+[sides.b]
+surface = "smooth-pei"
+
+[sides.b.guidance.petg]
+suitability = "possible"
+adhesive = "required"
+
+[fit.open-cube]
+level = "not-compatible"
+
+[[sources]]
+grade = "quoted"
+kind = "sheet"
+publisher = "example"
+url = "https://example.com/example/specs.pdf"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+read = "2026-12-30"
+
+[sources.quotes]
+format = "For 200 mm Example beds"
+"sides.a.surface" = "Textured PEI on one side"
+"sides.a.label" = "GripTex"
+"sides.b.surface" = "smooth PEI on the other"
+"fit.open-cube" = "Not for other printers"
+
+[[sources]]
+grade = "linked"
+kind = "page"
+publisher = "example"
+url = "https://example.com/example/product"
+read = "2026-12-30"
+fields = ["sides.a.guidance", "sides.b.guidance"]

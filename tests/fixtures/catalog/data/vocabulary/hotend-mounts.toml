@@ -1,0 +1,4 @@
+vocabulary = "hotend-mounts"
+
+[terms.open-mount]
+name = "Open Design toolhead mount"

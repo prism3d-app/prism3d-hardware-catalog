@@ -1,0 +1,20 @@
+# What a plate's side is coated with, and its finish. A surface never changes a printer's dimensions.
+# A maker's own name for it, such as a brand's low-temperature plate, goes on the plate as its label.
+vocabulary = "surfaces"
+
+[terms.textured-pei]
+name = "Textured PEI"
+chemistry = "PEI"
+finish = "textured"
+description = "Powder-coated PEI."
+
+[terms.smooth-pei]
+name = "Smooth PEI"
+chemistry = "PEI"
+finish = "smooth"
+description = "A PEI film."
+
+[terms.satin-pei]
+name = "Satin PEI"
+chemistry = "PEI"
+finish = "satin"

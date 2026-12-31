@@ -1,0 +1,11 @@
+# What an add-on is. An add-on is fitted to a printer and is not in the filament's path.
+vocabulary = "add-on-categories"
+
+[terms.chamber-heater]
+name = "Chamber heater"
+
+[terms.enclosure]
+name = "Enclosure"
+
+[terms.air-filter]
+name = "Air filter"

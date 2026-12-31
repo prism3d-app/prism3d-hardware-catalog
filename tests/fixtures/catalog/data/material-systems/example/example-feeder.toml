@@ -1,0 +1,37 @@
+id = "example-feeder"
+brand = "example"
+name = "Example Feeder"
+form = "product"
+slots = 4
+filament_diameters_um = [1750]
+
+[spool]
+max_diameter_mm = 200
+max_width_mm = 68
+
+[drying]
+max_c = 65
+
+[guidance.tpu]
+suitability = "not-recommended"
+
+[fit.example-two]
+level = "drop-in"
+max_units = 2
+
+[[sources]]
+grade = "quoted"
+kind = "sheet"
+publisher = "example"
+url = "https://example.com/example/specs.pdf"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+read = "2026-12-30"
+
+[sources.quotes]
+form = "Example Feeder"
+slots = "Holds four spools"
+filament_diameters_um = "1.75 mm filament"
+spool = "Spools up to 200 mm across and 68 mm wide"
+drying = "Dries at up to 65 °C"
+"guidance.tpu" = "TPU is not supported"
+"fit.example-two" = "Up to two on the Example Two"

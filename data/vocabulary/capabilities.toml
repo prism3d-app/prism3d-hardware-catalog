@@ -1,0 +1,39 @@
+# What a printer or part may have. An entry says stock, optional or none; unstated is unknown.
+vocabulary = "capabilities"
+
+[terms.part-cooling-fan]
+name = "Part cooling fan"
+
+[terms.auxiliary-fan]
+name = "Auxiliary part cooling fan"
+
+[terms.chamber-fan]
+name = "Chamber or exhaust fan"
+
+[terms.chamber-heater]
+name = "Chamber heater"
+description = "Heats the chamber itself. A chamber the bed warms is an enclosure, not this."
+
+[terms.enclosure]
+name = "Enclosure"
+
+[terms.air-filter]
+name = "Air filter"
+
+[terms.door-sensor]
+name = "Door sensor"
+
+[terms.filament-runout-sensor]
+name = "Filament runout sensor"
+
+[terms.automatic-bed-leveling]
+name = "Automatic bed leveling"
+
+[terms.camera]
+name = "Camera"
+
+[terms.power-loss-recovery]
+name = "Power loss recovery"
+
+[terms.filament-drying]
+name = "Filament drying"

@@ -1,0 +1,374 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prism3d-app/prism3d-hardware-catalog/blob/main/schema/printer.schema.json",
+  "title": "Printer",
+  "description": "A printer: a maker's product, an open design, or a vendor's kit of a design.",
+  "x-version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "brand",
+    "name",
+    "sources",
+    "form"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "brand": {
+      "description": "A term of the brands vocabulary.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "name": {
+      "description": "Its maker's name for it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "moved_from": {
+      "description": "Ids it had before. An id is never given to another entry.",
+      "$ref": "common.schema.json#/$defs/slugs"
+    },
+    "identifiers": {
+      "$ref": "common.schema.json#/$defs/identifiers"
+    },
+    "released": {
+      "description": "Year, or year and month.",
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2})?$"
+    },
+    "discontinued": {
+      "type": "boolean"
+    },
+    "form": {
+      "description": "product: sold by its maker, assembled or as its own kit. design: published plans a builder sources parts for. kit: a vendor's set of parts for someone else's design.",
+      "enum": [
+        "product",
+        "design",
+        "kit"
+      ]
+    },
+    "implements": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "For a kit: the design, and the size of it, that it builds.",
+      "required": [
+        "printer"
+      ],
+      "properties": {
+        "printer": {
+          "description": "The id of an entry in printers.",
+          "$ref": "common.schema.json#/$defs/slug"
+        },
+        "variant": {
+          "$ref": "common.schema.json#/$defs/slug"
+        }
+      }
+    },
+    "license": {
+      "description": "For a design: its SPDX license.",
+      "type": "string"
+    },
+    "motion": {
+      "description": "A term of the motion-systems vocabulary.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "volume": {
+      "$ref": "common.schema.json#/$defs/volume"
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_nozzle_c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "max_bed_c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "max_chamber_c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "max_speed_mm_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_acceleration_mm_s2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_flow_mm3_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "plate_format": {
+      "description": "A term of the plate-formats vocabulary.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "stock_plate": {
+      "description": "The id of an entry in plates.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positions"
+      ],
+      "properties": {
+        "positions": {
+          "description": "How many toolheads it holds at once.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "accepts": {
+          "description": "Toolheads its own maker states it takes.",
+          "$ref": "common.schema.json#/$defs/slugs"
+        },
+        "hotend_mount": {
+          "description": "A term of the hotend-mounts vocabulary.",
+          "$ref": "common.schema.json#/$defs/slug"
+        },
+        "stock": {
+          "description": "What it ships with, keyed by position. Positions may differ. A design ships with nothing.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "What sits at one tool position. A toolhead alone, where it is sold whole; a hotend and nozzle, where they are chosen apart.",
+            "properties": {
+              "toolhead": {
+                "description": "The id of an entry in toolheads.",
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "extruder": {
+                "description": "The id of an entry in extruders.",
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "hotend": {
+                "description": "The id of an entry in hotends.",
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "nozzle": {
+                "description": "The id of an entry in nozzles.",
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "nozzle_variant": {
+                "$ref": "common.schema.json#/$defs/nozzle_variant"
+              }
+            }
+          }
+        },
+        "reach": {
+          "description": "A position's own printable outline, where it is less than the printer's, keyed by position.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/outline"
+          }
+        }
+      }
+    },
+    "material_systems": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "built_in_slots": {
+          "description": "Spools it feeds without a separate unit.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "stock": {
+          "description": "Units it ships with.",
+          "$ref": "common.schema.json#/$defs/slugs"
+        }
+      }
+    },
+    "capabilities": {
+      "$ref": "common.schema.json#/$defs/capabilities"
+    },
+    "variants": {
+      "description": "Sizes or options sold under one name, keyed by a short id such as 350.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "One size or option of the printer. What it states takes the place of the printer's own; the rest is the printer's.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "identifiers": {
+            "$ref": "common.schema.json#/$defs/identifiers"
+          },
+          "discontinued": {
+            "type": "boolean"
+          },
+          "volume": {
+            "$ref": "common.schema.json#/$defs/volume"
+          },
+          "limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "max_nozzle_c": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "max_bed_c": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "max_chamber_c": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "max_speed_mm_s": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_acceleration_mm_s2": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_flow_mm3_s": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "plate_format": {
+            "description": "A term of the plate-formats vocabulary.",
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "stock_plate": {
+            "description": "The id of an entry in plates.",
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "tools": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "positions"
+            ],
+            "properties": {
+              "positions": {
+                "description": "How many toolheads it holds at once.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "accepts": {
+                "description": "Toolheads its own maker states it takes.",
+                "$ref": "common.schema.json#/$defs/slugs"
+              },
+              "hotend_mount": {
+                "description": "A term of the hotend-mounts vocabulary.",
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "stock": {
+                "description": "What it ships with, keyed by position. Positions may differ. A design ships with nothing.",
+                "type": "object",
+                "propertyNames": {
+                  "pattern": "^[1-9][0-9]*$"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "What sits at one tool position. A toolhead alone, where it is sold whole; a hotend and nozzle, where they are chosen apart.",
+                  "properties": {
+                    "toolhead": {
+                      "description": "The id of an entry in toolheads.",
+                      "$ref": "common.schema.json#/$defs/slug"
+                    },
+                    "extruder": {
+                      "description": "The id of an entry in extruders.",
+                      "$ref": "common.schema.json#/$defs/slug"
+                    },
+                    "hotend": {
+                      "description": "The id of an entry in hotends.",
+                      "$ref": "common.schema.json#/$defs/slug"
+                    },
+                    "nozzle": {
+                      "description": "The id of an entry in nozzles.",
+                      "$ref": "common.schema.json#/$defs/slug"
+                    },
+                    "nozzle_variant": {
+                      "$ref": "common.schema.json#/$defs/nozzle_variant"
+                    }
+                  }
+                }
+              },
+              "reach": {
+                "description": "A position's own printable outline, where it is less than the printer's, keyed by position.",
+                "type": "object",
+                "propertyNames": {
+                  "pattern": "^[1-9][0-9]*$"
+                },
+                "additionalProperties": {
+                  "$ref": "common.schema.json#/$defs/outline"
+                }
+              }
+            }
+          },
+          "material_systems": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "built_in_slots": {
+                "description": "Spools it feeds without a separate unit.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "stock": {
+                "description": "Units it ships with.",
+                "$ref": "common.schema.json#/$defs/slugs"
+              }
+            }
+          },
+          "capabilities": {
+            "$ref": "common.schema.json#/$defs/capabilities"
+          },
+          "specs": {
+            "$ref": "common.schema.json#/$defs/specs"
+          }
+        }
+      }
+    },
+    "specs": {
+      "$ref": "common.schema.json#/$defs/specs"
+    },
+    "links": {
+      "$ref": "common.schema.json#/$defs/links"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/aliases"
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    }
+  }
+}
