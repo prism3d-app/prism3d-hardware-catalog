@@ -84,7 +84,9 @@ the Bambu Lab specification sheets the catalog cites with a
 [written reader](src/hardware_catalog/bambu_sheet.py), and says in the run's summary where it and the
 entries differ. It then looks at the product pages
 [targets](targets) lists, and reports each sheet they link that no entry cites, with what the reader
-gets from it. It proposes no change yet.
+gets from it. `uv run python -m scripts.draft` writes an entry for each
+new printer or material system from that reading, for a person to check against its sheet; the run's
+summary shows them. It opens no pull request yet.
 
 ## Releases
 

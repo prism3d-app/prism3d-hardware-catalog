@@ -40,7 +40,7 @@ def targets(root: Path) -> list[tuple[str, str]]:
     return found
 
 
-def _body(reader: Reader, url: str) -> bytes:
+def body(reader: Reader, url: str) -> bytes:
     got = reader.fetch(url)
     if not got.read:
         raise NotAsked(f"answered {got.status}")
@@ -49,14 +49,14 @@ def _body(reader: Reader, url: str) -> bytes:
 
 def _new_sheet(reader: Reader, url: str, kind: str, rows: Rows) -> str:
     """What is read from a sheet no entry cites."""
-    read = KINDS[kind](rows(_body(reader, url)))
+    read = KINDS[kind](rows(body(reader, url)))
     values = "; ".join(f"{path} = {found.value!r}" for path, found in sorted(read.items()))
     return f"- new: {url}: {len(read)} values{': ' if values else ''}{values}"
 
 
 def _look(reader: Reader, page: str, kind: str, known: set[str], rows: Rows) -> list[str]:
     """What one page links, a line each."""
-    found = links(_body(reader, page))
+    found = links(body(reader, page))
     said = [f"- cited: {url}" for url in found if url in known]
     said += [_new_sheet(reader, url, kind, rows) for url in found if url not in known]
     return said or ["- no sheet linked"]

@@ -7,7 +7,7 @@ on:
     - cron: "47 7 * * *"
   workflow_dispatch:
   pull_request:
-    paths: [.github/workflows/collect.yml, scripts/collect.py, scripts/discover.py, targets/**, src/hardware_catalog/bambu_sheet.py]
+    paths: [.github/workflows/collect.yml, scripts/collect.py, scripts/discover.py, scripts/draft.py, targets/**, src/hardware_catalog/bambu_sheet.py]
 permissions:
   contents: read
 concurrency: collect
@@ -26,3 +26,17 @@ jobs:
       - run: uv sync --locked
       - shell: bash
         run: uv run python -m scripts.collect | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Draft entries for sheets no entry cites, and check them
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          uv run python -m scripts.draft | tee drafted.txt
+          uv run hardware-validate
+          {
+            echo "## Drafted entries"
+            for file in $(sed -n 's/^drafted //p' drafted.txt); do
+              printf '\n### %s\n\n```toml\n' "$file"
+              cat "$file"
+              echo '```'
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
