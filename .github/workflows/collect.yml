@@ -5,10 +5,10 @@ run-name: ${{ github.event_name == 'pull_request' && 'collect (dry run)' || inpu
 # merges itself once the required checks pass. A dry run only reports: every pull request's run is
 # one.
 #
-# The branch and the pull request are the collect GitHub App's, not github-actions[bot]'s: a pull
+# The branch and the pull request are the release GitHub App's, not github-actions[bot]'s: a pull
 # request the bot opens starts its workflows only once a person approves them, and an App's starts
-# ci by itself. The App's client id is the COLLECT_APP_CLIENT_ID variable and its key the
-# COLLECT_APP_PRIVATE_KEY secret; it needs Contents and Pull requests, read and write, on this
+# ci by itself. The App's client id is the RELEASE_APP_CLIENT_ID variable and its key the
+# RELEASE_APP_PRIVATE_KEY secret; it needs Contents and Pull requests, read and write, on this
 # repository. Its token is made only after everything from a maker's site has been read.
 on:
   schedule:
@@ -65,8 +65,8 @@ jobs:
         if: ${{ !cancelled() && env.DRY_RUN != 'true' && steps.draft.outputs.checked == 'true' }}
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
-          client-id: ${{ vars.COLLECT_APP_CLIENT_ID }}
-          private-key: ${{ secrets.COLLECT_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
       # A second collect pull request would draft the same entries again. Wait for the open one
