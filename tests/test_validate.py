@@ -196,3 +196,36 @@ def test_the_command_fails_on_a_problem(
         main()
     assert failed.value.code == 1
     assert "motion-systems" in capsys.readouterr().err
+
+
+NOZZLE = "data/nozzles/example/example-nozzle.toml"
+
+
+def flows(catalog: Path, rate: str) -> list[str]:
+    """The problems once the example nozzle states one flow rate."""
+    path = catalog / NOZZLE
+    text = path.read_text().replace('fields = ["interface",', 'fields = ["flow_rates", "interface",')
+    path.write_text(text.replace("abrasive_rated = true\n", f"abrasive_rated = true\nflow_rates = [{rate}]\n"))
+    return [str(problem) for problem in validate(catalog)]
+
+
+@pytest.mark.parametrize("filament", ['type_id = "pla"', 'filament = "Example PLA"'])
+def test_a_flow_rate_is_of_a_size_and_a_filament(catalog: Path, filament: str) -> None:
+    rate = f'{{ diameter = {{ value = 400, unit = "um" }}, {filament}, rate = {{ value = 16, unit = "mm3/s" }} }}'
+
+    assert flows(catalog, rate) == []
+
+
+@pytest.mark.parametrize(
+    ("diameter", "filament", "problem"),
+    [
+        (0.6, 'type_id = "pla", ', "flow_rates.0.diameter: it is not the diameter of a variant"),
+        (0.4, "", "flow_rates.0"),
+    ],
+)
+def test_a_flow_rate_that_is_of_neither(catalog: Path, diameter: float, filament: str, problem: str) -> None:
+    rate = f'{{ diameter = {{ value = {diameter}, unit = "mm" }}, {filament}rate = {{ value = 16, unit = "mm3/s" }} }}'
+
+    found = flows(catalog, rate)
+
+    assert any(problem in message for message in found), found

@@ -285,6 +285,48 @@
         }
       }
     },
+    "flow_rate": {
+      "description": "A volumetric flow its maker states for one size printing one filament. Name the filament's type, or else the product its maker names.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diameter",
+        "rate"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "type_id"
+          ]
+        },
+        {
+          "required": [
+            "filament"
+          ]
+        }
+      ],
+      "properties": {
+        "diameter": {
+          "$ref": "common.schema.json#/$defs/length"
+        },
+        "type_id": {
+          "description": "A Prism3D filament catalog type id.",
+          "$ref": "common.schema.json#/$defs/slug"
+        },
+        "filament": {
+          "description": "The filament product as the nozzle's maker names it, where it is not a type.",
+          "type": "string",
+          "minLength": 1
+        },
+        "temperature": {
+          "description": "The nozzle temperature it was stated at.",
+          "$ref": "common.schema.json#/$defs/temperature"
+        },
+        "rate": {
+          "$ref": "common.schema.json#/$defs/flow"
+        }
+      }
+    },
     "nozzle_variants": {
       "type": "array",
       "items": {
