@@ -289,6 +289,16 @@ def _hotend(entry: Entry, check: _References) -> None:
 def _nozzle(entry: Entry, check: _References) -> None:
     check.term("nozzle-interfaces", entry.get("interface"), "interface")
     check.variants(entry.get("variants"), "variants")
+    sold = {_diameter(variant) for variant in _list(entry.get("variants"))}
+    for index, stated in enumerate(_list(entry.get("flow_rates"))):
+        if _diameter(stated) not in sold:
+            check.found.append(f"flow_rates.{index}.diameter: it is not the diameter of a variant")
+
+
+def _diameter(value: object) -> object:
+    """A size's diameter in the published unit, so that sizes compare whatever unit states them."""
+    measurement = _table(_table(value).get("diameter"))
+    return published(measurement).get("value") if measurement else None
 
 
 def formats(plate: Entry) -> set[object]:

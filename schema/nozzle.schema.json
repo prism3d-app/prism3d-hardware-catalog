@@ -69,6 +69,14 @@
         }
       }
     },
+    "flow_rates": {
+      "description": "Its maker's flow by size and filament. Figures from one test, not a limit: that is limits.max_flow.",
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/flow_rate"
+      },
+      "minItems": 1
+    },
     "fit": {
       "$ref": "common.schema.json#/$defs/fit"
     },

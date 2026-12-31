@@ -328,3 +328,24 @@ def test_the_command_says_how_it_is_used(monkeypatch: pytest.MonkeyPatch) -> Non
 
     with pytest.raises(SystemExit, match="usage: hardware-publish"):
         main()
+
+
+def test_a_flow_rate_is_published_in_the_tables_there_are(catalog: Path, tmp_path: Path) -> None:
+    path = catalog / "data/nozzles/example/example-nozzle.toml"
+    rate = 'diameter = { value = 0.4, unit = "mm" }, type_id = "pla", rate = { value = 16, unit = "mm3/s" }'
+    text = path.read_text().replace('fields = ["interface",', 'fields = ["flow_rates", "interface",')
+    path.write_text(text.replace("abrasive_rated = true\n", f"abrasive_rated = true\nflow_rates = [{{ {rate} }}]\n"))
+    out = tmp_path / "out"
+    publish(catalog, out, VERSION, REVISION)
+
+    said = rows(
+        out,
+        "select field, item, number, unit, text from hardware_values "
+        "where hardware_id = 'example-nozzle' and field like 'flow_rates.%' order by field",
+    )
+
+    assert said == [
+        ("flow_rates.diameter", 0, 0.4, "mm", None),
+        ("flow_rates.rate", 0, 16.0, "mm3/s", None),
+        ("flow_rates.type_id", 0, None, None, "pla"),
+    ]
