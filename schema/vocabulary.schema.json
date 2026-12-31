@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prism3d-app/prism3d-hardware-catalog/blob/main/schema/vocabulary.schema.json",
+  "title": "Vocabulary",
+  "description": "The terms entries may use for one field.",
+  "x-version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vocabulary",
+    "terms"
+  ],
+  "properties": {
+    "vocabulary": {
+      "enum": [
+        "brands",
+        "surfaces",
+        "nozzle-materials",
+        "flow-classes",
+        "plate-formats",
+        "nozzle-interfaces",
+        "motion-systems",
+        "capabilities",
+        "properties"
+      ]
+    },
+    "terms": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/slug"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "unit": {
+            "description": "For a property: the unit its values are in.",
+            "type": "string"
+          },
+          "width_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "depth_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "diameter_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    }
+  }
+}

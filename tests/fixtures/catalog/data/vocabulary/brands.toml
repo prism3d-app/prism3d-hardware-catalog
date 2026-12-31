@@ -1,0 +1,4 @@
+vocabulary = "brands"
+
+[terms.example]
+name = "Example"

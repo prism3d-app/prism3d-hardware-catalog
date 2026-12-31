@@ -1,0 +1,8 @@
+# How much plastic a nozzle is built to melt.
+vocabulary = "flow-classes"
+
+[terms.standard]
+name = "Standard"
+
+[terms.high-flow]
+name = "High flow"

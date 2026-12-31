@@ -1,0 +1,22 @@
+id = "example-textured"
+brand = "example"
+name = "Example Textured Plate"
+tier = "reviewed"
+format = "example-200"
+
+[[sides]]
+surface = "textured-pei"
+
+[[sides]]
+surface = "smooth-pei"
+
+[[evidence]]
+kind = "sheet"
+publisher = "example"
+url = "https://example.com/specs.pdf"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+read = "2026-12-30"
+
+[evidence.quotes]
+format = "For 200 mm Example beds"
+sides = "Textured PEI on one side, smooth PEI on the other"

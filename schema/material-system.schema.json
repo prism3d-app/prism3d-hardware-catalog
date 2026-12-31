@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prism3d-app/prism3d-hardware-catalog/blob/main/schema/material-system.schema.json",
+  "title": "Material system",
+  "description": "A unit that holds several spools and feeds them to a printer.",
+  "x-version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "brand",
+    "name",
+    "tier",
+    "evidence",
+    "slots"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "brand": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "name": {
+      "description": "The maker's name for it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "$ref": "common.schema.json#/$defs/tier"
+    },
+    "identifiers": {
+      "$ref": "common.schema.json#/$defs/identifiers"
+    },
+    "released": {
+      "description": "Year, or year and month.",
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2})?$"
+    },
+    "discontinued": {
+      "type": "boolean"
+    },
+    "slots": {
+      "description": "Spools one unit holds.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "filament_diameters_um": {
+      "$ref": "common.schema.json#/$defs/filament_diameters"
+    },
+    "spool": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_diameter_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_diameter_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_width_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_width_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_weight_g": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "fits_printers": {
+      "description": "Printers its own maker states it fits.",
+      "$ref": "common.schema.json#/$defs/slugs"
+    },
+    "capabilities": {
+      "$ref": "common.schema.json#/$defs/capabilities"
+    },
+    "specs": {
+      "$ref": "common.schema.json#/$defs/specs"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/aliases"
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidences"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prism3d-app/prism3d-hardware-catalog/blob/main/schema/plate.schema.json",
+  "title": "Plate",
+  "description": "A build plate, with the surface of each side.",
+  "x-version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "brand",
+    "name",
+    "tier",
+    "evidence",
+    "format",
+    "sides"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "brand": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "name": {
+      "description": "The maker's name for it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "$ref": "common.schema.json#/$defs/tier"
+    },
+    "identifiers": {
+      "$ref": "common.schema.json#/$defs/identifiers"
+    },
+    "released": {
+      "description": "Year, or year and month.",
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2})?$"
+    },
+    "discontinued": {
+      "type": "boolean"
+    },
+    "format": {
+      "description": "A term of the plate-formats vocabulary.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "sides": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "surface"
+        ],
+        "properties": {
+          "surface": {
+            "description": "A term of the surfaces vocabulary.",
+            "$ref": "common.schema.json#/$defs/slug"
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_bed_c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        }
+      }
+    },
+    "excludes_printers": {
+      "description": "Printers its maker states it does not fit, despite the format.",
+      "$ref": "common.schema.json#/$defs/slugs"
+    },
+    "specs": {
+      "$ref": "common.schema.json#/$defs/specs"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/aliases"
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidences"
+    }
+  }
+}

@@ -5,3 +5,6 @@ dist/
 .cache/
 .claude/
 .DS_Store
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/

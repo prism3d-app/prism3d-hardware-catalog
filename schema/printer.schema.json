@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/prism3d-app/prism3d-hardware-catalog/blob/main/schema/printer.schema.json",
+  "title": "Printer",
+  "description": "A printer model as its maker sells it.",
+  "x-version": 1,
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "brand",
+    "name",
+    "tier",
+    "evidence"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "brand": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "name": {
+      "description": "The maker's name for it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "tier": {
+      "$ref": "common.schema.json#/$defs/tier"
+    },
+    "identifiers": {
+      "$ref": "common.schema.json#/$defs/identifiers"
+    },
+    "released": {
+      "description": "Year, or year and month.",
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2})?$"
+    },
+    "discontinued": {
+      "type": "boolean"
+    },
+    "motion": {
+      "description": "A term of the motion-systems vocabulary.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "volume": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "description": "Where machine (0, 0) is, with X to the right and Y to the back.",
+          "enum": [
+            "front-left",
+            "center"
+          ]
+        },
+        "outline": {
+          "$ref": "common.schema.json#/$defs/outline"
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "keep_outs_mm": {
+          "description": "Fixed areas inside the outline that cannot be printed on. Empty when the maker states there are none.",
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/polygon"
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_nozzle_c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "max_bed_c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "max_chamber_c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "max_speed_mm_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_acceleration_mm_s2": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_flow_mm3_s": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "plate_format": {
+      "description": "A term of the plate-formats vocabulary.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positions"
+      ],
+      "properties": {
+        "positions": {
+          "description": "How many toolheads it holds at once.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "accepts": {
+          "description": "Toolheads its own maker states it takes.",
+          "$ref": "common.schema.json#/$defs/slugs"
+        },
+        "stock": {
+          "description": "What it ships with, by position. Positions may differ.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "position",
+              "toolhead"
+            ],
+            "properties": {
+              "position": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "toolhead": {
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "nozzle": {
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "variant": {
+                "$ref": "common.schema.json#/$defs/nozzle_variant"
+              }
+            }
+          }
+        },
+        "reach": {
+          "description": "A position's own printable outline, where it is less than the printer's.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "position",
+              "outline"
+            ],
+            "properties": {
+              "position": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "outline": {
+                "$ref": "common.schema.json#/$defs/outline"
+              }
+            }
+          }
+        }
+      }
+    },
+    "material_systems": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accepts": {
+          "$ref": "common.schema.json#/$defs/slugs"
+        },
+        "stock": {
+          "$ref": "common.schema.json#/$defs/slugs"
+        },
+        "max_units": {
+          "description": "How many it runs at once.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "stock_plate": {
+      "description": "The plate it ships with.",
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "capabilities": {
+      "$ref": "common.schema.json#/$defs/capabilities"
+    },
+    "specs": {
+      "$ref": "common.schema.json#/$defs/specs"
+    },
+    "aliases": {
+      "$ref": "common.schema.json#/$defs/aliases"
+    },
+    "evidence": {
+      "$ref": "common.schema.json#/$defs/evidences"
+    }
+  }
+}

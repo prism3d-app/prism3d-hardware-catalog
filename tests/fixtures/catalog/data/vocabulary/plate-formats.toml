@@ -1,0 +1,6 @@
+vocabulary = "plate-formats"
+
+[terms.example-200]
+name = "Example 200 mm"
+width_mm = 200
+depth_mm = 200

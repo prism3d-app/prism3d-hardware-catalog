@@ -1,0 +1,4 @@
+vocabulary = "nozzle-interfaces"
+
+[terms.example-quick]
+name = "Example quick-change"

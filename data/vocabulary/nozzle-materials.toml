@@ -1,0 +1,11 @@
+# What a nozzle's tip is made of.
+vocabulary = "nozzle-materials"
+
+[terms.brass]
+name = "Brass"
+
+[terms.stainless-steel]
+name = "Stainless steel"
+
+[terms.hardened-steel]
+name = "Hardened steel"

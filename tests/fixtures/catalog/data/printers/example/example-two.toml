@@ -1,0 +1,73 @@
+# Synthetic: no maker sells this. It has two tool positions that ship with different nozzles.
+id = "example-two"
+brand = "example"
+name = "Example Two"
+tier = "reviewed"
+motion = "corexy"
+plate_format = "example-200"
+stock_plate = "example-textured"
+
+[volume]
+origin = "front-left"
+height_mm = 210
+keep_outs_mm = []
+
+[volume.outline]
+polygon_mm = [[0, 0], [200, 0], [200, 200], [0, 200]]
+
+[limits]
+max_nozzle_c = 300
+max_bed_c = 110
+
+[tools]
+positions = 2
+accepts = ["example-head"]
+
+[[tools.stock]]
+position = 1
+toolhead = "example-head"
+nozzle = "example-nozzle"
+variant = { diameter_um = 400, material = "stainless-steel", flow = "standard" }
+
+[[tools.stock]]
+position = 2
+toolhead = "example-head"
+nozzle = "example-nozzle"
+variant = { diameter_um = 800, material = "hardened-steel", flow = "standard" }
+
+[material_systems]
+accepts = ["example-feeder"]
+max_units = 2
+
+[capabilities.auxiliary-fan]
+availability = "optional"
+
+[capabilities.chamber-heater]
+availability = "none"
+
+[specs.weight]
+value = 12.5
+unit = "kg"
+
+[aliases.orca]
+model = "Example Two"
+variants = ["0.4", "0.8"]
+
+[[evidence]]
+kind = "sheet"
+publisher = "example"
+url = "https://example.com/specs.pdf"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+read = "2026-12-30"
+
+[evidence.quotes]
+motion = "CoreXY"
+volume = "Build volume 200 × 200 × 210 mm, the whole plate printable"
+limits = "Nozzle up to 300 °C, bed up to 110 °C"
+plate_format = "200 mm flexible plate"
+stock_plate = "Includes: textured PEI plate"
+tools = "Two toolheads; includes one 0.4 mm stainless and one 0.8 mm hardened nozzle"
+material_systems = "Works with up to two Example Feeders"
+"capabilities.auxiliary-fan" = "Auxiliary fan: optional"
+"capabilities.chamber-heater" = "No active chamber heating"
+"specs.weight" = "Weight 12.5 kg"

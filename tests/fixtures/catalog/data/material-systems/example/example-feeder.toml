@@ -1,0 +1,28 @@
+id = "example-feeder"
+brand = "example"
+name = "Example Feeder"
+tier = "reviewed"
+slots = 4
+filament_diameters_um = [1750]
+fits_printers = ["example-two"]
+
+[spool]
+max_diameter_mm = 200
+max_width_mm = 68
+
+[capabilities.filament-drying]
+availability = "stock"
+
+[[evidence]]
+kind = "sheet"
+publisher = "example"
+url = "https://example.com/specs.pdf"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+read = "2026-12-30"
+
+[evidence.quotes]
+slots = "Holds four spools"
+filament_diameters_um = "1.75 mm filament"
+fits_printers = "For the Example Two"
+spool = "Spools up to 200 mm across and 68 mm wide"
+"capabilities.filament-drying" = "Dries filament while printing"

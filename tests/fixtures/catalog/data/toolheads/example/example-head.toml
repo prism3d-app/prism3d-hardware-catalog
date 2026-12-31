@@ -1,0 +1,21 @@
+id = "example-head"
+brand = "example"
+name = "Example Head"
+tier = "reviewed"
+filament_diameters_um = [1750, 2850]
+nozzle_interface = "example-quick"
+drive = "direct"
+fits_printers = ["example-two"]
+
+[[evidence]]
+kind = "sheet"
+publisher = "example"
+url = "https://example.com/specs.pdf"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+read = "2026-12-30"
+
+[evidence.quotes]
+filament_diameters_um = "For 1.75 mm or 2.85 mm filament"
+nozzle_interface = "Example quick-change nozzles"
+drive = "Direct drive"
+fits_printers = "For the Example Two"

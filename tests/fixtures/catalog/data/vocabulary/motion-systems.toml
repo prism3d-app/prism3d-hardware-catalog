@@ -1,0 +1,14 @@
+# How the toolhead and the bed move.
+vocabulary = "motion-systems"
+
+[terms.corexy]
+name = "CoreXY"
+description = "The toolhead moves in X and Y; the bed moves in Z."
+
+[terms.bed-y]
+name = "Moving bed"
+description = "The bed moves in Y; the toolhead moves in X and Z."
+
+[terms.delta]
+name = "Delta"
+description = "Three arms move the toolhead over a fixed round bed."
