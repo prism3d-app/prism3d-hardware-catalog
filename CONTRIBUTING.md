@@ -14,8 +14,11 @@ names a printer or part and links the maker's own documentation for it.
 - A quote is the source's own words, unbroken, and states the value it is given for.
 - Read a site's terms before you gather from it, by hand too.
   [site-terms.toml](site-terms.toml) records what we have read. A `refused` site is never read by a
-  script or tool. Some terms forbid copying by hand as well, as Prusa's and Snapmaker's do, and
+  script or tool. Some terms forbid using their data by hand as well, as Snapmaker's do, and
   Elegoo's forbid systematic collection: do not contribute from those until the maker gives permission.
+- From Prusa's pages, you may type facts in by hand as `linked` sources: the value and the address,
+  with no quotes. We read its terms as keeping its content from being copied, not the facts in it from
+  being noted. That is our reading, not Prusa's permission.
 - Say in the pull request how you gathered each value. The
   [template](.github/PULL_REQUEST_TEMPLATE.md) asks.
 - A change to the published schema, artifact identity or provenance contract follows the
