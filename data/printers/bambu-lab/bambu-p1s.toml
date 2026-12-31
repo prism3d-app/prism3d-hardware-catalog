@@ -1,0 +1,57 @@
+id = "bambu-p1s"
+brand = "bambu-lab"
+name = "P1S"
+form = "product"
+
+[limits]
+max_speed_mm_s = 500
+
+[specs.nozzle-material]
+value = "Stainless Steel"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.auxiliary-fan]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[specs.weight]
+value = 12.95
+unit = "kg"
+
+[specs.max-power]
+value = 1000
+unit = "W"
+
+[[sources]]
+grade = "quoted"
+kind = "sheet"
+publisher = "bambu-lab"
+url = "https://store.bblcdn.com/0ee32e36b56d4c6fa57380ced46fb212.pdf"
+sha256 = "95b14783bd5bb4cdbd12899ad7ba483360c3fe1cbf5043154b72e7d5c82ea6c1"
+read = "2026-12-31"
+
+[sources.quotes]
+"specs.nozzle-material" = "Nozzle Stainless Steel"
+"specs.filament-diameter" = "Filament Diameter 1.75 mm"
+"limits.max_speed_mm_s" = "Max Speed of Toolhead 500 mm/s"
+"capabilities.part-cooling-fan" = "Part Cooling Fan Closed Loop Control"
+"capabilities.auxiliary-fan" = "Auxiliary Part Cooling Fan Closed Loop Control"
+"capabilities.filament-runout-sensor" = "Filament Run Out Sensor Yes"
+"specs.weight" = "Net Weight 12.95 kg"
+"specs.max-power" = "Max Power 1000 W @220 V, 350W@110V"
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "bambu-lab"
+url = "https://us.store.bambulab.com/products/p1s"
+read = "2026-12-31"
+fields = ["form"]
