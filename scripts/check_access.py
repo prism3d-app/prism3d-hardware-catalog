@@ -32,6 +32,13 @@ class NotAsked(Exception):
     """The address is one not to be fetched."""
 
 
+def _add(groups: dict[str, Rules], agents: list[str], rule: tuple[bool, str]) -> None:
+    """Gives a rule to each agent of the group. A rule with no path says nothing."""
+    if rule[1]:
+        for agent in agents:
+            groups[agent].append(rule)
+
+
 def rules(text: str) -> Rules:
     """The (allowed, path pattern) rules a robots.txt gives this catalog: its own group's, else ``*``'s."""
     groups: dict[str, Rules] = {}
@@ -47,9 +54,7 @@ def rules(text: str) -> Rules:
             groups.setdefault(value.lower(), [])
         elif key in ("allow", "disallow"):
             ruled = True
-            if value:
-                for agent in agents:
-                    groups[agent].append((key == "allow", value))
+            _add(groups, agents, (key == "allow", value))
     return groups.get(PRODUCT, groups.get("*", []))
 
 
@@ -99,7 +104,8 @@ class Reader:
             status, _, body = self._ask(f"{origin}/robots.txt")
             if 200 <= status < 300:
                 self.robots[origin] = rules(body.decode("utf-8", "replace"))
-            elif status in (404, 410):
+            elif 400 <= status < 500 and status != 429:
+                # No robots.txt, as RFC 9309 and the Filament catalog read it.
                 self.robots[origin] = []
             else:
                 raise NotAsked(f"its robots.txt answered {status}")

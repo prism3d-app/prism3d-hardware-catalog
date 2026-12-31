@@ -92,12 +92,20 @@ def test_an_address_not_to_be_fetched_is_not_asked(url: str, reason: str, capsys
     assert url not in asked
 
 
-def test_a_robots_file_that_cannot_be_read_stops_the_page(capsys: pytest.CaptureFixture[str]) -> None:
+@pytest.mark.parametrize("status", [403, 404])
+def test_a_host_without_a_robots_file_forbids_nothing(status: int) -> None:
+    answers = {"https://example.com/robots.txt": Answer(status), "https://example.com/a": Answer(200)}
+
+    assert check(reader(answers), ["https://example.com/a"])
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_a_robots_file_that_cannot_be_read_stops_the_page(status: int, capsys: pytest.CaptureFixture[str]) -> None:
     asked: list[str] = []
 
-    assert not check(reader({"https://example.com/robots.txt": Answer(503)}, asked), ["https://example.com/a"])
+    assert not check(reader({"https://example.com/robots.txt": Answer(status)}, asked), ["https://example.com/a"])
     assert asked == ["https://example.com/robots.txt"]
-    assert "its robots.txt answered 503" in capsys.readouterr().out
+    assert f"its robots.txt answered {status}" in capsys.readouterr().out
 
 
 def test_a_redirect_is_checked_before_it_is_followed(capsys: pytest.CaptureFixture[str]) -> None:
