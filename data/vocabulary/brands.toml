@@ -18,3 +18,6 @@ name = "Slice Engineering"
 
 [terms.sovol]
 name = "Sovol"
+
+[terms.qidi]
+name = "QIDI"

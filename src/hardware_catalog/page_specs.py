@@ -71,7 +71,7 @@ def _material(value: str) -> dict[str, Value] | None:
 
 
 _SPEED = _only(rf"{_NUMBER}\s*mm/s", "limits.max_speed_mm_s")
-_ACCELERATION = _only(rf"{_NUMBER}\s*mm/s²", "limits.max_acceleration_mm_s2")
+_ACCELERATION = _only(rf"≤?\s*{_NUMBER}\s*mm/s(?:²|\^2)", "limits.max_acceleration_mm_s2")
 # A part's net weight is in grams on these pages and in kilograms in the catalog. A weight "with
 # motor" is of another thing than the entry.
 _WEIGHT = (r"(?!.*with motor).*net weight", _only(rf"{_NUMBER}\s*g", "specs.weight", 0.001))
@@ -80,13 +80,21 @@ _WEIGHT = (r"(?!.*with motor).*net weight", _only(rf"{_NUMBER}\s*g", "specs.weig
 KNOWN: dict[str, list[tuple[str, Parse]]] = {
     "printers": [
         (r"build volume", _volume),
-        (r"printer size", _box),
-        (r"(max )?(printing )?speed|max printing speed", _SPEED),
+        (r"print size \(w\*d\*h\)", _volume),
+        (r"printer (size|dimensions)", _box),
+        (r"(max )?(printing )?speed|max printing speed|max speed of tool head", _SPEED),
         (r"(max )?acceleration", _ACCELERATION),
-        (r"nozzle temperature", _temperature("limits.max_nozzle_c")),
+        (r"(print head |nozzle )temperature", _temperature("limits.max_nozzle_c")),
         (r"hot ?bed temperature", _temperature("limits.max_bed_c")),
         (r"filament diameter", _only(rf"{_NUMBER}\s*mm", "specs.filament-diameter")),
         (r"default nozzle diameter", _only(rf"{_NUMBER}\s*mm\b.*", "specs.included-nozzle-diameter")),
+        # A diameter with the others sold beside it: the first is the one fitted.
+        (
+            r"nozzle diameter",
+            _only(rf"{_NUMBER}\s*mm\s*[(\uff08].*[Oo]ptional[)\uff09]", "specs.included-nozzle-diameter"),
+        ),
+        (r"net weight", _only(rf"{_NUMBER}\s*kg", "specs.weight")),
+        (r"rated power", _only(rf"{_NUMBER}\s*W", "specs.rated-power")),
     ],
     "hotends": [
         (r"temperature rating|max operating \(nozzle\) temperature", _temperature("limits.max_nozzle_c")),

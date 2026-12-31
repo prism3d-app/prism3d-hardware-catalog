@@ -1,0 +1,48 @@
+id = "qidi-q1-pro"
+brand = "qidi"
+name = "Q1 Pro"
+form = "product"
+
+[volume]
+height_mm = 240
+
+[volume.outline]
+polygon_mm = [[0, 0], [245, 0], [245, 245], [0, 245]]
+
+[limits]
+max_nozzle_c = 350
+max_bed_c = 120
+max_speed_mm_s = 600
+max_acceleration_mm_s2 = 20000
+
+[specs.dimensions]
+value = "477*467*489"
+unit = "mm"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "qidi"
+url = "https://qidi3d.com/products/q1-pro-3d-printer"
+read = "2026-12-31"
+
+[sources.quotes]
+"volume" = "Print Size (W*D*H): 245*245*240 mm"
+"specs.dimensions" = "Printer Dimensions: 477*467*489 mm"
+"limits.max_nozzle_c" = "Print Head Temperature: ≤ 350℃"
+"specs.filament-diameter" = "Filament Diameter: 1.75mm"
+"limits.max_bed_c" = "Hot Bed Temperature: ≤ 120℃"
+"limits.max_speed_mm_s" = "Max Speed of Tool Head: 600mm/s"
+"limits.max_acceleration_mm_s2" = "Acceleration: ≤20000mm/s^2"
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "qidi"
+url = "https://qidi3d.com/products/q1-pro-3d-printer"
+read = "2026-12-31"
+fields = ["form"]

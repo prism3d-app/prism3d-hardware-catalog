@@ -1,0 +1,40 @@
+id = "qidi-q2c"
+brand = "qidi"
+name = "Q2C"
+form = "product"
+
+[limits]
+max_nozzle_c = 370
+
+[specs.weight]
+value = 16.9
+unit = "kg"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.rated-power]
+value = 350
+unit = "W"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "qidi"
+url = "https://qidi3d.com/products/q2c"
+read = "2026-12-31"
+
+[sources.quotes]
+"specs.weight" = "Net Weight: 16.9kg"
+"limits.max_nozzle_c" = "Print Head Temperature: ≤ 370℃"
+"specs.included-nozzle-diameter" = "Nozzle Diameter: 0.4mm （0.2/0.6/0.8mm Optional）"
+"specs.rated-power" = "Rated Power: 350W"
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "qidi"
+url = "https://qidi3d.com/products/q2c"
+read = "2026-12-31"
+fields = ["form"]

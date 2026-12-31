@@ -112,3 +112,19 @@ def test_main_writes_what_it_drafts(
     monkeypatch.setattr(draft_pages, "drafts", lambda *_: ({Path("data/x.toml"): "id = 1\n"}, failed))
     assert draft_pages.main() == status
     assert (tmp_path / "data/x.toml").read_text() == "id = 1\n"
+
+
+def test_what_a_printer_table_states() -> None:
+    rows = [
+        ("Print Size (W*D*H)", "245*245*240 mm"),
+        ("Acceleration", "\u226420000mm/s^2"),
+        ("Nozzle Diameter", "0.4mm \uff080.2/0.6/0.8mm Optional\uff09"),
+        ("Net Weight", "16.9kg"),
+        ("Rated Power", "350W+280W(Chamber Heating)"),
+    ]
+    assert {path: found.value for path, found in page_specs.read("printers", rows).items()} == {
+        "volume": (245.0, 245.0, 240.0),
+        "limits.max_acceleration_mm_s2": 20000.0,
+        "specs.included-nozzle-diameter": 0.4,
+        "specs.weight": 16.9,
+    }

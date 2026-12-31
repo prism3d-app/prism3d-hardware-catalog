@@ -1,0 +1,35 @@
+id = "qidi-q2"
+brand = "qidi"
+name = "Q2"
+form = "product"
+
+[limits]
+max_nozzle_c = 370
+
+[specs.weight]
+value = 18.1
+unit = "kg"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[[sources]]
+grade = "quoted"
+kind = "store"
+publisher = "qidi"
+url = "https://qidi3d.com/products/qidi-q2"
+read = "2026-12-31"
+
+[sources.quotes]
+"specs.weight" = "Net Weight: 18.1kg"
+"limits.max_nozzle_c" = "Print Head Temperature: ≤ 370℃"
+"specs.included-nozzle-diameter" = "Nozzle Diameter: 0.4mm （0.2/0.6/0.8mm Optional）"
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "qidi"
+url = "https://qidi3d.com/products/qidi-q2"
+read = "2026-12-31"
+fields = ["form"]
