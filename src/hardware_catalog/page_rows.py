@@ -13,10 +13,11 @@ from html.parser import HTMLParser
 #: Words that mark a label as a specification's.
 _SPEC = re.compile(
     r"volume|size|dimension|weight|temp|speed|velocity|acceleration|flow|diameter|nozzle|hot ?end|extruder"
-    r"|gear|e-?steps|drive|bed|plate|chamber|filament|material|power|voltage|motion|kinematic|leveling|camera|filter|enclosure",
+    r"|gear|e-?steps|drive|surface|material|force|bed|plate|chamber|filament|material|power|voltage|motion|kinematic|leveling|camera|filter|enclosure",
     re.IGNORECASE,
 )
-_HIDDEN = {"script", "style", "svg", "nav", "header", "footer", "noscript", "template"}
+# "math" is the markup form of a formula a page also writes out.
+_HIDDEN = {"script", "style", "svg", "nav", "header", "footer", "noscript", "template", "math"}
 _BREAKS = {"br", "p", "li", "div", "tr", "table", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6"}
 #: The longest label, and the longest value, a row may have.
 LABEL, VALUE = 60, 160
