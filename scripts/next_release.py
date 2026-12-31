@@ -20,10 +20,9 @@ DATA = "data"
 VOCABULARY = "data/vocabulary/"
 SCHEMA = "schema"
 PUBLISH = ".github/workflows/publish.yml"
-WRITER = "src/hardware_catalog/publish.py"
+TABLES = "src/hardware_catalog/catalog.sqlite.sql"
 _calendar = re.compile(r"catalog-([1-9][0-9]{3})\.([1-9]|1[0-2])\.(0|[1-9][0-9]*)")
 _artifact_type = re.compile(r"application/vnd\.prism3d\.hardware-catalog\.v[0-9]+")
-_layout = re.compile(r"^FORMAT = [0-9]+$", re.MULTILINE)
 
 Version = tuple[int, int, int]
 
@@ -61,13 +60,13 @@ def _files(repo: Path, ref: str, directory: str) -> list[str]:
 
 
 def _format(repo: Path, ref: str) -> tuple[object, ...]:
-    """What a reader depends on: the artifact type, the release's layout and each schema's version."""
+    """What a reader depends on: the artifact type, catalog.sqlite's tables and each schema's version."""
     versions = {
         path: json.loads(_git(repo, "show", f"{ref}:{path}")).get("x-version") for path in _files(repo, ref, SCHEMA)
     }
     return (
         sorted(set(_artifact_type.findall(_git(repo, "show", f"{ref}:{PUBLISH}")))),
-        _layout.findall(_git(repo, "show", f"{ref}:{WRITER}")),
+        _git(repo, "show", f"{ref}:{TABLES}"),
         sorted(versions.items()),
     )
 

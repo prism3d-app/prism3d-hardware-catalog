@@ -11,7 +11,7 @@ from scripts.next_release import FormatChanged, following, last_release, main, n
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = Path(__file__).parent / "fixtures" / "catalog"
 TODAY = datetime.date(2026, 12, 30)
-KEPT = [next_release.SCHEMA, next_release.PUBLISH, next_release.WRITER, "data/vocabulary"]
+KEPT = [next_release.SCHEMA, next_release.PUBLISH, next_release.TABLES, "data/vocabulary"]
 NOZZLE = "data/nozzles/example/example-nozzle.toml"
 
 
@@ -117,13 +117,13 @@ def test_a_schema_changed_within_its_version_is_released(repo: Path) -> None:
     [
         ("schema/nozzle.schema.json", '"x-version": 1', '"x-version": 2'),
         (next_release.PUBLISH, "hardware-catalog.v1", "hardware-catalog.v2"),
-        (next_release.WRITER, "FORMAT = 1", "FORMAT = 2"),
+        (next_release.TABLES, "condition text,", "condition text, positions text,"),
     ],
 )
 def test_a_changed_format_is_not_released_by_itself(repo: Path, file: str, old: str, new: str) -> None:
     commit(repo, "catalog-2026.12.0")
     edit(repo, file, old, new)
-    # A changed layout or artifact type is only noticed once there is something to release.
+    # Changed tables or a changed artifact type is only noticed once there is something to release.
     edit(repo, "schema/plate.schema.json", '"title": "Plate"', '"title": "A plate"')
     commit(repo)
 

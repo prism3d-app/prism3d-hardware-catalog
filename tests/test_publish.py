@@ -1,15 +1,16 @@
+import gzip
 import hashlib
 import json
 import shutil
+import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from hardware_catalog import publish as publishing
-from hardware_catalog.load import KINDS
-from hardware_catalog.publish import main, publish
+from hardware_catalog.publish import CATALOG, SCHEMA, main, publish
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = Path(__file__).parent / "fixtures" / "catalog"
@@ -25,89 +26,126 @@ def catalog(tmp_path: Path) -> Path:
     return root
 
 
-def read(path: Path) -> Any:
-    return json.loads(path.read_text())
-
-
 def tree(directory: Path) -> dict[str, bytes]:
     return {
         str(path.relative_to(directory)): path.read_bytes() for path in sorted(directory.rglob("*")) if path.is_file()
     }
 
 
-def test_a_release_holds_an_index_for_each_kind_and_what_reads_them(catalog: Path, tmp_path: Path) -> None:
+def rows(out: Path, sql: str) -> list[Any]:
+    """The rows of a query on a release's catalog.sqlite."""
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.deserialize(gzip.decompress((out / CATALOG).read_bytes()))
+        return db.execute(sql).fetchall()
+
+
+def test_a_release_is_the_catalog_and_its_manifest(catalog: Path, tmp_path: Path) -> None:
     out = tmp_path / "out"
     described = publish(catalog, out, VERSION, REVISION)
 
     written = tree(out)
-    schemas = {f"schema/{path.name}" for path in (ROOT / "schema").glob("*.schema.json")}
-    assert set(written) == {
-        *(f"{kind}.json" for kind in KINDS),
-        *schemas,
-        "vocabularies.json",
-        "credits.json",
-        "LICENSE",
-        "manifest.json",
-    }
-    assert read(out / "manifest.json") == described
+    assert set(written) == {CATALOG, "manifest.json"}
+    assert json.loads(written["manifest.json"]) == described
     assert described["catalog"] == "hardware"
-    assert described["format"] == publishing.FORMAT
     assert described["version"] == VERSION
     assert described["revision"] == REVISION
-    assert described["kinds"]["printers"] == {
-        "file": "printers.json",
-        "schema": "schema/printer.schema.json",
-        "schema_version": 1,
-        "entries": 3,
-    }
+    assert described["license"] == "MIT"
+    assert described["kinds"]["printers"] == 3
+    assert described["files"] == {CATALOG: hashlib.sha256(written[CATALOG]).hexdigest()}
 
 
-def test_the_manifest_gives_every_other_file_its_size_and_digest(catalog: Path, tmp_path: Path) -> None:
-    out = tmp_path / "out"
-    described = publish(catalog, out, VERSION, REVISION)
+def test_the_manifest_credits_each_maker_a_value_rests_on(catalog: Path, tmp_path: Path) -> None:
+    described = publish(catalog, tmp_path / "out", VERSION, REVISION)
 
-    written = tree(out)
-    del written["manifest.json"]
-    assert described["files"] == {
-        name: {"bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()}
-        for name, content in written.items()
-    }
+    ids = [source["id"] for source in described["sources"]]
+    assert ids == sorted(set(ids))
+    assert "example" in ids
+    assert all(source["name"] in source["credit"] for source in described["sources"])
 
 
-def test_an_index_lists_entries_by_id_with_each_value_graded(catalog: Path, tmp_path: Path) -> None:
+def test_the_catalog_has_exactly_the_published_schema(catalog: Path, tmp_path: Path) -> None:
     out = tmp_path / "out"
     publish(catalog, out, VERSION, REVISION)
 
-    printers = read(out / "printers.json")
-    assert printers["kind"] == "printer"
-    assert printers["schema_version"] == 1
-    ids = [entry["id"] for entry in printers["entries"]]
+    found = [sql for (sql,) in rows(out, "select sql from sqlite_master where sql is not null order by rowid")]
+    assert [" ".join(sql.split()) + ";" for sql in found] == [" ".join(sql.split()) for sql in SCHEMA]
+    assert all(
+        name == "hardware" or name.startswith("hardware_")
+        for (name,) in rows(out, "select tbl_name from sqlite_master")
+    )
+
+
+def test_every_entry_is_a_row_with_its_values_graded(catalog: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    publish(catalog, out, VERSION, REVISION)
+
+    ids = [identity for (identity,) in rows(out, "select id from hardware")]
     assert ids == sorted(ids)
-    assert len(ids) == 3
+    assert len(ids) == 12
+    assert rows(out, "select count(*) from hardware where kind = 'printer'") == [(3,)]
 
-    [nozzle] = read(out / "nozzles.json")["entries"]
-    assert nozzle["id"] == "example-nozzle"
-    assert nozzle["grades"]["interface"] == "quoted"
-    assert nozzle["sources"][0]["read"] == "2026-12-30"
+    [(brand, name, discontinued, entry, grades)] = rows(
+        out, "select brand_id, name, discontinued, entry, grades from hardware where id = 'example-nozzle'"
+    )
+    whole = json.loads(entry)
+    assert (brand, name, discontinued) == (whole["brand"], whole["name"], 0)
+    assert whole["sources"][0]["read"] == "2026-12-30"
+    assert json.loads(grades)["interface"] == "quoted"
 
 
-def test_vocabularies_are_published_by_name(catalog: Path, tmp_path: Path) -> None:
+def test_what_a_part_fits_is_a_row_for_each_printer_and_size(catalog: Path, tmp_path: Path) -> None:
     out = tmp_path / "out"
     publish(catalog, out, VERSION, REVISION)
 
-    vocabularies = read(out / "vocabularies.json")
-    assert "stainless-steel" in vocabularies["nozzle-materials"]
-    assert set(vocabularies) >= {"surfaces", "plate-formats", "nozzle-interfaces", "hotend-mounts"}
+    fits = rows(out, "select hardware_id, variant, printer_id, level from hardware_fit")
+    assert ("other-hotend", "", "open-cube") in [fit[:3] for fit in fits]
+    assert {variant for part, variant, _, _ in fits if part == "other-sizes"} <= {"200", "350"}
+    assert any(part == "other-sizes" and variant for part, variant, _, _ in fits)
+    printers = {identity for (identity,) in rows(out, "select id from hardware where kind = 'printer'")}
+    assert {printer for _, _, printer, _ in fits} <= printers
 
 
-def test_credits_name_each_source_once(catalog: Path, tmp_path: Path) -> None:
+def test_advice_is_a_row_for_each_filament_type(catalog: Path, tmp_path: Path) -> None:
     out = tmp_path / "out"
     publish(catalog, out, VERSION, REVISION)
 
-    named = read(out / "credits.json")
-    assert {"publisher": "example", "url": "https://example.com/example/specs.pdf"} in named
-    assert named == sorted(named, key=lambda credit: (credit["publisher"], credit["url"]))
-    assert len({(credit["publisher"], credit["url"]) for credit in named}) == len(named)
+    assert rows(out, "select side, suitability from hardware_guidance where hardware_id = 'example-feeder'") == [
+        ("", "not-recommended")
+    ]
+    sides = rows(out, "select distinct side from hardware_guidance where hardware_id = 'example-textured'")
+    assert sides
+    assert {side for (side,) in sides} <= {"a", "b"}
+
+
+def test_an_id_an_entry_had_before_still_finds_it(catalog: Path, tmp_path: Path) -> None:
+    path = catalog / "data/nozzles/example/example-nozzle.toml"
+    path.write_text(
+        path.read_text().replace('id = "example-nozzle"', 'id = "example-nozzle"\nmoved_from = ["old-nozzle"]')
+    )
+    out = tmp_path / "out"
+    publish(catalog, out, VERSION, REVISION)
+
+    assert rows(out, "select * from hardware_aliases") == [("old-nozzle", "example-nozzle")]
+
+
+def test_an_id_names_one_entry_whatever_its_kind(catalog: Path, tmp_path: Path) -> None:
+    path = catalog / "data/nozzles/example/example-nozzle.toml"
+    path.write_text(path.read_text().replace('id = "example-nozzle"', 'id = "example-drive"'))
+
+    with pytest.raises(ValueError, match="problems"):
+        publish(catalog, tmp_path / "out", VERSION, REVISION)
+
+
+def test_vocabularies_are_published_as_terms(catalog: Path, tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    publish(catalog, out, VERSION, REVISION)
+
+    [(name, term)] = rows(
+        out, "select name, term from hardware_terms where vocabulary = 'nozzle-materials' and id = 'stainless-steel'"
+    )
+    assert json.loads(term)["name"] == name
+    named = {vocabulary for (vocabulary,) in rows(out, "select distinct vocabulary from hardware_terms")}
+    assert named >= {"brands", "surfaces", "plate-formats", "nozzle-interfaces", "hotend-mounts"}
 
 
 def test_the_same_catalog_writes_the_same_bytes(catalog: Path, tmp_path: Path) -> None:
@@ -118,11 +156,11 @@ def test_the_same_catalog_writes_the_same_bytes(catalog: Path, tmp_path: Path) -
 
 
 def test_the_repository_publishes(tmp_path: Path) -> None:
-    described = publish(ROOT, tmp_path / "out", VERSION, REVISION)
+    out = tmp_path / "out"
+    described = publish(ROOT, out, VERSION, REVISION)
 
-    printers = read(tmp_path / "out" / "printers.json")["entries"]
-    assert described["kinds"]["printers"]["entries"] == len(printers)
-    assert all(entry["grades"] for entry in printers)
+    assert rows(out, "select count(*) from hardware") == [(sum(described["kinds"].values()),)]
+    assert all(json.loads(grades) for (grades,) in rows(out, "select grades from hardware"))
 
 
 def test_a_catalog_with_a_problem_is_not_published(catalog: Path, tmp_path: Path) -> None:
@@ -190,8 +228,7 @@ def test_the_command_publishes_and_says_what_it_wrote(
 
     main()
 
-    count = len(tree(tmp_path / "out"))
-    assert capsys.readouterr().out == f"{VERSION}: 12 entries in {count} files\n"
+    assert capsys.readouterr().out == f"{VERSION}: 12 entries in {CATALOG}\n"
 
 
 def test_the_command_publishes_the_working_directory(
