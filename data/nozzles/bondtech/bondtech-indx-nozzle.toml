@@ -59,35 +59,28 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-gen2/"
 read = "2026-12-31"
 
-[sources.quotes]
-interface = "System Type Passive toolchanger with induction-heated nozzles"
-abrasive_rated = "Supported Materials PLA, PETG, ASA, ABS, PC, PA, TPU, PVA, BVOH, and other non-abrasive materials - up to 300°C"
-variants = "Compatible Nozzle Sizes 0.25, 0.4, 0.5, 0.6, 0.8, 1.0 mm; Nozzle Type High-flow (CHT), nitrocarburized steel; Filament Diameter 1.75 mm"
-"limits.max_nozzle_c" = "Max Nozzle Temperature 300 °C"
-"fit.prusa-core-one-plus-gen2" = "Compatible Printer Prusa CORE One/+"
+fields = ["interface", "abrasive_rated", "variants", "limits.max_nozzle_c", "fit.prusa-core-one-plus-gen2"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.prusa-core-one-plus-gen2-indx" = "Stock nozzles 0.4 mm High flow, surface hardened nitrocarburized steel"
+fields = ["fit.prusa-core-one-plus-gen2-indx"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-l/"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.prusa-core-one-l-plus" = "INDX 8-Tool Conversion Kit for CORE One L"
+fields = ["fit.prusa-core-one-l-plus"]

@@ -11,12 +11,10 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/prusa-core-one/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one/"
 read = "2026-12-31"
 
-[sources.quotes]
-filament_diameters_um = "Filament diameter 1.75 mm"
-"specs.gear-ratio" = "Drive system Nextruder Planetary Gear System, 10:1 gearbox ratio"
+fields = ["filament_diameters_um", "specs.gear-ratio"]

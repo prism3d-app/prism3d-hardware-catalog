@@ -16,15 +16,10 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
 read = "2026-12-31"
 
-[sources.quotes]
-filament_diameters_um = "Material policy Open - any brand's 1.75 mm filament"
-nozzle_interface = "Extruder Nextruder, direct drive"
-mount = "1-5 Toolheads with High-Flow Nozzles"
-"limits.max_nozzle_c" = "Max nozzle temperature 290 °C"
-"fit.prusa-xl-plus" = "Extruder Nextruder, direct drive"
+fields = ["filament_diameters_um", "nozzle_interface", "mount", "limits.max_nozzle_c", "fit.prusa-xl-plus"]

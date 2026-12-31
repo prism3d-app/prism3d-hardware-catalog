@@ -25,9 +25,6 @@ accepts = ["bondtech-indx"]
 [capabilities.enclosure]
 availability = "stock"
 
-[capabilities.chamber-heater]
-availability = "stock"
-
 [capabilities.automatic-bed-leveling]
 availability = "stock"
 
@@ -85,39 +82,19 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
 read = "2026-12-31"
 
-[sources.quotes]
-form = "Enclosed CoreXY printer with a Bondtech INDX toolchanger system"
-motion = "Enclosed CoreXY printer with a Bondtech INDX toolchanger system"
-plate_format = "Satin Powder-Coated Print Sheet"
-stock_plate = "Satin Powder-Coated Print Sheet"
-volume = "Build volume 248 x 205 x 270 mm"
-"limits.max_nozzle_c" = "Max nozzle temperature 300 °C"
-"limits.max_bed_c" = "Heatbed Up to 120 °C / 248 °F"
-"limits.max_chamber_c" = "Chamber Up to 55 °C / 131 °F"
-tools = "Nozzles on the rack Up to 8"
-"capabilities.enclosure" = "Enclosed CoreXY printer with a Bondtech INDX toolchanger system"
-"capabilities.chamber-heater" = "Chamber Up to 55 °C / 131 °F"
-"capabilities.automatic-bed-leveling" = "First layer Automatic, load cell in the head"
-"specs.filament-diameter" = "Filament 1.75 mm, any brand, no spool chip"
-"specs.layer-height-range" = "Layer height 0.05-0.30 mm"
-"specs.display" = "Screen 3.5'' LCD Touchscreen"
-"specs.supported-nozzle-diameters" = "Supported nozzle sizes 0.25, 0.4, 0.5, 0.6, 0.8, 1.0 mm"
-"specs.included-nozzle-diameter" = "Stock nozzles 0.4 mm High flow, surface hardened nitrocarburized steel"
-"variants.4-tool" = "Printer size and weight - 4 Tool 24 kg, Width: 505 mm, Depth: 470 mm, Height: 690 mm"
-"variants.8-tool" = "Printer size and weight - 8 Tool 24.5 kg, Width: 620 mm, Depth: 470 mm, Height: 690 mm"
+fields = ["form", "motion", "plate_format", "stock_plate", "volume", "limits.max_nozzle_c", "limits.max_bed_c", "limits.max_chamber_c", "tools", "capabilities.enclosure", "capabilities.automatic-bed-leveling", "specs.filament-diameter", "specs.layer-height-range", "specs.display", "specs.supported-nozzle-diameters", "specs.included-nozzle-diameter", "variants.4-tool", "variants.8-tool"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "page"
 publisher = "prusa"
 url = "https://blog.prusa3d.com/prusa-core-one-gen-2-indx-shipping-has-started-complete-printers-open-for-orders_137623/"
 read = "2026-12-31"
 
-[sources.quotes]
-released = "August 20, 2026 ... you can order a complete Prusa CORE One+ (Gen 2) with Bondtech INDX"
+fields = ["released"]

@@ -34,37 +34,28 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/hardened-steel-nozzle-e3d-v6-0-4-mm/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/hardened-steel-nozzle-e3d-v6-0-4-mm/"
 read = "2026-12-31"
 
-[sources.quotes]
-interface = "Hardened steel nozzle E3D V6."
-abrasive_rated = "Hardened steel nozzle is recommended for printing abrasive filaments, which wear out the standard brass nozzle very quickly."
-variants = "Hardened steel nozzle E3D V6 0.4 mm; Material: Hardened steel"
+fields = ["interface", "abrasive_rated", "variants"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/different-nozzle-types_2193"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.prusa-mini-plus" = "Depending on your printer model, the hotend uses either an E3D V6 nozzle or a Prusa Nozzle."
+fields = ["fit.prusa-mini-plus"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/installing-or-changing-the-nextruder-v6-nozzle-adapter_823792"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.prusa-core-one-plus-gen2" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
-"fit.prusa-core-one-l-plus" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
-"fit.prusa-xl-plus" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
-"fit.prusa-mk4s" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
-
+fields = ["fit.prusa-core-one-plus-gen2", "fit.prusa-core-one-l-plus", "fit.prusa-xl-plus", "fit.prusa-mk4s"]

@@ -41,26 +41,19 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/xl-pp-powder-coated-print-sheet/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/core-one-pp-powder-coated-print-sheet-discontinued/"
 read = "2026-12-31"
 
-[sources.quotes]
-"sides.a.surface" = "The PP sheet has a lightly textured surface finish similar to the Satin Powder-coated Steel Sheet."
-"sides.a.label" = "Double-sided Powder-coated PP Spring Steel Sheet"
-"sides.a.guidance.pp" = "Perfect for most PP materials; No need for any separation layer"
-"sides.b" = "Double-sided Powder-coated PP Spring Steel Sheet"
-"variants.mk52" = "CORE One PP powder-coated Print Sheet Discontinued"
-"specs.cleaning" = "Can be cleaned with IPA; Never clean the PP sheet with acetone!"
+fields = ["sides.a.surface", "sides.a.label", "sides.a.guidance.pp", "sides.b", "variants.mk52", "specs.cleaning"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/xl-pp-powder-coated-print-sheet/"
 read = "2026-12-31"
 
-[sources.quotes]
-"variants.xl" = "Double-sided Powder-coated PP Spring Steel Sheet for Original Prusa XL."
+fields = ["variants.xl"]

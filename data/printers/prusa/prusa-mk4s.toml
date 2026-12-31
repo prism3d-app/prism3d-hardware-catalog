@@ -32,7 +32,7 @@ filament_diameter_um = 1750
 
 [capabilities.enclosure]
 availability = "optional"
-part = "Original Prusa MK4/S Enclosure"
+part = "Original Prusa Enclosure"
 
 [capabilities.air-filter]
 availability = "optional"
@@ -89,50 +89,26 @@ value = "Trinamic 2130"
 value = "3.5-inch graphic 65k color screen"
 
 [specs.connectivity]
-value = "Ethernet, NFC receiver, removable ESP Wi-Fi module, USB drive; Prusa Connect / Prusa App"
+value = "Ethernet, NFC receiver, removable ESP Wi-Fi module"
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/"
 read = "2026-12-31"
 
-[sources.quotes]
-form = "Original Prusa MK4S 3D Printer"
-plate_format = "Print surface Magnetic heatbed with removable PEI spring steel sheets"
-volume = "Build Volume 250 x 210 x 220 mm | 9.84 x 8.3 x 8.6 in"
-"limits.max_nozzle_c" = "Max nozzle temperature 290 °C / 554 °F"
-"limits.max_bed_c" = "Max heatbed temperature 120 °C / 248 °F"
-tools = "Extruder Nextruder, Direct Drive; Nozzle High-flow Prusa Nozzle brass CHT - 0.4 mm"
-"capabilities.enclosure" = "when using the Original Prusa Enclosure with filtration add-on"
-"capabilities.air-filter" = "Advanced Filtration System Optional addon for the Enclosure"
-"capabilities.part-cooling-fan" = "Cooling fan High-performance turbine, 360° cooling system"
-"capabilities.filament-runout-sensor" = "Advanced sensors Filament sensor, Loadcell sensor, Power panic"
-"capabilities.automatic-bed-leveling" = "Bed calibration Automatic, Mesh Bed Leveling (only on print area)"
-"capabilities.power-loss-recovery" = "PSU 240W, custom made by Delta with Power Panic HW"
-"specs.filament-diameter" = "Filament diameter 1.75 mm"
-"specs.layer-height-range" = "Layer height 0.05-0.30 mm"
-"specs.dimensions" = "Printer dimensions (without spool) 7 kg, 500×550×400 mm; 19.6×21.6×15.7 in (X×Y×Z)"
-"specs.weight" = "Printer dimensions (without spool) 7 kg, 500×550×400 mm"
-"specs.rated-power" = "PSU 240W, custom made by Delta with Power Panic HW"
-"specs.typical-power-pla" = "Power consumption PLA settings: 80W / ABS settings: 120W"
-"specs.typical-power-abs" = "Power consumption PLA settings: 80W / ABS settings: 120W"
-"specs.mainboard" = "Mainboard Custom 32-bit xBuddy electronics with STM32"
-"specs.stepper-drivers" = "Stepper Drivers Trinamic 2130"
-"specs.display" = "LCD screen 3.5″ graphic 65k color screen"
-"specs.connectivity" = "Connectivity Ethernet, NFC receiver, removable ESP Wi-Fi module (delivered with the printer)"
+fields = ["form", "plate_format", "volume", "limits.max_nozzle_c", "limits.max_bed_c", "tools", "capabilities.enclosure", "capabilities.air-filter", "capabilities.part-cooling-fan", "capabilities.filament-runout-sensor", "capabilities.automatic-bed-leveling", "capabilities.power-loss-recovery", "specs.filament-diameter", "specs.layer-height-range", "specs.dimensions", "specs.weight", "specs.rated-power", "specs.typical-power-pla", "specs.typical-power-abs", "specs.mainboard", "specs.stepper-drivers", "specs.display", "specs.connectivity"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one/"
 read = "2026-12-31"
 
-[sources.quotes]
-motion = "Kinematics: MK4S Cartesian"
+fields = ["motion"]

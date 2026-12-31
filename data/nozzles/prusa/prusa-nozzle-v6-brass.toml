@@ -23,12 +23,6 @@ flow = "standard"
 filament_diameter_um = 1750
 
 [[variants]]
-diameter_um = 600
-material = "brass"
-flow = "standard"
-filament_diameter_um = 1750
-
-[[variants]]
 diameter_um = 800
 material = "brass"
 flow = "standard"
@@ -58,47 +52,55 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/nozzle-v6-0-25-mm/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/nozzle-v6-0-25-mm/"
 read = "2026-12-31"
 
-[sources.quotes]
-interface = "Brass nozzle V6."
-variants = "Nozzle V6 0.25 mm; Material: Brass"
+fields = ["interface", "variants"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/category/nozzles/"
 read = "2026-12-31"
 
-[sources.quotes]
-variants = "Nozzle V6 0.25 mm - 0.8mm"
+fields = ["variants"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/different-nozzle-types_2193"
 read = "2026-12-31"
 
-[sources.quotes]
-abrasive_rated = "However, when using abrasive filaments, the brass nozzle tends to wear too quickly, so abrasion-resistant nozzles are available."
-"fit.prusa-mini-plus" = "Depending on your printer model, the hotend uses either an E3D V6 nozzle or a Prusa Nozzle."
+fields = ["abrasive_rated", "fit.prusa-mini-plus"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/installing-or-changing-the-nextruder-v6-nozzle-adapter_823792"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.prusa-core-one-plus-gen2" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
-"fit.prusa-core-one-l-plus" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
-"fit.prusa-xl-plus" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
-"fit.prusa-mk4s" = "The Nextruder V6 Nozzle Adapter is compatible with all Original Prusa MK4S, MK3.9S, MK4, MK3.9, XL, Prusa CORE One/+, CORE One L/+ and Signature Oak printers equipped with the Nextruder."
+fields = ["fit.prusa-core-one-plus-gen2", "fit.prusa-core-one-l-plus", "fit.prusa-xl-plus", "fit.prusa-mk4s"]
 
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/nozzle-e3d-v6-0-5-mm/"
+read = "2026-12-31"
+
+fields = ["variants"]
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
+read = "2026-12-31"
+
+fields = ["variants"]

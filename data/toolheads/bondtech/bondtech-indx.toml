@@ -10,15 +10,15 @@ nozzle_interface = "bondtech-indx"
 max_nozzle_c = 300
 
 [fit.prusa-core-one-plus-gen2]
-level = "drop-in"
-condition = "Available as 4-Tool or 8-Tool Conversion Kit; reduces build volume by 2 mm in X and 15 mm in Y (248 x 205 x 270 mm)."
+level = "adapter"
+condition = "Requires INDX Conversion Kit for CORE One+; reduces build volume by 2 mm in X and 15 mm in Y (248 x 205 x 270 mm)."
 
 [fit.prusa-core-one-plus-gen2-indx]
 level = "drop-in"
 
 [fit.prusa-core-one-l-plus]
-level = "drop-in"
-condition = "Requires dedicated CORE One L INDX Conversion Kit (CORE One+ kit is not compatible with CORE One L)."
+level = "adapter"
+condition = "Requires INDX Conversion Kit for CORE One L."
 
 [capabilities.automatic-bed-leveling]
 availability = "stock"
@@ -26,51 +26,38 @@ availability = "stock"
 [specs.swap-time]
 value = 12
 unit = "s"
-conditions = "PLA toolchange measured from last extrusion on one material to first extrusion on the next"
 
 [specs.purge-waste]
 value = 0.013
 unit = "g"
-conditions = "Pressure stabilization purge per nozzle swap; no wipe tower"
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-gen2/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-gen2/"
 read = "2026-12-31"
 
-[sources.quotes]
-filament_diameters_um = "Filament Diameter 1.75 mm"
-drive = "Extrusion System Dynamic Dual Drive (DX) auto-adjusting grip"
-integrates = "Heating System Contactless induction coil (on Smart Head); Temperature Sensing Wireless and contactless"
-nozzle_interface = "System Type Passive toolchanger with induction-heated nozzles"
-"limits.max_nozzle_c" = "Max Nozzle Temperature 300 °C"
-"fit.prusa-core-one-plus-gen2" = "Compatible Printer Prusa CORE One/+; Build Volume Impact 2mm reduction in X-axis, 15 mm reduction in Y-axis"
-"capabilities.automatic-bed-leveling" = "Even with multiple nozzles, the INDX achieves a beautiful first layer without lengthy calibration thanks to the LoadCell sensor."
-"specs.swap-time" = "True Toolchange Time: ~12 seconds per change"
+fields = ["filament_diameters_um", "drive", "integrates", "nozzle_interface", "limits.max_nozzle_c", "fit.prusa-core-one-plus-gen2", "capabilities.automatic-bed-leveling", "specs.swap-time"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.prusa-core-one-plus-gen2-indx" = "Enclosed CoreXY printer with a Bondtech INDX toolchanger system"
-"specs.purge-waste" = "Color change About 12 seconds, about 0.013 g of waste"
+fields = ["fit.prusa-core-one-plus-gen2-indx", "specs.purge-waste"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-l/"
 read = "2026-12-31"
 
-[sources.quotes]
-"fit.prusa-core-one-l-plus" = "INDX 8-Tool Conversion Kit for CORE One L"
+fields = ["fit.prusa-core-one-l-plus"]

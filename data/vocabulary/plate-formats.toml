@@ -33,8 +33,6 @@ depth_mm = 256
 
 [terms.prusa-mk52]
 name = "Prusa MK52 / CORE One"
-width_mm = 254
-depth_mm = 241
 attachment = "magnetic"
 description = "Removable double-sided spring steel sheet format shared by Prusa CORE One/+, MK4/S, MK3.9/S, MK3.5/S, MK3/S/+ and MK2.5/S."
 

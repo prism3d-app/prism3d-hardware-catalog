@@ -43,7 +43,6 @@ availability = "stock"
 
 [capabilities.air-filter]
 availability = "optional"
-part = "Advanced Filtration System"
 
 [capabilities.camera]
 availability = "optional"
@@ -95,54 +94,26 @@ value = "Trinamic 2130"
 value = "3.5-inch graphic 65k color LCD touchscreen"
 
 [specs.connectivity]
-value = "Ethernet, Wi-Fi (removable ESP module), NFC receiver, USB drive; Prusa Connect / Prusa App"
+value = "Ethernet, NFC receiver, optional Wi-Fi module; Prusa Connect"
 
 [[links]]
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/prusa-core-one/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one/"
 read = "2026-12-31"
 
-[sources.quotes]
-form = "The CORE One+ is a fully enclosed CoreXY 3D printer with active temperature control"
-motion = "Kinematics CoreXY"
-plate_format = "Print surface Magnetic heatbed with removable PEI spring steel sheets"
-volume = "Build Volume 250 × 220 × 270 mm | 9.8 × 8.6 × 10.6 in"
-"limits.max_nozzle_c" = "Max nozzle temperature 290 °C / 554 °F"
-"limits.max_bed_c" = "Max heatbed temperature 120 °C / 248 °F"
-"limits.max_chamber_c" = "Max chamber temperature 55 °C / 131 °F"
-tools = "Extruder Nextruder, Direct Drive; Nozzle High-flow Prusa Nozzle brass CHT - 0.4 mm"
-"capabilities.enclosure" = "Enclosed chamber Yes"
-"capabilities.chamber-heater" = "Active chamber heating Yes (up to 55 °C)"
-"capabilities.part-cooling-fan" = "Cooling fan High-performance turbine, 360° cooling system"
-"capabilities.air-filter" = "HEPA filtration Optional addon"
-"capabilities.camera" = "Internal camera Optional, in-chamber solution"
-"capabilities.filament-runout-sensor" = "Filament Sensor Yes (2 sensors)"
-"capabilities.automatic-bed-leveling" = "First layer calibration Fully automatic (Load Cell sensor)"
-"capabilities.power-loss-recovery" = "PSU 240W with Power Panic HW"
-"specs.filament-diameter" = "Filament diameter 1.75 mm"
-"specs.layer-height-range" = "Layer height 0.05-0.30 mm"
-"specs.dimensions" = "Printer dimensions 22.5 kg, 415 × 444 × 555 mm; 16.3 × 17.5 × 21.8 in (X×Y×Z)"
-"specs.weight" = "Printer dimensions 22.5 kg, 415 × 444 × 555 mm"
-"specs.rated-power" = "PSU 240W with Power Panic HW"
-"specs.typical-power-pla" = "Power consumption PLA: 90W / ABS: 110W"
-"specs.typical-power-abs" = "Power consumption PLA: 90W / ABS: 110W"
-"specs.mainboard" = "Mainboard Custom 32-bit xBuddy electronics with STM32"
-"specs.stepper-drivers" = "Stepper Drivers Trinamic 2130"
-"specs.display" = "LCD screen 3.5″ graphic 65k color screen; Touch control Yes"
-"specs.connectivity" = "Connectivity Ethernet, Wi-Fi (NFC receiver, optional Wi-Fi module); Prusa Connect support Yes"
+fields = ["form", "motion", "plate_format", "volume", "limits.max_nozzle_c", "limits.max_bed_c", "limits.max_chamber_c", "tools", "capabilities.enclosure", "capabilities.chamber-heater", "capabilities.part-cooling-fan", "capabilities.air-filter", "capabilities.camera", "capabilities.filament-runout-sensor", "capabilities.automatic-bed-leveling", "capabilities.power-loss-recovery", "specs.filament-diameter", "specs.layer-height-range", "specs.dimensions", "specs.weight", "specs.rated-power", "specs.typical-power-pla", "specs.typical-power-abs", "specs.mainboard", "specs.stepper-drivers", "specs.display", "specs.connectivity"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "page"
 publisher = "prusa"
 url = "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
 read = "2026-12-31"
 
-[sources.quotes]
-released = "August 13, 2026 ... The new Prusa XL+, CORE One+ (Gen 2), and CORE One L+"
+fields = ["released"]

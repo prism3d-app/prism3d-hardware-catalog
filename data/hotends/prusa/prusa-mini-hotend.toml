@@ -15,23 +15,19 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
 read = "2026-12-31"
 
-[sources.quotes]
-filament_diameters_um = "Filament diameter 1.75 mm"
-"limits.max_nozzle_c" = "Max nozzle temperature 280 °C / 536 °F"
-"fit.prusa-mini-plus" = "Filament path Aluminum heatsink, all-metal hotend"
+fields = ["filament_diameters_um", "limits.max_nozzle_c", "fit.prusa-mini-plus"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/different-nozzle-types_2193"
 read = "2026-12-31"
 
-[sources.quotes]
-nozzle_interface = "Depending on your printer model, the hotend uses either an E3D V6 nozzle or a Prusa Nozzle."
+fields = ["nozzle_interface"]

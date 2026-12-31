@@ -8,19 +8,15 @@ label = "Satin Powder-coated"
 
 [sides.a.guidance.pla]
 suitability = "recommended"
-adhesive = "none"
 
 [sides.a.guidance.petg]
 suitability = "recommended"
-adhesive = "none"
 
 [sides.a.guidance.abs]
 suitability = "recommended"
-adhesive = "none"
 
 [sides.a.guidance.asa]
 suitability = "recommended"
-adhesive = "none"
 
 [sides.a.guidance.pc]
 suitability = "recommended"
@@ -36,19 +32,15 @@ label = "Satin Powder-coated"
 
 [sides.b.guidance.pla]
 suitability = "recommended"
-adhesive = "none"
 
 [sides.b.guidance.petg]
 suitability = "recommended"
-adhesive = "none"
 
 [sides.b.guidance.abs]
 suitability = "recommended"
-adhesive = "none"
 
 [sides.b.guidance.asa]
 suitability = "recommended"
-adhesive = "none"
 
 [sides.b.guidance.pc]
 suitability = "recommended"
@@ -100,33 +92,28 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/category/print-sheets/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/satin-steel-sheet_196526"
 read = "2026-12-31"
 
-[sources.quotes]
-"sides.a.surface" = "Its fine powder-coated surface with a lightly textured matte finish"
-"sides.a.label" = "Satin steel sheet"
-"sides.a.guidance.pla" = "Suitable for both PLA and PETG."
-"sides.a.guidance.petg" = "Suitable for both PLA and PETG."
-"sides.a.guidance.abs" = "It is fully compatible with a wide range of common and less-common filaments, such as ABS, ASA, FlexFill 98A, Polycarbonate (PC), and more."
-"sides.a.guidance.asa" = "It is fully compatible with a wide range of common and less-common filaments, such as ABS, ASA, FlexFill 98A, Polycarbonate (PC), and more."
-"sides.a.guidance.pc" = "PC blend works perfectly with the clean satin sheet; however, it might cause wear after some time. If you print PC often, a glue stick separation layer is recommended"
-"sides.a.guidance.tpu" = "Apply a glue stick when printing with TPU or TPEE."
-"sides.b" = "Double-sided! Both sides can be used interchangeably."
-"variants.mk52" = "CORE One; MK4/S, MK3.9/S, MK3.5/S, MK3/S/+, MK2.5/S"
-"variants.xl" = "XL"
-"variants.mini" = "MINI/+"
-"specs.cleaning" = "Clean with ~90% IPA when the sheet is cold. If ~90% IPA is not sufficient, clean with dishwasher soap. Never clean the sheet with acetone!"
+fields = ["sides.a.surface", "sides.a.label", "sides.a.guidance.pla", "sides.a.guidance.petg", "sides.a.guidance.abs", "sides.a.guidance.asa", "sides.a.guidance.pc", "sides.a.guidance.tpu", "sides.b", "variants.mk52", "variants.xl", "variants.mini", "specs.cleaning"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one-l-2/"
 read = "2026-12-31"
 
-[sources.quotes]
-"variants.core-one-l" = "What's in the Box: Satin Powder-Coated Print Sheet"
+fields = ["variants.core-one-l"]
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
+read = "2026-12-31"
+
+fields = ["variants.mk52.fit.prusa-core-one-plus-gen2-indx"]

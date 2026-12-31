@@ -45,32 +45,19 @@ store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-brass-0-4-mm/"
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "store"
 publisher = "prusa"
 url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-brass-0-4-mm/"
 read = "2026-12-31"
 
-[sources.quotes]
-interface = "Compatible with Nextruder"
-variants = "Available sizes: 0.4 mm – 0.6 mm; Input diameter: 1.75mm; High flow ready"
-"limits.max_nozzle_c" = "Max temperature: 300°C"
-"specs.internal-channels" = "Unique internal geometry splits the filament into 4 channels"
-
-"fit.prusa-core-one-plus-gen2" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
-"fit.prusa-core-one-l-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
-"fit.prusa-xl-plus" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
-"fit.prusa-mk4s" = "MK4 XL MK3.9 MK4S MK3.9S CORE One/+ CORE One L XL+ CORE One+ (Gen 2) CORE One L+"
-"fit.prusa-core-one-plus-gen2-indx" = "Not compatible with ... INDX (C1) INDX (C1L)"
-"fit.prusa-mini-plus" = "Not compatible with ... MINI+ ..."
-
+fields = ["interface", "variants", "limits.max_nozzle_c", "specs.internal-channels", "fit.prusa-core-one-plus-gen2", "fit.prusa-core-one-l-plus", "fit.prusa-xl-plus", "fit.prusa-mk4s", "fit.prusa-core-one-plus-gen2-indx", "fit.prusa-mini-plus"]
 
 [[sources]]
-grade = "quoted"
+grade = "linked"
 kind = "wiki"
 publisher = "prusa"
 url = "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993"
 read = "2026-12-31"
 
-[sources.quotes]
-abrasive_rated = "However, when using abrasive filaments, the brass nozzle tends to wear too quickly, so abrasion-resistant nozzles are available."
+fields = ["abrasive_rated"]
