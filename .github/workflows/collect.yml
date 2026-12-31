@@ -12,7 +12,8 @@ run-name: ${{ github.event_name == 'pull_request' && 'collect (dry run)' || inpu
 # repository. Its token is made only after everything from a maker's site has been read.
 on:
   schedule:
-    - cron: "47 7 * * *"
+    # Saturdays, two days before the weekly release.
+    - cron: "47 7 * * 6"
   workflow_dispatch:
     inputs:
       dry-run:
