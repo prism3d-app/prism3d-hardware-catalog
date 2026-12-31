@@ -140,7 +140,7 @@ kind = "store"
 publisher = "biqu"
 url = "https://cdn.shopify.com/s/files/1/1619/4791/files/CryoGrip_Pro_Frostbite_EN_2__20260522.png?v=1782475912"
 read = "2026-12-30"
-note = "The image says Double-Sided and describes one surface, so side b is taken to be the same as side a."
+note = "The image says Double-Sided and names one surface, so both sides are that surface."
 
 [sources.quotes]
 "sides.a.surface" = "Surface Finishes Smooth Texture"
