@@ -2,5 +2,23 @@
 # system it sells. Add a page when a new one goes on sale; the store's sitemap lists them.
 publisher = "bambu-lab"
 store = "https://us.store.bambulab.com/products/"
-printers = ["a1", "a1-mini", "p1s", "p2s", "h2d", "h2d-pro", "h2s", "h2c", "h3c", "a2l", "x2d"]
-material-systems = ["ams-lite", "ams-2-pro", "ams-ht"]
+# An entry's id is prefix-page, and its name the one given here.
+prefix = "bambu"
+
+[printers]
+a1 = "A1"
+a1-mini = "A1 mini"
+p1s = "P1S"
+p2s = "P2S"
+h2d = "H2D"
+h2d-pro = "H2D Pro"
+h2s = "H2S"
+h2c = "H2C"
+h3c = "H3C"
+a2l = "A2L"
+x2d = "X2D"
+
+[material-systems]
+ams-lite = "AMS lite"
+ams-2-pro = "AMS 2 Pro"
+ams-ht = "AMS HT"

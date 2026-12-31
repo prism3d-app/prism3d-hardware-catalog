@@ -1,0 +1,117 @@
+id = "bambu-x2d"
+brand = "bambu-lab"
+name = "X2D"
+form = "product"
+
+[limits]
+max_nozzle_c = 300
+max_bed_c = 120
+max_speed_mm_s = 1000
+max_acceleration_mm_s2 = 20000
+max_flow_mm3_s = 40
+max_chamber_c = 65
+
+[specs.dimensions]
+value = "392*406*478"
+unit = "mm"
+
+[specs.weight]
+value = 16.25
+unit = "kg"
+
+[specs.extruder-gear-material]
+value = "Hardened Steel"
+
+[specs.nozzle-material]
+value = "Hardened Steel"
+
+[specs.included-nozzle-diameter]
+value = 0.4
+unit = "mm"
+
+[specs.supported-nozzle-diameters]
+value = "0.2, 0.4, 0.6, 0.8"
+unit = "mm"
+
+[specs.filament-diameter]
+value = 1.75
+unit = "mm"
+
+[specs.included-build-plate]
+value = "Textured PEI Plate"
+
+[specs.supported-build-plates]
+value = "Textured PEI Plate, Smooth PEI Plate, Cool Plate SuperTack, Engineering Plate"
+
+[capabilities.chamber-heater]
+availability = "stock"
+
+[specs.pre-filter-grade]
+value = "G3"
+
+[specs.hepa-filter-grade]
+value = "H12"
+
+[capabilities.air-filter]
+availability = "stock"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.auxiliary-fan]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.door-sensor]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[[sources]]
+grade = "quoted"
+kind = "sheet"
+publisher = "bambu-lab"
+url = "https://store.bblcdn.com/s7/default/9e5a2e55561347cba2838a0c98c15ace/X2D_spec.pdf"
+sha256 = "a1c78c54f97d47e34a391aa4a2477e7863cd494695f227a21455ee0f2b64d701"
+read = "2026-12-31"
+
+[sources.quotes]
+"specs.dimensions" = "Physical Dimensions 392*406*478 mm³"
+"specs.weight" = "Net Weight 16.25 kg"
+"specs.extruder-gear-material" = "Extruder Gear Hardened Steel"
+"specs.nozzle-material" = "Nozzle Hardened Steel"
+"limits.max_nozzle_c" = "Max Nozzle Temperature 300 °C"
+"specs.included-nozzle-diameter" = "Included Nozzle Diameter 0.4 mm"
+"specs.supported-nozzle-diameters" = "Supported Nozzle Diameter 0.2 mm, 0.4 mm, 0.6 mm, 0.8 mm"
+"specs.filament-diameter" = "Filament Diameter 1.75 mm"
+"specs.included-build-plate" = "Included Build Plate Type Textured PEI Plate"
+"specs.supported-build-plates" = "Supported Build Plate Type Textured PEI Plate, Smooth PEI Plate, Cool Plate SuperTack, Engineering Plate"
+"limits.max_bed_c" = "Max Heatbed Temperature 120 °C"
+"limits.max_speed_mm_s" = "Max Speed of Toolhead 1000 mm/s"
+"limits.max_acceleration_mm_s2" = "Max Acceleration of Toolhead 20,000 mm/s²"
+"limits.max_flow_mm3_s" = "Max Flow for Hotend 40 mm³/s (Test parameters: 250 mm round model with a single outer wall; Bambu Lab ABS; 280 °C printing temperature)"
+"capabilities.chamber-heater" = "Active Chamber Heating Supported"
+"limits.max_chamber_c" = "Max Temperature 65 °C"
+"specs.pre-filter-grade" = "Pre-filter Grade G3"
+"specs.hepa-filter-grade" = "HEPA Filter Grade H12"
+"capabilities.air-filter" = "Activated Carbon Filter Type Granulated Coconut Shell"
+"capabilities.part-cooling-fan" = "Part Cooling Fan Closed Loop Control"
+"capabilities.auxiliary-fan" = "Auxiliary Part Cooling Fan Closed Loop Control"
+"capabilities.camera" = "Live View Camera Built-in; 1920*1080"
+"capabilities.door-sensor" = "Door Sensor Supported"
+"capabilities.filament-runout-sensor" = "Filament Run Out Sensor Supported"
+"capabilities.power-loss-recovery" = "Power Loss Recovery Supported"
+
+[[sources]]
+grade = "linked"
+kind = "store"
+publisher = "bambu-lab"
+url = "https://us.store.bambulab.com/products/x2d"
+read = "2026-12-31"
+fields = ["form"]

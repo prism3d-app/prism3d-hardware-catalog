@@ -16,7 +16,7 @@ CITED = "https://store.bblcdn.eu/s8/cited.pdf"
 @pytest.fixture
 def catalog(tmp_path: Path) -> Catalog:
     (tmp_path / "targets").mkdir()
-    (tmp_path / "targets" / "example.toml").write_text(f'store = "{STORE}"\nprinters = ["one"]\n')
+    (tmp_path / "targets" / "example.toml").write_text(f'store = "{STORE}"\n[printers]\none = "One"\n')
     entry = {"id": "a", "sources": [{"url": CITED}]}
     return Catalog(tmp_path, {"printers": {Path("a.toml"): entry}})
 
