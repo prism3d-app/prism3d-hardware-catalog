@@ -240,6 +240,7 @@ class GitHub:
         } | pull
         self.comments: list[dict[str, Any]] = []
         self.done: list[tuple[str, str]] = []
+        self.statuses: list[tuple[str, str, str]] = []
 
     def __call__(self, *command: str, stdin: str | None = None) -> str:
         if command[0] == "git":
@@ -249,6 +250,12 @@ class GitHub:
         if "-X" not in command:
             return json.dumps(self.pull)
         method, path = command[3], command[4]
+        if "/statuses/" in path:
+            said = json.loads(stdin or "")
+            assert said["context"] == review.STATUS
+            assert len(said["description"]) <= 140
+            self.statuses.append((path.rsplit("/", 1)[1], said["state"], said["description"]))
+            return ""
         self.done.append((method, path))
         if method == "POST":
             self.comments.append({"id": 7, "body": json.loads(stdin or "")["body"], "user": {"login": BOT}})
@@ -275,27 +282,59 @@ def github(repository: Path, monkeypatch: pytest.MonkeyPatch) -> GitHub:
     return GitHub(base, head)
 
 
+def state(github: GitHub, *args: str) -> str:
+    """Runs the review, which passes as a job, and gives the status it set on the head."""
+    assert review.main([*ARGS, *args], run=github) == 0
+    head, said, _ = github.statuses[-1]
+    assert head == github.pull["head"]["sha"]
+    return said
+
+
 def test_the_label_verifies_the_commit_it_was_added_on(github: GitHub, repository: Path) -> None:
-    assert review.main(ARGS, run=github) == 1
+    assert state(github) == "pending"
     assert github.done == [("POST", "repos/o/r/issues/3/comments")]
 
     github.pull["labels"] = labels(review.VERIFIED)
-    assert review.main([*ARGS, "--action", "labeled", "--label", review.VERIFIED], run=github) == 0
+    assert state(github, "--action", "labeled", "--label", review.VERIFIED) == "success"
     # A later event on the same commit still counts it.
-    assert review.main([*ARGS, "--action", "edited"], run=github) == 0
+    assert state(github, "--action", "edited") == "success"
 
     # New commits do not, even should the label still be there.
     github.pull["head"]["sha"] = commit(repository, {NAME: entry(limit=350)})
-    assert review.main([*ARGS, "--action", "edited"], run=github) == 1
+    assert state(github, "--action", "edited") == "pending"
+    assert "1 unlike its source" in github.statuses[-1][2]
     github.done.clear()
-    assert review.main([*ARGS, "--action", "synchronize"], run=github) == 1
+    assert state(github, "--action", "synchronize") == "pending"
     assert github.done[0] == ("DELETE", f"repos/o/r/issues/3/labels/{review.VERIFIED}")
 
 
 def test_a_label_added_before_the_review_saw_the_commit_does_not_count(github: GitHub) -> None:
     github.pull["labels"] = labels(review.VERIFIED)
 
-    assert review.main([*ARGS, "--action", "labeled", "--label", "other"], run=github) == 1
+    assert state(github, "--action", "labeled", "--label", "other") == "pending"
+
+
+def test_a_pull_request_that_changes_no_entry_has_a_status_and_no_comment(github: GitHub) -> None:
+    github.pull["head"]["sha"] = github.pull["base"]["sha"]
+
+    assert state(github) == "success"
+    assert github.done == []
+
+
+def test_what_only_the_author_can_fix_fails_the_status(github: GitHub) -> None:
+    github.pull |= {"body": "", "labels": labels(review.VERIFIED)}
+
+    assert state(github, "--action", "labeled", "--label", review.VERIFIED) == "failure"
+
+
+def test_a_value_unlike_its_source_is_listed_first() -> None:
+    result = review.Review(entries=1, values=2)
+    result.note(review.UNVERIFIED, "a", "not found")
+    result.note(review.UNVERIFIED, "b", f"{review.DIFFERS}there")
+
+    text = review.report(result, "a" * 40, verified=False)
+
+    assert text.index(f"{review.DIFFERS}there") < text.index("not found")
 
 
 def test_a_bots_pull_request_answers_no_template(github: GitHub, capsys: pytest.CaptureFixture[str]) -> None:

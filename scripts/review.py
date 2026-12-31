@@ -2,9 +2,10 @@
 what a person has to check. ``python -m scripts.review --base <commit> --head <commit>``.
 
 The code, schemas, terms record and catalog are the checkout's, which in CI is the base branch. The
-pull request's files are read from git as data: nothing of it is run. The review fails while a value
-is unverified, until a maintainer who has checked the sources adds the label ``sources-verified``,
-which counts for the commit it was added on and no later one. It approves, merges and pushes nothing.
+pull request's files are read from git as data: nothing of it is run. With ``--post`` it says where
+it stands in the commit status ``Sources checked``, pending while a value is unverified, until a
+maintainer who has checked the sources adds the label ``sources-verified``, which counts for the
+commit it was added on and no later one. It approves, merges and pushes nothing.
 """
 
 from __future__ import annotations
@@ -35,6 +36,10 @@ PROBLEM, UNVERIFIED = "problem", "unverified"
 MARKER = "<!-- hardware-catalog-review -->"
 #: The label a maintainer adds once they have checked the sources.
 VERIFIED = "sources-verified"
+#: The commit status that says whether anything is still a person's to check.
+STATUS = "Sources checked"
+#: How a finding starts where a document states another value: listed first.
+DIFFERS = "differs from "
 #: The largest entry read, in bytes, and the most findings listed.
 MOST_FILE = 200_000
 MOST_LISTED = 150
@@ -149,7 +154,7 @@ def checked(path: str, value: object, source: Entry, library: Library | None) ->
         return Found(PERSON), f"{url}: {document.why}"
     found = find(path, value, document.rows)
     if found.status == DIFFERENT:
-        return found, f"differs from {url}, which states {found.stated} under such a label"
+        return found, f"{DIFFERS}{url}, which states {found.stated} under such a label"
     if found.status == NOT_FOUND:
         return found, f"not found in {url}"
     return found, "this kind of value is not read automatically" if found.status == PERSON else ""
@@ -245,7 +250,8 @@ def report(result: Review, head: str, *, verified: bool) -> str:
     )
     listed = 0
     for level, title in ((PROBLEM, "Problems"), (UNVERIFIED, "Not verified")):
-        of = grouped([finding for finding in result.findings if finding.level == level])
+        at = [finding for finding in result.findings if finding.level == level]
+        of = grouped(sorted(at, key=lambda finding: not finding.message.startswith(DIFFERS)))
         if not of:
             continue
         lines += ["", f"### {title}", ""]
@@ -268,6 +274,30 @@ def report(result: Review, head: str, *, verified: bool) -> str:
 
 def failed(result: Review, *, verified: bool) -> bool:
     return any(finding.level == PROBLEM or not verified for finding in result.findings)
+
+
+def standing(result: Review, *, verified: bool) -> tuple[str, str]:
+    """The commit status's state and description."""
+    if problems := sum(finding.level == PROBLEM for finding in result.findings):
+        return "failure", f"{problems} to fix: see the review's comment"
+    unverified = [finding for finding in result.findings if finding.level == UNVERIFIED]
+    if not unverified:
+        return "success", "Nothing left to check by hand" if result.entries else "No catalog entries changed"
+    if verified:
+        return "success", "A maintainer checked the sources"
+    differ = sum(finding.message.startswith(DIFFERS) for finding in unverified)
+    also = f", {differ} unlike its source" if differ else ""
+    return "pending", f"{len(unverified)} to check by hand{also}; then add the label {VERIFIED}"
+
+
+def mark(repository: str, head: str, state: str, description: str, *, run: Run = run) -> None:
+    """Sets the review's status on ``head``."""
+    said = {"context": STATUS, "state": state, "description": description}
+    if at := os.environ.get("GITHUB_RUN_ID"):
+        said["target_url"] = (
+            f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repository}/actions/runs/{at}"
+        )
+    run("gh", "api", "-X", "POST", f"repos/{repository}/statuses/{head}", "--input", "-", stdin=json.dumps(said))
 
 
 def comment(repository: str, number: int, author: str, *, run: Run = run) -> tuple[int, str] | None:
@@ -334,8 +364,12 @@ def main(argv: list[str] | None = None, run: Run = run) -> int:
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(summary).open("a") as file:
             file.write(text)
-    if args.post and result.entries:
-        post(args.repository, args.pr, text, mine[0] if mine else None, run=run)
+    if args.post:
+        if result.entries:
+            post(args.repository, args.pr, text, mine[0] if mine else None, run=run)
+        # The status says where the review stands, so the job fails only when the review cannot run.
+        mark(args.repository, head, *standing(result, verified=verified), run=run)
+        return 0
     return 1 if failed(result, verified=verified) else 0
 
 

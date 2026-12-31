@@ -193,12 +193,13 @@ pull request adds or changes. It finds the field by its label, reads the number 
 converts, and comments with what it found: a match, a different figure, or nothing. A match is a
 number under a fitting label, not proof.
 
-Its check fails while anything is left unverified: a value that differs or was not found, one of a
+It reports in the commit status `Sources checked`, which stays pending while anything is left unverified: a value that differs or was not found, one of a
 kind it does not read (such as a capability or what a part fits), a document that is an image, on a
 `refused` site or otherwise not read, a `user-reported` value, and an `official` source on a host new
 for its publisher. A maintainer checks those against their sources and adds the label
 `sources-verified`, which counts for that commit only and is removed at the next push. A description
-that does not say how the values were gathered fails it whatever the label.
+that does not say how the values were gathered, or an entry file that cannot be read, sets the status
+to failed whatever the label. The workflow's own job fails only when the review cannot run.
 
 It fetches only from sites whose entry in [site-terms.toml](site-terms.toml) does not refuse it, and
 their robots.txt. It reads the pull request's entries as data, with the base branch's code. It
