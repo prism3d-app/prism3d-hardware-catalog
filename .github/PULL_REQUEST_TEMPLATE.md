@@ -27,7 +27,7 @@ How the values were gathered (tick all that apply):
 
 ## Terms and accuracy
 
-- [ ] I read each site's terms, and none forbids the way I gathered from it, **by hand included**, or the maker gave permission (say where that is recorded)
+- [ ] From a `refused` site I typed facts in by hand, as `linked` sources with no quotes, or the maker gave permission (say where that is recorded)
 - [ ] Nothing was read by a script or tool from a `refused` site, or from a path its robots.txt disallows
 - [ ] Each quote is the source's own words, unbroken (no `...` and nothing joined), and states the value it is given for
 - [ ] No value is inferred, worked out or taken from a similar model
