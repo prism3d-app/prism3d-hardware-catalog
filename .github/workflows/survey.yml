@@ -1,0 +1,34 @@
+name: survey
+# Prints the specification rows some maker pages state, so a reader for them can be written from what
+# a GitHub runner is served. Read-only: it keeps nothing. It runs by hand, and on a pull request that
+# changes the reader.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: Addresses to read, separated by spaces
+        type: string
+        required: true
+  pull_request:
+    paths: [.github/workflows/survey.yml, scripts/survey.py, src/hardware_catalog/page_rows.py]
+permissions:
+  contents: read
+concurrency: survey
+jobs:
+  survey:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - env:
+          URLS: ${{ inputs.urls || 'https://qidi3d.com/products/qidi-q2 https://www.sovol3d.com/products/sovol-sv08-3d-printer https://www.flashforge.com/products/flashforge-creator-5 https://www.sliceengineering.com/products/the-mosquito-hotend https://e3d-online.com/products/revo-six-heatsink https://www.bondtech.se/product/lgx-lite-large-gears-extruder/' }}
+        run: |
+          set -f
+          uv run python -m scripts.survey $URLS | tee -a "$GITHUB_STEP_SUMMARY"
