@@ -9,3 +9,11 @@ name = "Stainless steel"
 
 [terms.hardened-steel]
 name = "Hardened steel"
+
+[terms.pcd]
+name = "Polycrystalline Diamond (PCD)"
+description = "Solid polycrystalline diamond tip insert."
+
+[terms.nitrocarburized-steel]
+name = "Nitrocarburized steel"
+description = "Surface-hardened nitrocarburized steel."

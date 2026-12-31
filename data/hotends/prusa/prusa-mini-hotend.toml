@@ -1,0 +1,31 @@
+id = "prusa-mini-hotend"
+brand = "prusa"
+name = "Original Prusa MINI+ Hotend"
+filament_diameters = { value = [1.75], unit = "mm" }
+nozzle_interface = "v6"
+
+[limits]
+max_nozzle = { value = 280, unit = "degC" }
+
+[fit.prusa-mini-plus]
+level = "drop-in"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
+read = "2026-12-31"
+fields = ["filament_diameters", "limits.max_nozzle", "fit.prusa-mini-plus"]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/different-nozzle-types_2193"
+read = "2026-12-31"
+fields = ["nozzle_interface"]

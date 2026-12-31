@@ -1,0 +1,72 @@
+id = "prusa-nozzle-brass"
+brand = "prusa"
+name = "Prusa Nozzle Brass"
+interface = "prusa-nextruder"
+abrasive_rated = false
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+material = "brass"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.5, unit = "mm" }
+material = "brass"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2-indx]
+level = "not-compatible"
+
+[fit.prusa-mini-plus]
+level = "not-compatible"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-nozzle-brass-0-4-mm/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-nozzle-brass-0-4-mm/"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-xl-plus",
+  "fit.prusa-mk4s",
+  "fit.prusa-core-one-plus-gen2-indx",
+  "fit.prusa-mini-plus",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-nozzle-brass-0-5-mm/"
+read = "2026-12-31"
+fields = ["variants"]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993"
+read = "2026-12-31"
+fields = ["abrasive_rated"]

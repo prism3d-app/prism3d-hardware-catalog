@@ -1,0 +1,85 @@
+id = "prusa-pa-nylon-sheet"
+brand = "prusa"
+name = "Special PA Nylon Powder-coated Print Sheet"
+
+[sides.a]
+surface = "pa-nylon"
+label = "PA Nylon"
+
+[sides.a.guidance.pa]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.a.guidance.petg]
+suitability = "recommended"
+
+[sides.a.guidance.pla]
+suitability = "not-recommended"
+
+[sides.b]
+surface = "pa-nylon"
+label = "PA Nylon"
+
+[sides.b.guidance.pa]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.b.guidance.petg]
+suitability = "recommended"
+
+[sides.b.guidance.pla]
+suitability = "not-recommended"
+
+[variants.mk52]
+name = "MK4 / MK3.9 series"
+format = "prusa-mk52"
+
+[variants.mk52.fit.prusa-mk4s]
+level = "drop-in"
+
+[variants.core-one-l]
+name = "CORE One L"
+format = "prusa-core-one-l"
+
+[variants.core-one-l.fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[variants.xl]
+name = "XL"
+format = "prusa-xl"
+
+[variants.xl.fit.prusa-xl-plus]
+level = "drop-in"
+
+[specs]
+cleaning = { value = "Wash with water before every print; NEVER use IPA, acetone, or alcohol-based solvents" }
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/category/print-sheets/"
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/special-pa-nylon-steel-sheet_341570"
+read = "2026-12-31"
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "sides.a.guidance.pa",
+  "sides.a.guidance.petg",
+  "sides.a.guidance.pla",
+  "sides.b",
+  "variants.mk52",
+  "variants.xl",
+  "specs.cleaning",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/core-one-l-pa-nylon-powder-coated-print-sheet/"
+read = "2026-12-31"
+fields = ["variants.core-one-l"]

@@ -1,0 +1,72 @@
+id = "e3d-prusa-nozzle-hf-brass"
+brand = "e3d"
+name = "E3D Prusa Nozzle: High Flow Brass"
+interface = "prusa-nextruder"
+abrasive_rated = false
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+material = "brass"
+flow = "high-flow"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+material = "brass"
+flow = "high-flow"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2-indx]
+level = "not-compatible"
+
+[fit.prusa-mini-plus]
+level = "not-compatible"
+
+[specs]
+internal-channels = { value = 4 }
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-brass-0-4-mm/"
+
+[[sources]]
+grade = "third-party"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-brass-0-4-mm/"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "variants",
+  "limits.max_nozzle",
+  "specs.internal-channels",
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-xl-plus",
+  "fit.prusa-mk4s",
+  "fit.prusa-core-one-plus-gen2-indx",
+  "fit.prusa-mini-plus",
+]
+
+[[sources]]
+grade = "third-party"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993"
+read = "2026-12-31"
+fields = ["abrasive_rated"]

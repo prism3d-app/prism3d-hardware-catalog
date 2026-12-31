@@ -1,0 +1,105 @@
+id = "prusa-nozzle-v6-brass"
+brand = "prusa"
+name = "Nozzle V6 Brass"
+interface = "v6"
+abrasive_rated = false
+
+[[variants]]
+diameter = { value = 0.25, unit = "mm" }
+material = "brass"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+material = "brass"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.5, unit = "mm" }
+material = "brass"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.8, unit = "mm" }
+material = "brass"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[fit.prusa-mini-plus]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2]
+level = "adapter"
+condition = "Requires Nextruder V6 Nozzle Adapter."
+
+[fit.prusa-core-one-l-plus]
+level = "adapter"
+condition = "Requires Nextruder V6 Nozzle Adapter."
+
+[fit.prusa-xl-plus]
+level = "adapter"
+condition = "Requires Nextruder V6 Nozzle Adapter."
+
+[fit.prusa-mk4s]
+level = "adapter"
+condition = "Requires Nextruder V6 Nozzle Adapter."
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/nozzle-v6-0-25-mm/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/nozzle-v6-0-25-mm/"
+read = "2026-12-31"
+fields = ["interface", "variants"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/category/nozzles/"
+read = "2026-12-31"
+fields = ["variants"]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/different-nozzle-types_2193"
+read = "2026-12-31"
+fields = ["abrasive_rated", "fit.prusa-mini-plus"]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/installing-or-changing-the-nextruder-v6-nozzle-adapter_823792"
+read = "2026-12-31"
+fields = [
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-xl-plus",
+  "fit.prusa-mk4s",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/nozzle-e3d-v6-0-5-mm/"
+read = "2026-12-31"
+fields = ["variants"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/original-prusa-mini-semi-assembled-3d-printer-9/"
+read = "2026-12-31"
+fields = ["variants"]

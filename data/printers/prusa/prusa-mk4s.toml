@@ -1,0 +1,103 @@
+id = "prusa-mk4s"
+brand = "prusa"
+name = "Original Prusa MK4S"
+form = "product"
+motion = "bed-y"
+plate_format = "prusa-mk52"
+
+[volume]
+height = { value = 220, unit = "mm" }
+
+[volume.outline]
+polygon = { value = [[0, 0], [250, 0], [250, 210], [0, 210]], unit = "mm" }
+
+[limits]
+max_nozzle = { value = 290, unit = "degC" }
+max_bed = { value = 120, unit = "degC" }
+
+[tools]
+positions = 1
+hotend_mount = "prusa-nextruder"
+
+[tools.stock.1]
+extruder = "prusa-nextruder"
+hotend = "prusa-nextruder-hotend"
+nozzle = "prusa-nozzle-brass-cht"
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, material = "brass", flow = "high-flow", filament_diameter = { value = 1.75, unit = "mm" } }
+
+[capabilities.enclosure]
+availability = "optional"
+part = "Original Prusa Enclosure"
+
+[capabilities.air-filter]
+availability = "optional"
+part = "Advanced Filtration System"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[specs]
+filament-diameter = { value = 1.75, unit = "mm" }
+layer-height-range = { min = 0.05, max = 0.3, unit = "mm" }
+dimensions = { value = [500, 550, 400], unit = "mm", conditions = "Without spool" }
+weight = { value = 7, unit = "kg" }
+rated-power = { value = 240, unit = "W" }
+typical-power-pla = { value = 80, unit = "W" }
+typical-power-abs = { value = 120, unit = "W" }
+mainboard = { value = "Custom 32-bit xBuddy electronics with STM32" }
+stepper-drivers = { value = "Trinamic 2130" }
+display = { value = "3.5-inch graphic 65k color screen" }
+connectivity = { value = "Ethernet, NFC receiver, removable ESP Wi-Fi module" }
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/"
+read = "2026-12-31"
+fields = [
+  "form",
+  "plate_format",
+  "volume",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "tools",
+  "capabilities.enclosure",
+  "capabilities.air-filter",
+  "capabilities.part-cooling-fan",
+  "capabilities.filament-runout-sensor",
+  "capabilities.automatic-bed-leveling",
+  "capabilities.power-loss-recovery",
+  "specs.filament-diameter",
+  "specs.layer-height-range",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.rated-power",
+  "specs.typical-power-pla",
+  "specs.typical-power-abs",
+  "specs.mainboard",
+  "specs.stepper-drivers",
+  "specs.display",
+  "specs.connectivity",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one/"
+read = "2026-12-31"
+fields = ["motion"]

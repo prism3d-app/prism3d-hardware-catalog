@@ -1,0 +1,67 @@
+id = "e3d-prusa-nozzle-diamondback"
+brand = "e3d"
+name = "Prusa Nozzle E3D DiamondBack"
+interface = "prusa-nextruder"
+abrasive_rated = true
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+material = "pcd"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+material = "pcd"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.8, unit = "mm" }
+material = "pcd"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2-indx]
+level = "not-compatible"
+
+[fit.prusa-mini-plus]
+level = "not-compatible"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-nozzle-e3d-diamondback-0-6-mm/"
+
+[[sources]]
+grade = "third-party"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-nozzle-e3d-diamondback-0-6-mm/"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "abrasive_rated",
+  "variants",
+  "limits.max_nozzle",
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-xl-plus",
+  "fit.prusa-mk4s",
+  "fit.prusa-core-one-plus-gen2-indx",
+  "fit.prusa-mini-plus",
+]

@@ -23,6 +23,7 @@ UNITS: dict[str, tuple[str, float]] = {
     "N": ("force", 1),
     "W": ("power", 1),
     "V": ("voltage", 1),
+    "s": ("time", 1),
 }
 
 #: The unit a release holds each quantity in.

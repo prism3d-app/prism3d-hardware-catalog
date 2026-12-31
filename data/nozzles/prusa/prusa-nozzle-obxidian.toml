@@ -1,0 +1,53 @@
+id = "prusa-nozzle-obxidian"
+brand = "prusa"
+name = "Prusa Nozzle ObXidian"
+interface = "prusa-nextruder"
+coating = "Corrosion-resistant ObXidian coating"
+abrasive_rated = true
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+material = "hardened-steel"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2-indx]
+level = "not-compatible"
+
+[fit.prusa-mini-plus]
+level = "not-compatible"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-nozzle-obxidian-0-6-mm-2/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-nozzle-obxidian-0-6-mm-2/"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "coating",
+  "abrasive_rated",
+  "variants",
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-xl-plus",
+  "fit.prusa-mk4s",
+  "fit.prusa-core-one-plus-gen2-indx",
+  "fit.prusa-mini-plus",
+]

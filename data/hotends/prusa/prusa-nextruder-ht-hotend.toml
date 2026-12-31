@@ -1,0 +1,44 @@
+id = "prusa-nextruder-ht-hotend"
+brand = "prusa"
+name = "HT Hotend Upgrade (for CORE One/+ and CORE One L/+)"
+nozzle_interface = "prusa-nextruder"
+mount = "prusa-nextruder"
+
+[limits]
+max_nozzle = { value = 400, unit = "degC" }
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+condition = "Single-extruder versions of the CORE One family only; multimaterial MMU3 prints are not supported."
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+condition = "Single-extruder versions of the CORE One family only."
+
+[fit.prusa-mk4s]
+level = "not-compatible"
+condition = "Not supported nor recommended for MK4S."
+
+[fit.prusa-xl-plus]
+level = "not-compatible"
+condition = "Does not fit Prusa XL+ due to short wire length."
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/ht-hotend-upgrade-for-core-one-and-core-one-l/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/ht-hotend-upgrade-for-core-one-and-core-one-l/"
+read = "2026-12-31"
+fields = [
+  "nozzle_interface",
+  "mount",
+  "limits.max_nozzle",
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-mk4s",
+  "fit.prusa-xl-plus",
+]

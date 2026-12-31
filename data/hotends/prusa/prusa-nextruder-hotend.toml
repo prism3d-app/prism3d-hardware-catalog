@@ -1,0 +1,65 @@
+id = "prusa-nextruder-hotend"
+brand = "prusa"
+name = "Nextruder Hotend"
+filament_diameters = { value = [1.75], unit = "mm" }
+nozzle_interface = "prusa-nextruder"
+mount = "prusa-nextruder"
+sensor = "Semitec thermistor"
+
+[heater]
+power = { value = 40, unit = "W" }
+voltages = { value = [24], unit = "V" }
+
+[limits]
+max_nozzle = { value = 290, unit = "degC" }
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/heater-40-w-120-mm-2/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one/"
+read = "2026-12-31"
+fields = [
+  "filament_diameters",
+  "nozzle_interface",
+  "mount",
+  "limits.max_nozzle",
+  "fit.prusa-core-one-plus-gen2",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/heater-40-w-120-mm-2/"
+read = "2026-12-31"
+fields = ["heater.power", "heater.voltages"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/"
+read = "2026-12-31"
+fields = ["sensor", "fit.prusa-mk4s"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-l-2/"
+read = "2026-12-31"
+fields = ["fit.prusa-core-one-l-plus"]

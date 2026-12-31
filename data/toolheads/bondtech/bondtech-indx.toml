@@ -1,0 +1,65 @@
+id = "bondtech-indx"
+brand = "bondtech"
+name = "Bondtech INDX Toolchanger System"
+filament_diameters = { value = [1.75], unit = "mm" }
+drive = "direct"
+integrates = ["extruder", "heater", "sensor"]
+nozzle_interface = "bondtech-indx"
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[fit.prusa-core-one-plus-gen2]
+level = "adapter"
+condition = "Requires INDX Conversion Kit for CORE One+; reduces build volume by 2 mm in X and 15 mm in Y (248 x 205 x 270 mm)."
+
+[fit.prusa-core-one-plus-gen2-indx]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "adapter"
+condition = "Requires INDX Conversion Kit for CORE One L."
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[specs]
+swap-time = { value = 12, unit = "s" }
+purge-waste = { value = 0.013, unit = "g" }
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-gen2/"
+
+[[sources]]
+grade = "third-party"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-gen2/"
+read = "2026-12-31"
+fields = [
+  "filament_diameters",
+  "drive",
+  "integrates",
+  "nozzle_interface",
+  "limits.max_nozzle",
+  "fit.prusa-core-one-plus-gen2",
+  "capabilities.automatic-bed-leveling",
+  "specs.swap-time",
+]
+
+[[sources]]
+grade = "third-party"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
+read = "2026-12-31"
+fields = ["fit.prusa-core-one-plus-gen2-indx", "specs.purge-waste"]
+
+[[sources]]
+grade = "third-party"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/indx-4-tool-conversion-kit-for-core-one-l/"
+read = "2026-12-31"
+fields = ["fit.prusa-core-one-l-plus"]

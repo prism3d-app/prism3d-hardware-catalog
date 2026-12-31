@@ -1,0 +1,6 @@
+# Stores referenced by entry links.
+vocabulary = "stores"
+
+[terms.prusa-eshop]
+name = "Prusa Research E-shop"
+url = "https://www.prusa3d.com/"

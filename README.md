@@ -58,7 +58,7 @@ max_acceleration = { value = 20, unit = "m/s2" }
 width = { min = 50, max = 68, unit = "mm" }
 ```
 
-The units are `mm`, `um`, `degC`, `mm/s`, `mm/s2`, `m/s2`, `mm3/s`, `g`, `kg`, `N`, `W` and `V`; each
+The units are `mm`, `um`, `degC`, `mm/s`, `mm/s2`, `m/s2`, `mm3/s`, `g`, `kg`, `N`, `W`, `V` and `s`; each
 field takes those of its quantity. A term is stated the same way without a unit, such as
 `{ value = "ABS/PC" }`, and a count, such as `positions = 2`, is a bare number. `conditions` says
 briefly what a value holds under. A release holds each quantity in one unit, whatever an entry states.
@@ -164,7 +164,7 @@ fetches and checks both the same way:
 | `hardware_terms` | the vocabularies' terms |
 
 A number in `hardware_values` is in one unit for its quantity: `mm`, `degC`, `mm/s`, `mm/s2`,
-`mm3/s`, `g`, `N`, `W` or `V`. So the printers whose nozzle reaches 300 °C are:
+`mm3/s`, `g`, `N`, `W`, `V` or `s`. So the printers whose nozzle reaches 300 °C are:
 
 ```sql
 select hardware_id from hardware_values where field = 'limits.max_nozzle' and number >= 300;

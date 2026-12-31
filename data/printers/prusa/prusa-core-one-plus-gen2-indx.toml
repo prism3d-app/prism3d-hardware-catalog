@@ -1,0 +1,97 @@
+id = "prusa-core-one-plus-gen2-indx"
+brand = "prusa"
+name = "CORE One+ (Gen 2) INDX"
+released = "2026-08"
+form = "product"
+motion = "corexy"
+plate_format = "prusa-mk52"
+stock_plate = "prusa-satin-pei-sheet"
+
+[volume]
+height = { value = 270, unit = "mm" }
+
+[volume.outline]
+polygon = { value = [[0, 0], [248, 0], [248, 205], [0, 205]], unit = "mm" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+max_bed = { value = 120, unit = "degC" }
+max_chamber = { value = 55, unit = "degC" }
+
+[tools]
+positions = 8
+accepts = ["bondtech-indx"]
+
+[capabilities.enclosure]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[specs]
+filament-diameter = { value = 1.75, unit = "mm" }
+layer-height-range = { min = 0.05, max = 0.3, unit = "mm" }
+display = { value = "3.5-inch LCD Touchscreen" }
+supported-nozzle-diameters = { value = [0.25, 0.4, 0.5, 0.6, 0.8, 1], unit = "mm" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+
+[variants.4-tool]
+name = "4-Tool"
+
+[variants.4-tool.tools]
+positions = 4
+accepts = ["bondtech-indx"]
+
+[variants.4-tool.specs]
+dimensions = { value = [505, 470, 690], unit = "mm" }
+weight = { value = 24, unit = "kg" }
+
+[variants.8-tool]
+name = "8-Tool"
+
+[variants.8-tool.tools]
+positions = 8
+accepts = ["bondtech-indx"]
+
+[variants.8-tool.specs]
+dimensions = { value = [620, 470, 690], unit = "mm" }
+weight = { value = 24.5, unit = "kg" }
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
+read = "2026-12-31"
+fields = [
+  "form",
+  "motion",
+  "plate_format",
+  "stock_plate",
+  "volume",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "limits.max_chamber",
+  "tools",
+  "capabilities.enclosure",
+  "capabilities.automatic-bed-leveling",
+  "specs.filament-diameter",
+  "specs.layer-height-range",
+  "specs.display",
+  "specs.supported-nozzle-diameters",
+  "specs.included-nozzle-diameter",
+  "variants.4-tool",
+  "variants.8-tool",
+]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "prusa"
+url = "https://blog.prusa3d.com/prusa-core-one-gen-2-indx-shipping-has-started-complete-printers-open-for-orders_137623/"
+read = "2026-12-31"
+fields = ["released"]

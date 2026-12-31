@@ -1,0 +1,71 @@
+id = "e3d-prusa-nozzle-hf-obxidian-500"
+brand = "e3d"
+name = "E3D Prusa Nozzle: High Flow ObXiDian 500"
+interface = "prusa-nextruder"
+coating = "ObXiDian 500"
+abrasive_rated = true
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+material = "hardened-steel"
+flow = "high-flow"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+material = "hardened-steel"
+flow = "high-flow"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-xl-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[fit.prusa-core-one-plus-gen2-indx]
+level = "not-compatible"
+
+[fit.prusa-mini-plus]
+level = "not-compatible"
+
+[specs]
+internal-channels = { value = 4 }
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-obxidian-500-0-4-mm/"
+
+[[sources]]
+grade = "third-party"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-obxidian-500-0-4-mm/"
+read = "2026-12-31"
+fields = [
+  "interface",
+  "coating",
+  "abrasive_rated",
+  "variants",
+  "specs.internal-channels",
+  "fit.prusa-core-one-plus-gen2",
+  "fit.prusa-core-one-l-plus",
+  "fit.prusa-xl-plus",
+  "fit.prusa-mk4s",
+  "fit.prusa-core-one-plus-gen2-indx",
+  "fit.prusa-mini-plus",
+]
+
+[[sources]]
+grade = "third-party"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/e3d-prusa-nozzle-high-flow-obxidian-500-0-6-mm/"
+read = "2026-12-31"
+fields = ["variants"]

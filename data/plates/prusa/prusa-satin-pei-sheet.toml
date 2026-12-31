@@ -1,0 +1,130 @@
+id = "prusa-satin-pei-sheet"
+brand = "prusa"
+name = "Satin Powder-coated Print Sheet"
+
+[sides.a]
+surface = "satin-pei"
+label = "Satin Powder-coated"
+
+[sides.a.guidance.pla]
+suitability = "recommended"
+
+[sides.a.guidance.petg]
+suitability = "recommended"
+
+[sides.a.guidance.abs]
+suitability = "recommended"
+
+[sides.a.guidance.asa]
+suitability = "recommended"
+
+[sides.a.guidance.pc]
+suitability = "recommended"
+adhesive = "recommended"
+
+[sides.a.guidance.tpu]
+suitability = "recommended"
+adhesive = "required"
+
+[sides.b]
+surface = "satin-pei"
+label = "Satin Powder-coated"
+
+[sides.b.guidance.pla]
+suitability = "recommended"
+
+[sides.b.guidance.petg]
+suitability = "recommended"
+
+[sides.b.guidance.abs]
+suitability = "recommended"
+
+[sides.b.guidance.asa]
+suitability = "recommended"
+
+[sides.b.guidance.pc]
+suitability = "recommended"
+adhesive = "recommended"
+
+[sides.b.guidance.tpu]
+suitability = "recommended"
+adhesive = "required"
+
+[variants.mk52]
+name = "CORE One / MK4S / MK3 series"
+format = "prusa-mk52"
+
+[variants.mk52.fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[variants.mk52.fit.prusa-core-one-plus-gen2-indx]
+level = "drop-in"
+
+[variants.mk52.fit.prusa-mk4s]
+level = "drop-in"
+
+[variants.core-one-l]
+name = "CORE One L"
+format = "prusa-core-one-l"
+
+[variants.core-one-l.fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[variants.xl]
+name = "XL"
+format = "prusa-xl"
+
+[variants.xl.fit.prusa-xl-plus]
+level = "drop-in"
+
+[variants.mini]
+name = "MINI"
+format = "prusa-mini"
+
+[variants.mini.fit.prusa-mini-plus]
+level = "drop-in"
+
+[specs]
+cleaning = { value = "~90% IPA when cold; dish soap and water if needed (dry immediately); never use acetone" }
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/category/print-sheets/"
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/satin-steel-sheet_196526"
+read = "2026-12-31"
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "sides.a.guidance.pla",
+  "sides.a.guidance.petg",
+  "sides.a.guidance.abs",
+  "sides.a.guidance.asa",
+  "sides.a.guidance.pc",
+  "sides.a.guidance.tpu",
+  "sides.b",
+  "variants.mk52",
+  "variants.xl",
+  "variants.mini",
+  "specs.cleaning",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-l-2/"
+read = "2026-12-31"
+fields = ["variants.core-one-l"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-gen-2-indx-8-tool/"
+read = "2026-12-31"
+fields = ["variants.mk52.fit.prusa-core-one-plus-gen2-indx"]

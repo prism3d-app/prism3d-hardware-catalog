@@ -30,3 +30,25 @@ depth = { value = 180, unit = "mm" }
 name = "Flashforge Creator 5"
 width = { value = 256, unit = "mm" }
 depth = { value = 256, unit = "mm" }
+
+[terms.prusa-mk52]
+name = "Prusa MK52 / CORE One"
+attachment = "magnetic"
+description = "Removable double-sided spring steel sheet format shared by Prusa CORE One/+, MK4/S, MK3.9/S, MK3.5/S, MK3/S/+ and MK2.5/S."
+
+[terms.prusa-core-one-l]
+name = "Prusa CORE One L"
+width = { value = 305, unit = "mm" }
+depth = { value = 310, unit = "mm" }
+attachment = "magnetic"
+description = "Removable double-sided spring steel sheet format for Prusa CORE One L and CORE One L+."
+
+[terms.prusa-xl]
+name = "Prusa XL"
+attachment = "magnetic"
+description = "Removable double-sided spring steel sheet format for Original Prusa XL and Prusa XL+ (360 x 360 mm build area)."
+
+[terms.prusa-mini]
+name = "Prusa MINI"
+attachment = "magnetic"
+description = "Removable double-sided spring steel sheet format for Original Prusa MINI and MINI+ (180 x 180 mm build area)."

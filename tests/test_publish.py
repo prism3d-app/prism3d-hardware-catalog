@@ -232,7 +232,9 @@ def test_the_repository_publishes(tmp_path: Path) -> None:
     described = publish(ROOT, out, VERSION, REVISION)
 
     assert rows(out, "select count(*) from hardware") == [(sum(described["kinds"].values()),)]
-    assert rows(out, "select distinct grade from hardware_value_sources") == [("official",)]
+    graded = {grade for (grade,) in rows(out, "select distinct grade from hardware_value_sources")}
+    assert "official" in graded
+    assert graded <= {"official", "third-party", "user-reported"}
 
 
 def test_a_catalog_with_a_problem_is_not_published(catalog: Path, tmp_path: Path) -> None:

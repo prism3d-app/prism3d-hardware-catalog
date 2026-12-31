@@ -23,3 +23,18 @@ finish = "satin"
 name = "Smooth coating"
 finish = "smooth"
 description = "A smooth coating whose maker does not say what it is made of."
+
+[terms.pa-nylon]
+name = "PA Nylon powder-coated"
+finish = "satin"
+description = "Special matte powder-coated surface formulated for polyamides (Nylon)."
+
+[terms.pp-powder-coated]
+name = "PP powder-coated"
+finish = "satin"
+description = "Special lightly textured powder-coated surface formulated for polypropylene."
+
+[terms.hightemp-powder-coated]
+name = "HighTemp powder-coated"
+finish = "textured"
+description = "Rough powder-coated surface designed for high-temperature engineering polymers (PPS, PEKK, PEI, PEEK, PPSU)."

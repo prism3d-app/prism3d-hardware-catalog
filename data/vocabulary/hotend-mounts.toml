@@ -1,0 +1,6 @@
+# How a hotend attaches to a toolhead.
+vocabulary = "hotend-mounts"
+
+[terms.prusa-nextruder]
+name = "Prusa Nextruder"
+description = "Thumbscrew quick-swap hotend mount in the Prusa Nextruder."

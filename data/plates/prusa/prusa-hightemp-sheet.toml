@@ -1,0 +1,84 @@
+id = "prusa-hightemp-sheet"
+brand = "prusa"
+name = "HighTemp Powder-coated Print Sheet"
+
+[sides.a]
+surface = "hightemp-powder-coated"
+label = "HighTemp Powder-coated"
+
+[sides.a.guidance.pps-cf]
+suitability = "recommended"
+
+[sides.a.guidance.pps-gf]
+suitability = "recommended"
+
+[sides.a.guidance.pekk-cf]
+suitability = "recommended"
+
+[sides.a.guidance.pla]
+suitability = "not-recommended"
+
+[sides.a.guidance.petg]
+suitability = "not-recommended"
+
+[sides.b]
+surface = "hightemp-powder-coated"
+label = "HighTemp Powder-coated"
+
+[sides.b.guidance.pps-cf]
+suitability = "recommended"
+
+[sides.b.guidance.pps-gf]
+suitability = "recommended"
+
+[sides.b.guidance.pekk-cf]
+suitability = "recommended"
+
+[sides.b.guidance.pla]
+suitability = "not-recommended"
+
+[sides.b.guidance.petg]
+suitability = "not-recommended"
+
+[variants.mk52]
+name = "CORE One (254 x 241 mm)"
+format = "prusa-mk52"
+
+[variants.mk52.fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+condition = "Intended for CORE One series equipped with HT Hotend."
+
+[variants.core-one-l]
+name = "CORE One L (305 x 310 mm)"
+format = "prusa-core-one-l"
+
+[variants.core-one-l.fit.prusa-core-one-l-plus]
+level = "drop-in"
+condition = "Intended for CORE One L series equipped with HT Hotend."
+
+[specs]
+cleaning = { value = "Dish soap and water only; NEVER use IPA, acetone, or alcohol-based solvents" }
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/hightemp-print-sheet/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/hightemp-print-sheet/"
+read = "2026-12-31"
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "sides.a.guidance.pps-cf",
+  "sides.a.guidance.pps-gf",
+  "sides.a.guidance.pekk-cf",
+  "sides.a.guidance.pla",
+  "sides.a.guidance.petg",
+  "sides.b",
+  "variants.mk52",
+  "variants.core-one-l",
+  "specs.cleaning",
+]

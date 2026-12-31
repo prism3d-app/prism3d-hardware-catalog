@@ -558,7 +558,8 @@
         "mass",
         "force",
         "power",
-        "voltage"
+        "voltage",
+        "time"
       ]
     },
     "unit": {
@@ -575,7 +576,8 @@
         "kg",
         "N",
         "W",
-        "V"
+        "V",
+        "s"
       ]
     },
     "length": {

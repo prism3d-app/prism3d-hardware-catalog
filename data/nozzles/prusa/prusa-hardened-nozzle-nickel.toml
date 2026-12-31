@@ -1,0 +1,34 @@
+id = "prusa-hardened-nozzle-nickel"
+brand = "prusa"
+name = "Prusa Hardened Nozzle (Nickel Plated)"
+interface = "prusa-nextruder"
+coating = "Nickel plating"
+abrasive_rated = true
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+material = "hardened-steel"
+flow = "standard"
+filament_diameter = { value = 1.75, unit = "mm" }
+
+[fit.prusa-core-one-l-plus]
+level = "drop-in"
+
+[fit.prusa-mk4s]
+level = "drop-in"
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "prusa"
+url = "https://help.prusa3d.com/article/prusa-nozzle-types-for-nextruder-printers_928993"
+read = "2026-12-31"
+fields = ["interface", "coating", "abrasive_rated", "fit.prusa-mk4s"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/prusa-core-one-l-2/"
+read = "2026-12-31"
+fields = ["variants", "fit.prusa-core-one-l-plus"]

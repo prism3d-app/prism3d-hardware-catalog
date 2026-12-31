@@ -1,0 +1,64 @@
+id = "prusa-pp-sheet"
+brand = "prusa"
+name = "PP Powder-coated Print Sheet"
+
+[sides.a]
+surface = "pp-powder-coated"
+label = "PP Powder-coated"
+
+[sides.a.guidance.pp]
+suitability = "recommended"
+adhesive = "none"
+
+[sides.b]
+surface = "pp-powder-coated"
+label = "PP Powder-coated"
+
+[sides.b.guidance.pp]
+suitability = "recommended"
+adhesive = "none"
+
+[variants.mk52]
+name = "CORE One / MK52 (Discontinued)"
+format = "prusa-mk52"
+discontinued = true
+
+[variants.mk52.fit.prusa-core-one-plus-gen2]
+level = "drop-in"
+
+[variants.xl]
+name = "XL"
+format = "prusa-xl"
+
+[variants.xl.fit.prusa-xl-plus]
+level = "drop-in"
+
+[specs]
+cleaning = { value = "Can be cleaned with IPA; NEVER clean with acetone" }
+
+[[links]]
+store = "prusa-eshop"
+url = "https://www.prusa3d.com/product/xl-pp-powder-coated-print-sheet/"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/core-one-pp-powder-coated-print-sheet-discontinued/"
+read = "2026-12-31"
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "sides.a.guidance.pp",
+  "sides.b",
+  "variants.mk52",
+  "specs.cleaning",
+]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "prusa"
+url = "https://www.prusa3d.com/product/xl-pp-powder-coated-print-sheet/"
+read = "2026-12-31"
+fields = ["variants.xl"]
