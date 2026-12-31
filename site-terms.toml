@@ -291,3 +291,11 @@ reviewed = "2026-12-30"
 verdict = 'unconsidered'
 clause = 'Prohibited uses: "(i) to spam, phish, pharm, pretext, spider, crawl, or scrape"'
 note = "Wham Bam's store on Shopify's shared host, as its support pages link its specification sheets."
+
+[[site]]
+host = 'github.com'
+path = '/VoronDesign/'
+terms = 'https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies'
+reviewed = "2026-12-31"
+verdict = 'allowed'
+note = "GitHub's Acceptable Use Policies restrict what scraped information is used for, such as spam and selling personal information; facts about a repository are neither. The design repositories are GPL-3.0: record facts with a link, and copy no text or drawings."

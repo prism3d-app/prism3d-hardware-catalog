@@ -1,0 +1,63 @@
+id = "voron-trident"
+brand = "voron"
+name = "Voron Trident"
+form = "design"
+license = "GPL-3.0-only"
+motion = "corexy"
+
+[capabilities.enclosure]
+availability = "stock"
+
+[variants.250]
+name = "Voron Trident 250"
+plate_format = "voron-250"
+
+[variants.250.volume]
+height = { value = 250, unit = "mm" }
+
+[variants.250.volume.outline]
+polygon = { value = [[0, 0], [250, 0], [250, 250], [0, 250]], unit = "mm" }
+
+[variants.300]
+name = "Voron Trident 300"
+plate_format = "voron-300"
+
+[variants.300.volume]
+height = { value = 250, unit = "mm" }
+
+[variants.300.volume.outline]
+polygon = { value = [[0, 0], [300, 0], [300, 300], [0, 300]], unit = "mm" }
+
+[variants.350]
+name = "Voron Trident 350"
+plate_format = "voron-350"
+
+[variants.350.volume]
+height = { value = 250, unit = "mm" }
+
+[variants.350.volume.outline]
+polygon = { value = [[0, 0], [350, 0], [350, 350], [0, 350]], unit = "mm" }
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "voron"
+url = "https://docs.vorondesign.com/hardware.html"
+read = "2026-12-31"
+fields = [
+  "motion",
+  "capabilities.enclosure",
+  "variants",
+]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "voron"
+url = "https://github.com/VoronDesign/Voron-Trident"
+read = "2026-12-31"
+fields = [
+  "form",
+  "license",
+  "variants",
+]
