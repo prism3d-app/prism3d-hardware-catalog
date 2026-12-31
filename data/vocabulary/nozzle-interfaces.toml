@@ -16,3 +16,23 @@ length = { value = 12.5, unit = "mm" }
 name = "Bondtech INDX"
 integrates = ["heatbreak"]
 description = "Passive induction-heated quick-change tool nozzle for Bondtech INDX."
+
+[terms.snapmaker-u1]
+name = "Snapmaker U1 hot end"
+integrates = ["heatbreak", "heatsink", "heater", "sensor"]
+description = "Integrated U1 hot end: heatsink, heat break, heater block, ceramic heater and nozzle in one unit, replaced as a whole."
+
+[terms.snapmaker-dual-extrusion]
+name = "Snapmaker Dual Extrusion Module hot end"
+integrates = ["heatbreak", "heatsink", "heater"]
+description = "Quick-swap hot end of the Snapmaker Artisan and Snapmaker 2.0 Dual Extrusion 3D Printing Modules."
+
+[terms.snapmaker-j1]
+name = "Snapmaker J1/J1s hot end"
+integrates = ["heatbreak", "heatsink", "heater"]
+description = "Hot end of the Snapmaker J1/J1s independent dual extruders."
+
+[terms.snapmaker-2-single-extrusion]
+name = "Snapmaker 2.0 3D Printing Module hot end"
+integrates = ["heatbreak", "heatsink", "heater"]
+description = "Quick-release hot end of the Snapmaker 2.0 single-extrusion 3D Printing Module."

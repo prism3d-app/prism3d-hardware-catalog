@@ -1,0 +1,54 @@
+id = "snapmaker-2-dual-extrusion-module"
+brand = "snapmaker"
+name = "Snapmaker 2.0 Dual Extrusion 3D Printing Module"
+hotend_mount = "snapmaker-dual-extrusion"
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+max_flow = { value = 20, unit = "mm3/s" }
+
+[fit.snapmaker-2]
+level = "drop-in"
+
+[fit.snapmaker-artisan]
+level = "drop-in"
+condition = "Installed on Artisan, the Y work area is reduced by 30 mm."
+
+[specs]
+dimensions = { value = [108, 70, 133], unit = "mm" }
+weight = { value = 1, unit = "kg" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+nozzle-material = { value = "Brass" }
+gear-ratio = { value = "7.5:1" }
+recommended-printing-speed = { value = 100, unit = "mm/s", conditions = "Maximum recommended printing speed" }
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
+read = "2026-12-31"
+fields = [
+  "fit.snapmaker-2",
+  "limits.max_nozzle",
+  "limits.max_flow",
+  "hotend_mount",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.included-nozzle-diameter",
+  "specs.nozzle-material",
+  "specs.gear-ratio",
+  "specs.recommended-printing-speed",
+]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/FAQ/AT_A_F_Series"
+read = "2026-12-31"
+fields = ["fit.snapmaker-artisan"]

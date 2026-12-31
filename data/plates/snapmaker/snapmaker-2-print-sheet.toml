@@ -1,0 +1,71 @@
+id = "snapmaker-2-print-sheet"
+brand = "snapmaker"
+name = "Print Sheet with Double Sided Printing Stickers for Snapmaker 2.0"
+
+[sides.a]
+surface = "smooth-coated"
+label = "Double-sided printing sticker"
+
+[sides.b]
+surface = "smooth-coated"
+label = "Double-sided printing sticker"
+
+[variants.a150]
+name = "A150"
+format = "snapmaker-2-a150"
+thickness = { value = 1.5, unit = "mm" }
+
+[variants.a150.specs]
+weight = { value = 0.29, unit = "kg" }
+
+[variants.a150.fit.snapmaker-2]
+level = "drop-in"
+condition = "A150"
+
+[variants.a250]
+name = "A250T/F250/A250"
+format = "snapmaker-2-a250"
+thickness = { value = 1.5, unit = "mm" }
+
+[variants.a250.specs]
+weight = { value = 0.53, unit = "kg" }
+
+[variants.a350]
+name = "A350T/F350/A350"
+format = "snapmaker-2-a350"
+thickness = { value = 1.5, unit = "mm" }
+
+[variants.a350.specs]
+weight = { value = 0.93, unit = "kg" }
+
+[variants.a350.fit.snapmaker-2]
+level = "drop-in"
+variants = ["a350t", "f350"]
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/print-sheet-with-double-sided-printing-stickers-for-snapmaker-2-0"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/print-sheet-with-double-sided-printing-stickers-for-snapmaker-2-0"
+read = "2026-12-31"
+fields = [
+  "sides.a.surface",
+  "sides.b.surface",
+  "sides.a.label",
+  "sides.b.label",
+  "variants.a150",
+  "variants.a250",
+  "variants.a350",
+  "variants.a150.thickness",
+  "variants.a250.thickness",
+  "variants.a350.thickness",
+  "variants.a150.specs.weight",
+  "variants.a250.specs.weight",
+  "variants.a350.specs.weight",
+  "variants.a150.fit.snapmaker-2",
+  "variants.a350.fit.snapmaker-2",
+]

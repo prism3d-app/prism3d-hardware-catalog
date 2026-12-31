@@ -1,0 +1,53 @@
+id = "snapmaker-dual-extrusion-hot-end"
+brand = "snapmaker"
+name = "Hot End for Dual Extrusion Module"
+mount = "snapmaker-dual-extrusion"
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[fit.snapmaker-artisan]
+level = "drop-in"
+
+[fit.snapmaker-2]
+level = "drop-in"
+
+[[nozzles]]
+diameter = { value = 0.2, unit = "mm" }
+material = "brass"
+
+[[nozzles]]
+diameter = { value = 0.4, unit = "mm" }
+material = "brass"
+
+[[nozzles]]
+diameter = { value = 0.6, unit = "mm" }
+material = "brass"
+
+[[nozzles]]
+diameter = { value = 0.8, unit = "mm" }
+material = "brass"
+
+[[nozzles]]
+diameter = { value = 0.4, unit = "mm" }
+material = "hardened-steel"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/hot-end"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/hot-end"
+read = "2026-12-31"
+fields = ["nozzles", "fit.snapmaker-artisan", "fit.snapmaker-2", "mount"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
+read = "2026-12-31"
+fields = ["limits.max_nozzle", "nozzles"]

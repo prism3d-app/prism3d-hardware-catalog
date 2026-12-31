@@ -1,0 +1,104 @@
+id = "snapmaker-artisan"
+brand = "snapmaker"
+name = "Snapmaker Artisan"
+form = "product"
+plate_format = "snapmaker-artisan"
+stock_plate = "snapmaker-artisan-dual-textured-pei-sheet"
+
+[volume]
+height = { value = 400, unit = "mm" }
+
+[volume.outline]
+polygon = { value = [[0, 0], [350, 0], [350, 400], [0, 400]], unit = "mm" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+max_bed = { value = 110, unit = "degC" }
+
+[tools]
+positions = 2
+accepts = ["snapmaker-artisan-dual-extrusion-module"]
+hotend_mount = "snapmaker-dual-extrusion"
+
+[tools.stock.1]
+toolhead = "snapmaker-artisan-dual-extrusion-module"
+hotend = "snapmaker-dual-extrusion-hot-end"
+nozzle = "snapmaker-dual-extrusion-hot-end-nozzle"
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, material = "brass" }
+
+[tools.stock.2]
+toolhead = "snapmaker-artisan-dual-extrusion-module"
+hotend = "snapmaker-dual-extrusion-hot-end"
+nozzle = "snapmaker-dual-extrusion-hot-end-nozzle"
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, material = "brass" }
+
+[capabilities.enclosure]
+availability = "stock"
+
+[capabilities.door-sensor]
+availability = "stock"
+
+[specs]
+dimensions = { value = [580, 620, 634], unit = "mm", conditions = "Machine without enclosure" }
+display = { value = "7 inches" }
+connectivity = { value = "Wi-Fi, USB cable, USB flash drive" }
+supported-nozzle-diameters = { value = [0.2, 0.4, 0.6, 0.8], unit = "mm" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+nozzle-material = { value = "Brass" }
+included-build-plate = { value = "Dual Textured PEI Sheet" }
+dual-nozzle-print-width = { value = 350, unit = "mm" }
+single-nozzle-print-width = { value = 400, unit = "mm", conditions = "Right nozzle; left nozzle only 375 mm" }
+recommended-printing-speed = { value = 180, unit = "mm/s", conditions = "Maximum recommended printing speed" }
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/snapmaker-artisan-3-in-1-3d-printer"
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-artisan/specs"
+read = "2026-12-31"
+fields = [
+  "form",
+  "volume",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "specs.dimensions",
+  "specs.display",
+  "specs.connectivity",
+  "specs.supported-nozzle-diameters",
+  "specs.included-nozzle-diameter",
+  "specs.nozzle-material",
+  "specs.included-build-plate",
+  "stock_plate",
+  "plate_format",
+  "specs.dual-nozzle-print-width",
+  "specs.single-nozzle-print-width",
+  "specs.recommended-printing-speed",
+]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-artisan/in-the-box"
+read = "2026-12-31"
+fields = ["tools", "tools.stock"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/snapmaker-artisan-3-in-1-3d-printer"
+read = "2026-12-31"
+fields = ["capabilities.enclosure", "capabilities.door-sensor"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/snapmaker-dual-extrusion-3d-printing-module"
+read = "2026-12-31"
+fields = ["tools.hotend_mount"]

@@ -1,0 +1,42 @@
+id = "snapmaker-2-3d-printing-module"
+brand = "snapmaker"
+name = "Snapmaker 2.0 3D Printing Module"
+hotend_mount = "snapmaker-2-single-extrusion"
+
+[limits]
+max_nozzle = { value = 275, unit = "degC" }
+
+[fit.snapmaker-2]
+level = "drop-in"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[specs]
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+layer-height-range = { min = 0.05, max = 0.3, unit = "mm" }
+weight = { value = 0.8, unit = "kg", conditions = "Package weight" }
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/3d-printing-module-for-snapmaker-2-0"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/3d-printing-module-for-snapmaker-2-0"
+read = "2026-12-31"
+fields = [
+  "fit.snapmaker-2",
+  "limits.max_nozzle",
+  "capabilities.filament-runout-sensor",
+  "capabilities.automatic-bed-leveling",
+  "specs.included-nozzle-diameter",
+  "specs.layer-height-range",
+  "specs.weight",
+  "hotend_mount",
+]

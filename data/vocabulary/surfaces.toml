@@ -38,3 +38,18 @@ description = "Special lightly textured powder-coated surface formulated for pol
 name = "HighTemp powder-coated"
 finish = "textured"
 description = "Rough powder-coated surface designed for high-temperature engineering polymers (PPS, PEKK, PEI, PEEK, PPSU)."
+
+[terms.carbon-fiber-textured]
+name = "Carbon-fiber textured"
+finish = "textured"
+description = "A surface textured to leave a carbon-fiber pattern on the print's bottom."
+
+[terms.pei-coated-glass]
+name = "PEI-coated glass"
+chemistry = "PEI"
+description = "A glass plate with a PEI coating."
+
+[terms.glass]
+name = "Glass"
+finish = "smooth"
+description = "Bare glass."

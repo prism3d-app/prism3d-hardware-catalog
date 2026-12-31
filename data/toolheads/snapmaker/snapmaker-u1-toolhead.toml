@@ -1,0 +1,22 @@
+id = "snapmaker-u1-toolhead"
+brand = "snapmaker"
+name = "Snapmaker U1 Toolhead"
+hotend_mount = "snapmaker-u1"
+
+[fit.snapmaker-u1]
+level = "drop-in"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/toolhead-1-left-slot-for-snapmaker-u1"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/toolhead-1-left-slot-for-snapmaker-u1"
+read = "2026-12-31"
+fields = ["hotend_mount", "fit.snapmaker-u1", "capabilities.filament-runout-sensor"]

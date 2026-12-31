@@ -1,0 +1,50 @@
+id = "snapmaker-u1-hardened-steel-hot-end-nozzle"
+brand = "snapmaker"
+name = "Hot End for Snapmaker U1 (Hardened Steel)"
+interface = "snapmaker-u1"
+abrasive_rated = true
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[fit.snapmaker-u1]
+level = "drop-in"
+
+[specs]
+weight = { value = 0.028, unit = "kg" }
+
+[[variants]]
+diameter = { value = 0.2, unit = "mm" }
+material = "hardened-steel"
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+material = "hardened-steel"
+
+[[variants]]
+diameter = { value = 0.6, unit = "mm" }
+material = "hardened-steel"
+
+[[variants]]
+diameter = { value = 0.8, unit = "mm" }
+material = "hardened-steel"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-u1"
+read = "2026-12-31"
+fields = ["variants", "interface", "fit.snapmaker-u1", "specs.weight"]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/snapmaker_u1/hot_end_guide"
+read = "2026-12-31"
+fields = ["abrasive_rated", "limits.max_nozzle"]

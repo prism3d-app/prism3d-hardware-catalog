@@ -1,0 +1,40 @@
+id = "snapmaker-artisan-dual-textured-pei-sheet"
+brand = "snapmaker"
+name = "Dual Textured PEI Sheet for Snapmaker Artisan"
+format = "snapmaker-artisan"
+thickness = { value = 0.5, unit = "mm" }
+
+[limits]
+max_bed = { value = 110, unit = "degC" }
+
+[sides.a]
+surface = "textured-pei"
+label = "Textured PEI Sheet"
+
+[sides.b]
+surface = "textured-pei"
+label = "Textured PEI Sheet"
+
+[fit.snapmaker-artisan]
+level = "drop-in"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/textured-and-smooth-pei-steel-plate-for-snapmaker-artisan"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/textured-and-smooth-pei-steel-plate-for-snapmaker-artisan"
+read = "2026-12-31"
+fields = [
+  "sides.a.surface",
+  "sides.b.surface",
+  "sides.a.label",
+  "sides.b.label",
+  "thickness",
+  "limits.max_bed",
+  "fit.snapmaker-artisan",
+  "format",
+]

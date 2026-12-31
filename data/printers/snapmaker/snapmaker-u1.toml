@@ -1,0 +1,155 @@
+id = "snapmaker-u1"
+brand = "snapmaker"
+name = "Snapmaker U1"
+form = "product"
+motion = "corexy"
+plate_format = "snapmaker-u1"
+stock_plate = "snapmaker-u1-textured-pei-plate"
+
+[volume]
+height = { value = 270, unit = "mm" }
+
+[volume.outline]
+polygon = { value = [[0, 0], [270, 0], [270, 270], [0, 270]], unit = "mm" }
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+max_bed = { value = 100, unit = "degC" }
+max_speed = { value = 500, unit = "mm/s" }
+max_acceleration = { value = 20000, unit = "mm/s2" }
+max_flow = { value = 32, unit = "mm3/s" }
+
+[tools]
+positions = 4
+accepts = ["snapmaker-u1-toolhead"]
+hotend_mount = "snapmaker-u1"
+
+[tools.stock.1]
+toolhead = "snapmaker-u1-toolhead"
+hotend = "snapmaker-u1-stainless-steel-hot-end"
+nozzle = "snapmaker-u1-stainless-steel-hot-end-nozzle"
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, material = "stainless-steel", filament_diameter = { value = 1.75, unit = "mm" } }
+
+[tools.stock.2]
+toolhead = "snapmaker-u1-toolhead"
+hotend = "snapmaker-u1-stainless-steel-hot-end"
+nozzle = "snapmaker-u1-stainless-steel-hot-end-nozzle"
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, material = "stainless-steel", filament_diameter = { value = 1.75, unit = "mm" } }
+
+[tools.stock.3]
+toolhead = "snapmaker-u1-toolhead"
+hotend = "snapmaker-u1-stainless-steel-hot-end"
+nozzle = "snapmaker-u1-stainless-steel-hot-end-nozzle"
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, material = "stainless-steel", filament_diameter = { value = 1.75, unit = "mm" } }
+
+[tools.stock.4]
+toolhead = "snapmaker-u1-toolhead"
+hotend = "snapmaker-u1-stainless-steel-hot-end"
+nozzle = "snapmaker-u1-stainless-steel-hot-end-nozzle"
+nozzle_variant = { diameter = { value = 0.4, unit = "mm" }, material = "stainless-steel", filament_diameter = { value = 1.75, unit = "mm" } }
+
+[capabilities.enclosure]
+availability = "optional"
+part = "Top Cover for Snapmaker U1"
+
+[capabilities.air-filter]
+availability = "optional"
+part = "Top Cover for Snapmaker U1"
+
+[capabilities.part-cooling-fan]
+availability = "stock"
+
+[capabilities.auxiliary-fan]
+availability = "stock"
+
+[capabilities.camera]
+availability = "stock"
+
+[capabilities.filament-runout-sensor]
+availability = "stock"
+
+[capabilities.automatic-bed-leveling]
+availability = "stock"
+
+[capabilities.power-loss-recovery]
+availability = "stock"
+
+[specs]
+filament-diameter = { value = 1.75, unit = "mm" }
+dimensions = { value = [584, 499, 730], unit = "mm" }
+weight = { value = 18.2, unit = "kg" }
+max-power = { value = 1150, unit = "W", conditions = "1150 W (220-240 V~), 400 W (100-120V~)" }
+display = { value = "3.5-inch 320 × 480 Touchscreen" }
+connectivity = { value = "Wi-Fi (IEEE802.11b/g/n Standards, 2.4GHz), USB Flash Drive" }
+included-nozzle-diameter = { value = 0.4, unit = "mm" }
+nozzle-material = { value = "Stainless Steel" }
+included-build-plate = { value = "Textured PEI Steel Sheet" }
+swap-time = { value = 5, unit = "s", conditions = "Toolhead swap" }
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/snapmaker-u1-3d-printer"
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-u1/specs"
+read = "2026-12-31"
+fields = [
+  "form",
+  "volume",
+  "limits.max_nozzle",
+  "limits.max_bed",
+  "limits.max_speed",
+  "limits.max_acceleration",
+  "limits.max_flow",
+  "tools",
+  "capabilities.part-cooling-fan",
+  "capabilities.auxiliary-fan",
+  "capabilities.camera",
+  "capabilities.filament-runout-sensor",
+  "capabilities.automatic-bed-leveling",
+  "capabilities.power-loss-recovery",
+  "specs.filament-diameter",
+  "specs.dimensions",
+  "specs.weight",
+  "specs.max-power",
+  "specs.display",
+  "specs.connectivity",
+  "specs.included-nozzle-diameter",
+  "specs.nozzle-material",
+  "plate_format",
+]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-u1"
+read = "2026-12-31"
+fields = ["motion", "capabilities.enclosure", "specs.swap-time"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/top-cover-for-snapmaker-u1"
+read = "2026-12-31"
+fields = ["capabilities.air-filter"]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "snapmaker"
+url = "https://www.snapmaker.com/snapmaker-u1/in-the-box"
+read = "2026-12-31"
+fields = ["stock_plate", "specs.included-build-plate"]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/snapmaker_u1/hot_end_guide"
+read = "2026-12-31"
+fields = ["tools.stock"]

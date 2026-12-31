@@ -1,0 +1,49 @@
+id = "snapmaker-u1-smooth-pei-plate"
+brand = "snapmaker"
+name = "PEI Steel Plate (Smooth, for Snapmaker U1)"
+format = "snapmaker-u1"
+thickness = { value = 1, unit = "mm" }
+
+[limits]
+max_bed = { value = 105, unit = "degC" }
+
+[sides.a]
+surface = "smooth-pei"
+label = "Smooth PEI Steel Plate"
+
+[sides.a.guidance.pla]
+adhesive = "none"
+
+[fit.snapmaker-u1]
+level = "drop-in"
+
+[specs]
+weight = { value = 0.32, unit = "kg" }
+cleaning = { value = "Avoid acetone or acetone-based cleaners" }
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/pei-steel-plate-smooth-for-snapmaker-u1"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/pei-steel-plate-smooth-for-snapmaker-u1"
+read = "2026-12-31"
+fields = [
+  "sides.a.surface",
+  "sides.a.label",
+  "thickness",
+  "fit.snapmaker-u1",
+  "specs.weight",
+  "format",
+]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/snapmaker_u1/plates"
+read = "2026-12-31"
+fields = ["sides.a.guidance.pla", "limits.max_bed", "specs.cleaning"]

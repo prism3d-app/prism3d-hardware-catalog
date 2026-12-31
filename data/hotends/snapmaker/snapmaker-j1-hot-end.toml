@@ -1,0 +1,58 @@
+id = "snapmaker-j1-hot-end"
+brand = "snapmaker"
+name = "Hot Ends for Snapmaker J1/J1s"
+mount = "snapmaker-j1"
+
+[limits]
+max_nozzle = { value = 300, unit = "degC" }
+
+[fit.snapmaker-j1]
+level = "drop-in"
+
+[[nozzles]]
+diameter = { value = 0.2, unit = "mm" }
+material = "brass"
+
+[[nozzles]]
+diameter = { value = 0.4, unit = "mm" }
+material = "brass"
+
+[[nozzles]]
+diameter = { value = 0.6, unit = "mm" }
+material = "brass"
+
+[[nozzles]]
+diameter = { value = 0.8, unit = "mm" }
+material = "brass"
+
+[[nozzles]]
+diameter = { value = 0.4, unit = "mm" }
+material = "hardened-steel"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-j1-3d-printing-module"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/hot-end-for-snapmaker-j1-3d-printing-module"
+read = "2026-12-31"
+fields = ["fit.snapmaker-j1", "nozzles"]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/snapmaker_j1/manual/replace_hot_end"
+read = "2026-12-31"
+fields = ["nozzles", "mount"]
+
+[[sources]]
+grade = "official"
+kind = "wiki"
+publisher = "snapmaker"
+url = "https://wiki.snapmaker.com/en/FAQ/J1"
+read = "2026-12-31"
+fields = ["limits.max_nozzle", "nozzles"]

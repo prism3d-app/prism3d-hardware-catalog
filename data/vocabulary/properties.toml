@@ -131,3 +131,11 @@ quantity = "mass"
 
 [terms.internal-channels]
 name = "Internal melt-zone channels"
+
+[terms.recommended-printing-speed]
+name = "Maximum recommended printing speed"
+quantity = "speed"
+
+[terms.max-acceleration]
+name = "Maximum acceleration"
+quantity = "acceleration"

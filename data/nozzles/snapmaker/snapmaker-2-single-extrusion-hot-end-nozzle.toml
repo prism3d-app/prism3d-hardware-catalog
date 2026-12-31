@@ -1,0 +1,34 @@
+id = "snapmaker-2-single-extrusion-hot-end-nozzle"
+brand = "snapmaker"
+name = "Extruder Hot End Kit for Snapmaker 2.0"
+interface = "snapmaker-2-single-extrusion"
+
+[limits]
+max_nozzle = { value = 275, unit = "degC" }
+
+[fit.snapmaker-2]
+level = "drop-in"
+
+[[variants]]
+diameter = { value = 0.4, unit = "mm" }
+material = "brass"
+
+[[links]]
+store = "snapmaker-store"
+url = "https://shop.snapmaker.com/products/extruder-hot-end-kit-for-snapmaker-2-0"
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/extruder-hot-end-kit-for-snapmaker-2-0"
+read = "2026-12-31"
+fields = ["variants", "fit.snapmaker-2"]
+
+[[sources]]
+grade = "official"
+kind = "store"
+publisher = "snapmaker"
+url = "https://shop.snapmaker.com/products/3d-printing-module-for-snapmaker-2-0"
+read = "2026-12-31"
+fields = ["limits.max_nozzle", "interface"]
