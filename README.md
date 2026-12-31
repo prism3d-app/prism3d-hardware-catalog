@@ -186,6 +186,25 @@ Pin a version and its digest; do not follow `latest`. To see a release without p
 uv run hardware-publish /tmp/hardware-catalog 2026.12.1 "$(git rev-parse HEAD)"
 ```
 
+## Reviewing contributions
+
+The [review workflow](.github/workflows/review.yml) looks, in the document it cites, for each value a
+pull request adds or changes. It finds the field by its label, reads the number and unit beside it,
+converts, and comments with what it found: a match, a different figure, or nothing. A match is a
+number under a fitting label, not proof.
+
+Its check fails while anything is left unverified: a value that differs or was not found, one of a
+kind it does not read (such as a capability or what a part fits), a document that is an image, on a
+`refused` site or otherwise not read, a `user-reported` value, and an `official` source on a host new
+for its publisher. A maintainer checks those against their sources and adds the label
+`sources-verified`, which counts for that commit only and is removed at the next push. A description
+that does not say how the values were gathered fails it whatever the label.
+
+It fetches only from sites whose entry in [site-terms.toml](site-terms.toml) does not refuse it, and
+their robots.txt. It reads the pull request's entries as data, with the base branch's code. It
+approves, merges and pushes nothing. `uv run python -m scripts.review` runs the same checks on your
+branch; `--offline` fetches nothing.
+
 ## What it does not hold
 
 - **Slicer presets.** Those stay with each engine. An entry's `aliases` only carry the names that locate them.

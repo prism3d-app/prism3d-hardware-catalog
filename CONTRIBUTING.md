@@ -18,6 +18,8 @@ names a printer or part and links the maker's own documentation for it.
   by a script or tool, nor is a path a site's robots.txt disallows. You may type facts from a
   `refused` site in by hand: the value and the address, with no wording or images. Our position is
   that bare facts, measurements and dimensions are not protected; it is not the maker's permission.
+- A [review](README.md#reviewing-contributions) looks for each value you add in its document.
+  Run `uv run python -m scripts.review` to see it first.
 - Say in the pull request how you gathered each value. The
   [template](.github/PULL_REQUEST_TEMPLATE.md) asks.
 - A change to the published schema, artifact identity or provenance contract follows the
