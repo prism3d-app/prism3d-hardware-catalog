@@ -82,7 +82,9 @@ nothing; the table is in the run's summary. It does not yet look for the quoted 
 The collector is started, and runs dry: each day [collect.yml](.github/workflows/collect.yml) reads
 the Bambu Lab specification sheets the catalog cites with a
 [written reader](src/hardware_catalog/bambu_sheet.py), and says in the run's summary where it and the
-entries differ. It finds no new documents and proposes no change yet.
+entries differ. It then looks at the product pages
+[targets](targets) lists, and reports each sheet they link that no entry cites, with what the reader
+gets from it. It proposes no change yet.
 
 ## Releases
 
