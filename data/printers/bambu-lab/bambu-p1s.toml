@@ -53,6 +53,10 @@ availability = "stock"
 [capabilities.power-loss-recovery]
 availability = "stock"
 
+[specs.dimensions]
+value = "389*389*458"
+unit = "mm"
+
 [[sources]]
 grade = "quoted"
 kind = "sheet"
@@ -62,6 +66,7 @@ sha256 = "95b14783bd5bb4cdbd12899ad7ba483360c3fe1cbf5043154b72e7d5c82ea6c1"
 read = "2026-12-31"
 
 [sources.quotes]
+"specs.dimensions" = "Dimensions (WxDxH) 389*389*458 mm³"
 "specs.extruder-gear-material" = "Extruder Gears Steel"
 "limits.max_nozzle_c" = "Max Hot End Temperature 300"
 "specs.included-nozzle-diameter" = "Nozzle Diameter (Included) 0.4 mm"

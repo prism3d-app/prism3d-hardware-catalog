@@ -11,8 +11,10 @@ import io
 import re
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
+from typing import Any
 
 import pdfplumber
+from pdfplumber.page import Page
 
 type Row = tuple[str, str]
 type Value = float | str | tuple[float, ...]
@@ -31,10 +33,27 @@ def _text(cell: str) -> str:
     return " ".join(cell.split())
 
 
+def _stray(chars: list[dict[str, Any]]) -> set[tuple[float, float]]:
+    """Where a space lies on top of a character: the page shows none there, and it would split a number."""
+    solid = [c for c in chars if not c["text"].isspace()]
+    return {
+        (space["x0"], space["top"])
+        for space in chars
+        if space["text"].isspace()
+        and any(abs(c["top"] - space["top"]) < 1 and c["x0"] < (space["x0"] + space["x1"]) / 2 < c["x1"] for c in solid)
+    }
+
+
+def _tables(page: Page) -> list[list[list[str | None]]]:
+    stray = _stray(page.chars)
+    shown = page.filter(lambda item: item["object_type"] != "char" or (item["x0"], item["top"]) not in stray)
+    return shown.extract_tables()
+
+
 def rows(pdf: bytes) -> list[Row]:
     """Each table row's label and value: its last two cells that hold anything."""
     with pdfplumber.open(io.BytesIO(pdf)) as document:
-        tables = [table for page in document.pages for table in page.extract_tables()]
+        tables = [table for page in document.pages for table in _tables(page)]
     filled = [[_text(cell) for cell in cells if cell and cell.strip()] for table in tables for cells in table]
     return [(cells[-2], cells[-1]) for cells in filled if len(cells) >= 2]
 
@@ -148,6 +167,7 @@ _PRINTER: dict[str, tuple[str, Callable[[str], Value | None]]] = {
     "Included Build Plate Type": ("specs.included-build-plate", _words),
     "Supported Build Plate Type": ("specs.supported-build-plates", _words),
     "Physical Dimensions": ("specs.dimensions", _box),
+    "Dimensions (WxDxH)": ("specs.dimensions", _box),
     "Product Dimensions": ("specs.dimensions", _box),
     "Net Weight": ("specs.weight", _measure("kg")),
     "Max Power": ("specs.max-power", _measure("W")),

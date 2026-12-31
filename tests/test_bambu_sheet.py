@@ -158,3 +158,11 @@ def test_rows_after_the_machine_are_not_its_own() -> None:
     assert read(*packaged) == {}
     # A first row that is not understood is not replaced by a later one.
     assert read(("Net Weight", "heavy"), ("Net Weight", "9 kg")) == {}
+
+
+def test_a_space_on_top_of_a_character_is_not_one() -> None:
+    def char(text: str, x0: float, x1: float) -> dict[str, object]:
+        return {"text": text, "x0": x0, "x1": x1, "top": 10.0}
+
+    chars = [char("4", 427.8, 431.8), char(" ", 429.4, 430.9), char("8", 435.8, 439.8), char(" ", 439.8, 441.8)]
+    assert bambu_sheet._stray(chars) == {(429.4, 10.0)}
