@@ -2,6 +2,7 @@ id = "voron-0"
 brand = "voron"
 name = "Voron 0"
 form = "design"
+local_api = ["moonraker"]
 license = "GPL-3.0-only"
 motion = "corexy"
 plate_format = "voron-0"
@@ -38,3 +39,9 @@ fields = [
   "form",
   "license",
 ]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "What the design is run with, as a contributor states it. Voron's documents recommend Mainsail or Fluidd and do not name Moonraker."
+fields = ["local_api"]
