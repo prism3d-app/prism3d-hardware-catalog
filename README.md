@@ -45,6 +45,19 @@ other data point goes in `specs`, under a name and unit from the
 [properties vocabulary](data/vocabulary/properties.toml). `links` say where a part is sold, never its
 price. [Shared definitions](schema/common.schema.json) hold what the schemas have in common.
 
+**Colours.** A printer, a plate or a material system may list the `colorways` it is sold in, so that
+a reader can draw it. Each is keyed by a short id and names the colour of its parts as sRGB hex: `body`
+(frame and panels) and `accent` (trim and covers), or for a plate `side_a` and `side_b`. How a part is
+drawn, and what an owner has repainted, is the reader's own. Makers rarely state a hex value: one a
+contributor judges by eye is `user-reported`, while a colourway's name can cite the maker.
+
+```toml
+[colorways.black]
+name = "Black"
+body = { value = "#2b2b2e" }
+accent = { value = "#ff6a13" }
+```
+
 ### Numbers and units
 
 A number is stated once, with its unit, in the unit its source uses:
