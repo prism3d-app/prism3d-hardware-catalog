@@ -2,6 +2,7 @@ id = "bambu-x1-carbon"
 brand = "bambu-lab"
 name = "X1 Carbon"
 form = "product"
+local_api = ["bambu-lan"]
 discontinued = true
 
 [limits]
@@ -104,3 +105,11 @@ grade = "user-reported"
 read = "2027-01-01"
 note = "Approximated by eye from a contributor's description of the finish; not a value Bambu Lab states."
 fields = ["colorways"]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "bambu-lab"
+url = "https://blog.bambulab.com/updates-and-third-party-integration-with-bambu-connect/"
+read = "2027-01-01"
+fields = ["local_api"]

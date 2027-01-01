@@ -2,6 +2,7 @@ id = "qidi-q2"
 brand = "qidi"
 name = "Q2"
 form = "product"
+local_api = ["moonraker"]
 
 [limits]
 max_nozzle = { value = 370, unit = "degC" }
@@ -17,3 +18,11 @@ publisher = "qidi"
 url = "https://qidi3d.com/products/qidi-q2"
 read = "2026-12-31"
 fields = ["specs.weight", "limits.max_nozzle", "specs.included-nozzle-diameter", "form"]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "qidi"
+url = "https://github.com/QIDITECH/QIDI_Q2/blob/3f6bcc8bc295ecf067b45345c5bdb2139b287f17/config/moonraker.conf"
+read = "2027-01-01"
+fields = ["local_api"]

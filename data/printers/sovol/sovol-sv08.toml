@@ -2,6 +2,7 @@ id = "sovol-sv08"
 brand = "sovol"
 name = "SV08"
 form = "product"
+local_api = ["moonraker"]
 
 [volume]
 height = { value = 345, unit = "mm" }
@@ -19,3 +20,11 @@ publisher = "sovol"
 url = "https://www.sovol3d.com/products/sovol-sv08-3d-printer"
 read = "2026-12-31"
 fields = ["limits.max_speed", "volume", "form"]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "sovol"
+url = "https://github.com/Sovol3d/SV08/blob/a60644875f8c756d20b3828c9416518b414b5491/home/sovol/kiauh-backups/configs/231225-0924/printer_data/config/moonraker.conf"
+read = "2027-01-01"
+fields = ["local_api"]

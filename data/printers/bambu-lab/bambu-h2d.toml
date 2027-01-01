@@ -2,6 +2,7 @@ id = "bambu-h2d"
 brand = "bambu-lab"
 name = "H2D"
 form = "product"
+local_api = ["bambu-lan"]
 
 [tools]
 positions = 2
@@ -118,3 +119,11 @@ grade = "user-reported"
 read = "2027-01-01"
 note = "Approximated by eye from a contributor's description of the finish; not a value Bambu Lab states."
 fields = ["colorways"]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "bambu-lab"
+url = "https://github.com/bambulab/BambuStudio/blob/37b8262fb69d520d4350a247476e72b22ea8a3bf/resources/printers/O1D.json"
+read = "2027-01-01"
+fields = ["local_api"]
