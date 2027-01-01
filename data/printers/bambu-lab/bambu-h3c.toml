@@ -70,6 +70,10 @@ weight = { value = 36.28, unit = "kg", conditions = "including the AMS 3H" }
 max-power = { value = 2250, unit = "W", conditions = "high-voltage version at 220 V; 1850 W for the low-voltage version at 110 V" }
 operating-temperature = { min = 10, max = 30, unit = "degC" }
 
+[colorways.silver]
+body = { value = "#b0b3b6" }
+accent = { value = "#2c2e31" }
+
 [[sources]]
 grade = "official"
 kind = "sheet"
@@ -112,3 +116,9 @@ fields = [
   "specs.max-power",
   "specs.operating-temperature",
 ]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "Approximated by eye from a contributor's description of the finish; not a value Bambu Lab states."
+fields = ["colorways"]

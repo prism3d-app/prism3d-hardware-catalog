@@ -66,6 +66,10 @@ weight = { value = 32.5, unit = "kg" }
 max-power = { value = 1800, unit = "W", conditions = "at 220 V; 1250 W at 110 V" }
 operating-temperature = { min = 10, max = 30, unit = "degC" }
 
+[colorways.silver]
+body = { value = "#b0b3b6" }
+accent = { value = "#2c2e31" }
+
 [[sources]]
 grade = "official"
 kind = "sheet"
@@ -108,3 +112,9 @@ fields = [
   "specs.max-power",
   "specs.operating-temperature",
 ]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "Approximated by eye from a contributor's description of the finish; not a value Bambu Lab states."
+fields = ["colorways"]
