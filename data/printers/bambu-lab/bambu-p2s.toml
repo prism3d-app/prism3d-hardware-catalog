@@ -54,6 +54,7 @@ max-power = { value = 1200, unit = "W", conditions = "at 220 V; 1000 W at 110 V"
 
 [colorways.charcoal]
 body = { value = "#3b3d40" }
+accent = { value = "#2c2e31" }
 
 [[sources]]
 grade = "official"
