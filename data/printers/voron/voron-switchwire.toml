@@ -2,6 +2,7 @@ id = "voron-switchwire"
 brand = "voron"
 name = "Voron Switchwire"
 form = "design"
+local_api = ["moonraker"]
 license = "GPL-3.0-only"
 motion = "corexz"
 
@@ -25,3 +26,9 @@ fields = [
   "form",
   "license",
 ]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "What the design is run with, as a contributor states it. Voron's documents recommend Mainsail or Fluidd and do not name Moonraker."
+fields = ["local_api"]
