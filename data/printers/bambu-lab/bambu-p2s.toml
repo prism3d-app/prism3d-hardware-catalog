@@ -52,6 +52,10 @@ dimensions = { value = [392, 406, 478], unit = "mm" }
 weight = { value = 14.9, unit = "kg" }
 max-power = { value = 1200, unit = "W", conditions = "at 220 V; 1000 W at 110 V" }
 
+[colorways.charcoal]
+body = { value = "#3b3d40" }
+accent = { value = "#2c2e31" }
+
 [[sources]]
 grade = "official"
 kind = "sheet"
@@ -86,3 +90,9 @@ fields = [
   "specs.weight",
   "specs.max-power",
 ]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "Approximated by eye from a contributor's description of the finish; not a value Bambu Lab states."
+fields = ["colorways"]

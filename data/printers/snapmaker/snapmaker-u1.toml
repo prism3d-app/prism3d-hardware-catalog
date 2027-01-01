@@ -90,6 +90,10 @@ swap-time = { value = 5, unit = "s", conditions = "Toolhead swap" }
 store = "snapmaker-store"
 url = "https://shop.snapmaker.com/products/snapmaker-u1-3d-printer"
 
+[colorways.light-gray]
+body = { value = "#bababa" }
+accent = { value = "#2c2e31" }
+
 [[sources]]
 grade = "official"
 kind = "page"
@@ -153,3 +157,9 @@ publisher = "snapmaker"
 url = "https://wiki.snapmaker.com/en/snapmaker_u1/hot_end_guide"
 read = "2026-12-31"
 fields = ["tools.stock"]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "Body sampled from a product screenshot by one Reddit user, as a contributor relayed it; accent approximated by eye from the contributor's description."
+fields = ["colorways"]

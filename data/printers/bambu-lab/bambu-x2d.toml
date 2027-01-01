@@ -66,6 +66,10 @@ polygon = { value = [[0, 0], [256, 0], [256, 256], [0, 256]], unit = "mm" }
 [tools]
 positions = 2
 
+[colorways.silver]
+body = { value = "#b5b7ba" }
+accent = { value = "#424447" }
+
 [[sources]]
 grade = "official"
 kind = "sheet"
@@ -115,3 +119,9 @@ publisher = "bambu-lab"
 url = "https://us.store.bambulab.com/products/x2d"
 read = "2026-12-31"
 fields = ["form"]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "Approximated by eye from a contributor's description of the finish; not a value Bambu Lab states."
+fields = ["colorways"]
