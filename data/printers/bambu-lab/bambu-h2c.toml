@@ -5,6 +5,7 @@ form = "product"
 
 [tools]
 positions = 2
+changer = "nozzle"
 
 [volume]
 height = { value = 325, unit = "mm" }
@@ -80,7 +81,7 @@ read = "2026-12-30"
 fields = [
   "capabilities.filament-tangle-sensor",
   "form",
-  "tools",
+  "tools.positions",
   "volume",
   "limits.max_nozzle",
   "limits.max_bed",
@@ -118,3 +119,9 @@ grade = "user-reported"
 read = "2027-01-01"
 note = "Approximated by eye from a contributor's description of the finish; not a value Bambu Lab states."
 fields = ["colorways"]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "What the printer swaps, as a contributor describes it."
+fields = ["tools.changer"]

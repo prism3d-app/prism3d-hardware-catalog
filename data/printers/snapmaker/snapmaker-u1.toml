@@ -21,6 +21,7 @@ max_flow = { value = 32, unit = "mm3/s" }
 
 [tools]
 positions = 4
+changer = "toolhead"
 accepts = ["snapmaker-u1-toolhead"]
 hotend_mount = "snapmaker-u1"
 
@@ -108,7 +109,10 @@ fields = [
   "limits.max_speed",
   "limits.max_acceleration",
   "limits.max_flow",
-  "tools",
+  "tools.positions",
+  "tools.accepts",
+  "tools.hotend_mount",
+  "tools.stock",
   "capabilities.part-cooling-fan",
   "capabilities.auxiliary-fan",
   "capabilities.camera",
@@ -163,3 +167,9 @@ grade = "user-reported"
 read = "2027-01-01"
 note = "Body sampled from a product screenshot by one Reddit user, as a contributor relayed it; accent approximated by eye from the contributor's description."
 fields = ["colorways"]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "What the printer swaps, as a contributor describes it."
+fields = ["tools.changer"]

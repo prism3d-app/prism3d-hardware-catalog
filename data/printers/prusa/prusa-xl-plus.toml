@@ -19,6 +19,7 @@ max_bed = { value = 115, unit = "degC" }
 
 [tools]
 positions = 5
+changer = "toolhead"
 hotend_mount = "prusa-nextruder"
 
 [capabilities.enclosure]
@@ -95,7 +96,8 @@ fields = [
   "volume",
   "limits.max_nozzle",
   "limits.max_bed",
-  "tools",
+  "tools.positions",
+  "tools.hotend_mount",
   "capabilities.enclosure",
   "capabilities.chamber-heater",
   "capabilities.part-cooling-fan",
@@ -125,3 +127,9 @@ url = "https://assets.prusa3d.com/media/file/517780ad-6286-43dc-bc42-75ae17a68b0
 read = "2027-01-01"
 note = "Hex values of Black and Prusa Orange from Prusa Research's brand manual, typed in by a contributor. That this hardware wears them is the contributor's observation."
 fields = ["colorways"]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "What the printer swaps, as a contributor describes it."
+fields = ["tools.changer"]

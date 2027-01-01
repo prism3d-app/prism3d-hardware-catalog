@@ -31,7 +31,8 @@ its own. What one person built is theirs to describe in Prism3D, not an entry he
 
 **Tool positions.** A printer states how many toolheads it holds. What ships at each position is
 listed apart, so one may have a 0.4 mm nozzle and another 0.8 mm, on different filament diameters, and
-a position may have its own printable outline.
+a position may have its own printable outline. A printer that swaps by itself says what in
+`tools.changer`: a `toolhead`, or a `nozzle` on a head that stays.
 
 **How parts meet printers.** A printer and a plate share a **plate format**; a hotend or toolhead and
 a nozzle share a **nozzle interface**; a printer and a hotend share a **hotend mount**. These are
