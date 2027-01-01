@@ -171,6 +171,13 @@
           "additionalProperties": {
             "$ref": "common.schema.json#/$defs/outline"
           }
+        },
+        "changer": {
+          "description": "What it swaps by itself, left out where nothing is swapped. toolhead: it parks one head and takes another. nozzle: a head takes another nozzle or hotend.",
+          "enum": [
+            "toolhead",
+            "nozzle"
+          ]
         }
       }
     },
@@ -313,6 +320,13 @@
                 "additionalProperties": {
                   "$ref": "common.schema.json#/$defs/outline"
                 }
+              },
+              "changer": {
+                "description": "What it swaps by itself, left out where nothing is swapped. toolhead: it parks one head and takes another. nozzle: a head takes another nozzle or hotend.",
+                "enum": [
+                  "toolhead",
+                  "nozzle"
+                ]
               }
             }
           },

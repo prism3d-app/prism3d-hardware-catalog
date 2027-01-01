@@ -5,6 +5,7 @@ form = "product"
 
 [tools]
 positions = 9
+changer = "nozzle"
 
 [material_systems]
 stock = ["bambu-ams-3h"]
@@ -83,7 +84,7 @@ sha256 = "f4d81df15c0290e5f5623cb0865ebe3cf54bc40e24fbb50e523ebf717c133cfa"
 read = "2026-12-30"
 fields = [
   "form",
-  "tools",
+  "tools.positions",
   "material_systems",
   "volume",
   "limits.max_nozzle",
@@ -122,3 +123,9 @@ grade = "user-reported"
 read = "2027-01-01"
 note = "Approximated by eye from a contributor's description of the finish; not a value Bambu Lab states."
 fields = ["colorways"]
+
+[[sources]]
+grade = "user-reported"
+read = "2027-01-01"
+note = "What the printer swaps, as a contributor describes it."
+fields = ["tools.changer"]
