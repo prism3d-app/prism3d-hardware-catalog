@@ -2,6 +2,7 @@ id = "bambu-h3c"
 brand = "bambu-lab"
 name = "H3C"
 form = "product"
+local_api = ["bambu-lan"]
 
 [tools]
 positions = 9
@@ -129,3 +130,11 @@ grade = "user-reported"
 read = "2027-01-01"
 note = "What the printer swaps, as a contributor describes it."
 fields = ["tools.changer"]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "bambu-lab"
+url = "https://github.com/bambulab/BambuStudio/blob/37b8262fb69d520d4350a247476e72b22ea8a3bf/resources/printers/N10.json"
+read = "2027-01-01"
+fields = ["local_api"]

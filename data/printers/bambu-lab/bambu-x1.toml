@@ -1,0 +1,22 @@
+id = "bambu-x1"
+brand = "bambu-lab"
+name = "X1"
+form = "product"
+discontinued = true
+local_api = ["bambu-lan"]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "bambu-lab"
+url = "https://blog.bambulab.com/updates-and-third-party-integration-with-bambu-connect/"
+read = "2027-01-01"
+fields = ["local_api"]
+
+[[sources]]
+grade = "official"
+kind = "page"
+publisher = "bambu-lab"
+url = "https://blog.bambulab.com/the-x1-series-is-eol-the-standard-it-set-will-remain-forever/"
+read = "2027-01-01"
+fields = ["form", "discontinued"]

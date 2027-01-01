@@ -2,6 +2,7 @@ id = "sovol-sv08-max"
 brand = "sovol"
 name = "SV08 Max"
 form = "product"
+local_api = ["moonraker"]
 
 [limits]
 max_nozzle = { value = 300, unit = "degC" }
@@ -14,3 +15,11 @@ publisher = "sovol"
 url = "https://www.sovol3d.com/products/sovol-sv08-max-3d-printer"
 read = "2026-12-31"
 fields = ["limits.max_nozzle", "limits.max_bed", "form"]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "sovol"
+url = "https://github.com/Sovol3d/SV08MAX/blob/68c28ea4ef5a81279d69c0e7d3b6433f0945192b/home/sovol/kiauh-backups/configs/241101-0615/printer_data/config/moonraker.conf"
+read = "2027-01-01"
+fields = ["local_api"]

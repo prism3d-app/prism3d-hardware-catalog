@@ -2,6 +2,7 @@ id = "bambu-p1s"
 brand = "bambu-lab"
 name = "P1S"
 form = "product"
+local_api = ["bambu-lan"]
 
 [limits]
 max_nozzle = { value = 300, unit = "degC" }
@@ -84,3 +85,11 @@ grade = "user-reported"
 read = "2027-01-01"
 note = "Approximated by eye from a contributor's description of the finish; not a value Bambu Lab states."
 fields = ["colorways"]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "bambu-lab"
+url = "https://github.com/bambulab/BambuStudio/blob/37b8262fb69d520d4350a247476e72b22ea8a3bf/resources/printers/C12.json"
+read = "2027-01-01"
+fields = ["local_api"]

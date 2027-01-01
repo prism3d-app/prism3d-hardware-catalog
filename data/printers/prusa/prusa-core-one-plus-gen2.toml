@@ -3,6 +3,7 @@ brand = "prusa"
 name = "CORE One+ (Gen 2)"
 released = "2026-08"
 form = "product"
+local_api = ["prusalink"]
 motion = "corexy"
 plate_format = "prusa-mk52"
 
@@ -122,3 +123,11 @@ url = "https://assets.prusa3d.com/media/file/517780ad-6286-43dc-bc42-75ae17a68b0
 read = "2027-01-01"
 note = "Hex values of Black and Prusa Orange from Prusa Research's brand manual, typed in by a contributor. That this hardware wears them is the contributor's observation."
 fields = ["colorways"]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "prusa"
+url = "https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/cf37f497cc034886fbd0d87f95111f624ae99c1c/include/common/printer_model_data.hpp"
+read = "2027-01-01"
+fields = ["local_api"]

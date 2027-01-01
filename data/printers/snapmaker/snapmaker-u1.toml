@@ -2,6 +2,7 @@ id = "snapmaker-u1"
 brand = "snapmaker"
 name = "Snapmaker U1"
 form = "product"
+local_api = ["moonraker"]
 motion = "corexy"
 plate_format = "snapmaker-u1"
 stock_plate = "snapmaker-u1-textured-pei-plate"
@@ -173,3 +174,11 @@ grade = "user-reported"
 read = "2027-01-01"
 note = "What the printer swaps, as a contributor describes it."
 fields = ["tools.changer"]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "snapmaker"
+url = "https://github.com/Snapmaker/u1-moonraker/blob/5c6acec791005d9d845537ae736d7e688fb51224/lava/moonraker.conf"
+read = "2027-01-01"
+fields = ["local_api"]

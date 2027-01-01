@@ -34,6 +34,10 @@ listed apart, so one may have a 0.4 mm nozzle and another 0.8 mm, on different f
 a position may have its own printable outline. A printer that swaps by itself says what in
 `tools.changer`: a `toolhead`, or a `nozzle` on a head that stays.
 
+**Connecting to a printer.** `local_api` lists what its stock firmware speaks to software on the
+same network: `moonraker`, `prusalink` or `bambu-lan`. It is left out where none of these is known,
+as for a design whose builder chooses the firmware.
+
 **How parts meet printers.** A printer and a plate share a **plate format**; a hotend or toolhead and
 a nozzle share a **nozzle interface**; a printer and a hotend share a **hotend mount**. These are
 [vocabularies](data/vocabulary) whose terms carry what is true of everything that uses them, such as

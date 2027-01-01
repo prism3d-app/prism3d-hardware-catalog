@@ -299,3 +299,43 @@ terms = 'https://docs.github.com/en/site-policy/acceptable-use-policies/github-a
 reviewed = "2026-12-31"
 verdict = 'allowed'
 note = "GitHub's Acceptable Use Policies restrict what scraped information is used for, such as spam and selling personal information; facts about a repository are neither. The design repositories are GPL-3.0: record facts with a link, and copy no text or drawings."
+
+[[site]]
+host = 'github.com'
+path = '/bambulab/'
+terms = 'https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies'
+reviewed = "2027-01-01"
+verdict = 'allowed'
+note = "GitHub's Acceptable Use Policies, as read for /VoronDesign/. Bambu Lab's repositories: record facts with a link, and copy no code or text."
+
+[[site]]
+host = 'github.com'
+path = '/prusa3d/'
+terms = 'https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies'
+reviewed = "2027-01-01"
+verdict = 'allowed'
+note = "GitHub's Acceptable Use Policies, as read for /VoronDesign/. Prusa Research's published firmware. Their websites refuse, in their own entries; record facts with a link, and copy no code or text."
+
+[[site]]
+host = 'github.com'
+path = '/Snapmaker/'
+terms = 'https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies'
+reviewed = "2027-01-01"
+verdict = 'allowed'
+note = "GitHub's Acceptable Use Policies, as read for /VoronDesign/. Snapmaker's published firmware. Their website refuses, in its own entry; record facts with a link, and copy no code or text."
+
+[[site]]
+host = 'github.com'
+path = '/QIDITECH/'
+terms = 'https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies'
+reviewed = "2027-01-01"
+verdict = 'allowed'
+note = "GitHub's Acceptable Use Policies, as read for /VoronDesign/. QIDI's repositories: record facts with a link, and copy no code or text."
+
+[[site]]
+host = 'github.com'
+path = '/Sovol3d/'
+terms = 'https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies'
+reviewed = "2027-01-01"
+verdict = 'allowed'
+note = "GitHub's Acceptable Use Policies, as read for /VoronDesign/. Sovol's repositories: record facts with a link, and copy no code or text."

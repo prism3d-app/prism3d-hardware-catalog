@@ -2,6 +2,7 @@ id = "qidi-q1-pro"
 brand = "qidi"
 name = "Q1 Pro"
 form = "product"
+local_api = ["moonraker"]
 
 [volume]
 height = { value = 240, unit = "mm" }
@@ -35,3 +36,11 @@ fields = [
   "limits.max_acceleration",
   "form",
 ]
+
+[[sources]]
+grade = "official"
+kind = "repository"
+publisher = "qidi"
+url = "https://github.com/QIDITECH/QIDI_Q1_Pro/blob/b4b417116f6c44d1d1c0a4ef3f3f9a7cdb5dbdaf/config/moonraker.conf"
+read = "2027-01-01"
+fields = ["local_api"]
