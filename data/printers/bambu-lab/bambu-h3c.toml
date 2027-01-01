@@ -5,7 +5,7 @@ form = "product"
 
 [tools]
 positions = 9
-changer = "nozzle"
+changer = "toolhead"
 
 [material_systems]
 stock = ["bambu-ams-3h"]
