@@ -62,6 +62,10 @@ connectivity = { value = "Ethernet, NFC receiver, removable ESP Wi-Fi module" }
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer/"
 
+[colorways.black-orange]
+body = { value = "#000000" }
+accent = { value = "#fd5000" }
+
 [[sources]]
 grade = "official"
 kind = "store"
@@ -101,3 +105,10 @@ publisher = "prusa"
 url = "https://www.prusa3d.com/product/prusa-core-one/"
 read = "2026-12-31"
 fields = ["motion"]
+
+[[sources]]
+grade = "user-reported"
+url = "https://assets.prusa3d.com/media/file/517780ad-6286-43dc-bc42-75ae17a68b04.zip"
+read = "2027-01-01"
+note = "Hex values of Black and Prusa Orange from Prusa Research's brand manual, typed in by a contributor. That this hardware wears them is the contributor's observation."
+fields = ["colorways"]

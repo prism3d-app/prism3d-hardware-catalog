@@ -239,3 +239,39 @@ def test_an_extruders_nozzle_interface_is_a_term(catalog: Path) -> None:
     found = [str(problem) for problem in validate(catalog)]
 
     assert any("'nothing' is not in the nozzle-interfaces vocabulary" in message for message in found), found
+
+
+def colored(catalog: Path, file: str, colorway: str) -> list[str]:
+    """The problems once an entry states one colourway, as someone saw it."""
+    source = '\n[[sources]]\ngrade = "user-reported"\nread = "2027-01-01"\nfields = ["colorways"]\n'
+    path = catalog / file
+    path.write_text(f"{path.read_text()}\n[colorways.gold]\n{colorway}\n{source}")
+    return [str(problem) for problem in validate(catalog)]
+
+
+@pytest.mark.parametrize(
+    ("file", "colorway"),
+    [
+        (PRINTER, 'name = "Gold"\nbody = { value = "#2b2b2e" }\naccent = { value = "#c9a227" }'),
+        (FEEDER, 'body = { value = "#2b2b2e" }'),
+        (PLATE, 'side_a = { value = "#c9a227" }'),
+    ],
+)
+def test_a_colorway_is_of_named_parts(catalog: Path, file: str, colorway: str) -> None:
+    assert colored(catalog, file, colorway) == []
+
+
+@pytest.mark.parametrize(
+    ("file", "colorway"),
+    [
+        (PRINTER, 'body = { value = "black" }'),
+        (PRINTER, 'side_a = { value = "#c9a227" }'),
+        (PRINTER, 'name = "Gold"'),
+        (PLATE, 'body = { value = "#c9a227" }'),
+        (NOZZLE, 'body = { value = "#c9a227" }'),
+    ],
+)
+def test_a_colorway_that_is_not(catalog: Path, file: str, colorway: str) -> None:
+    found = colored(catalog, file, colorway)
+
+    assert any("colorways" in message for message in found), found

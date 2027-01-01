@@ -323,6 +323,9 @@ def _plate(entry: Entry, check: _References) -> None:
         check.fit(_table(variant).get("fit"), f"variants.{name}.fit")
     for name, side in _table(entry.get("sides")).items():
         check.term("surfaces", _table(side).get("surface"), f"sides.{name}.surface")
+    for name, colorway in _table(entry.get("colorways")).items():
+        if "side_b" in colorway and "b" not in _table(entry.get("sides")):
+            check.found.append(f"colorways.{name}.side_b: the plate has no side b")
 
 
 def _material_system(entry: Entry, check: _References) -> None:

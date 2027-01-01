@@ -164,6 +164,9 @@
     "fit": {
       "$ref": "common.schema.json#/$defs/fit"
     },
+    "colorways": {
+      "$ref": "common.schema.json#/$defs/plate_colorways"
+    },
     "specs": {
       "$ref": "common.schema.json#/$defs/specs"
     },

@@ -945,6 +945,98 @@
           "type": "string"
         }
       }
+    },
+    "color": {
+      "description": "A colour as sRGB hex, in lower case. An approximation by eye is user-reported.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "conditions": {
+          "description": "What the value holds under, briefly.",
+          "type": "string"
+        }
+      }
+    },
+    "colorways": {
+      "description": "The colours it is sold in, keyed by a short id such as black. body: the frame and panels. accent: its trim and covers.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "body"
+            ]
+          },
+          {
+            "required": [
+              "accent"
+            ]
+          }
+        ],
+        "properties": {
+          "name": {
+            "description": "Its maker's name for the colourway.",
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "$ref": "common.schema.json#/$defs/color"
+          },
+          "accent": {
+            "$ref": "common.schema.json#/$defs/color"
+          }
+        }
+      }
+    },
+    "plate_colorways": {
+      "description": "The colours it is sold in, keyed by a short id such as gold. side_a and side_b: the surface of each side.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "side_a"
+            ]
+          },
+          {
+            "required": [
+              "side_b"
+            ]
+          }
+        ],
+        "properties": {
+          "name": {
+            "description": "Its maker's name for the colourway.",
+            "type": "string",
+            "minLength": 1
+          },
+          "side_a": {
+            "$ref": "common.schema.json#/$defs/color"
+          },
+          "side_b": {
+            "$ref": "common.schema.json#/$defs/color"
+          }
+        }
+      }
     }
   }
 }

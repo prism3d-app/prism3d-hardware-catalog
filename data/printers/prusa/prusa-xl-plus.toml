@@ -77,6 +77,10 @@ hotend_mount = "prusa-nextruder"
 store = "prusa-eshop"
 url = "https://www.prusa3d.com/product/original-prusa-xl-single-toolhead-3d-printer/"
 
+[colorways.black-orange]
+body = { value = "#000000" }
+accent = { value = "#fd5000" }
+
 [[sources]]
 grade = "official"
 kind = "store"
@@ -114,3 +118,10 @@ publisher = "prusa"
 url = "https://blog.prusa3d.com/better-prints-easier-use-prusa-xl-core-one-l-and-core-one-gen-2-our-big-product-update_137539/"
 read = "2026-12-31"
 fields = ["released"]
+
+[[sources]]
+grade = "user-reported"
+url = "https://assets.prusa3d.com/media/file/517780ad-6286-43dc-bc42-75ae17a68b04.zip"
+read = "2027-01-01"
+note = "Hex values of Black and Prusa Orange from Prusa Research's brand manual, typed in by a contributor. That this hardware wears them is the contributor's observation."
+fields = ["colorways"]
